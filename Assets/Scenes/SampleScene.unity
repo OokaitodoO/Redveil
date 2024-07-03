@@ -704,10 +704,10 @@ MonoBehaviour:
   turnSmoothTime: 0.25
   _groundLayer:
     serializedVersion: 2
-    m_Bits: 128
+    m_Bits: 0
   _groundCheck: {fileID: 985253349}
   _isGrounded: 0
-  _groundDrag: 4.5
+  _groundDrag: 0
   playerAnimator: {fileID: 421490702}
 --- !u!1 &500739084
 GameObject:
