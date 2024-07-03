@@ -4,18 +4,32 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 using UnityEngine.Serialization;
 
 public class PlayerController : MonoBehaviour
 {
     [SerializeField] private Camera mainCam;
     [SerializeField] private Rigidbody rb;
-    [SerializeField] private InputActionReference movementControl;
-    [SerializeField] private InputActionReference dashing;
+    
+    
+    [Header("Input")]
+    [FormerlySerializedAs("movementControl")] [SerializeField] private InputActionReference moveControl;
+    [FormerlySerializedAs("dashing")] [SerializeField] private InputActionReference dash;
     [SerializeField] private InputActionReference sprint;
+    [FormerlySerializedAs("jumping")] [SerializeField] private InputActionReference jump;
+    [SerializeField] private InputActionReference changeWeapon;
+    [SerializeField] private InputActionReference lightAtk;
+    [SerializeField] private InputActionReference heavyAtk;
+    [SerializeField] private InputActionReference heal;
+    [FormerlySerializedAs("_actionReference")] [SerializeField] private InputActionReference tapAndHold;
+    
+    
+    [Header("Stats")]
     private float _moveSpeed;
     [SerializeField] private float walkingSpeed;
     [SerializeField] private float runningSpeed;
+    [SerializeField] private float jumpingForce;
     [FormerlySerializedAs("MaxSpeed")] [SerializeField] private float MaxWalkingSpeed;
     [SerializeField] private float decelerating;
     [SerializeField] private float MaxRunningSpeed;
@@ -23,84 +37,163 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float turnSmoothTime = 0.1f;
     private float turnSmoothVelocity;
 
+    [Header("Collider")] 
+    [SerializeField] private LayerMask _groundLayer;
+    [SerializeField] private GameObject _groundCheck;
+    [FormerlySerializedAs("_isGround")] [SerializeField] private bool _isGrounded;
+    [SerializeField] private float _groundDrag;
+
     [Header("Animation")] 
     public Animator playerAnimator;
     private bool canDash = true;
-    private string animator_directionMagnitude = "directionMagnitude";
-    private string animator_Roll = "Roll";
-    private string animator_IsRunning = "IsRunning";
+    private string animation_directionMagnitude = "directionMagnitude";
+    private string animation_Roll = "Roll";
+    private string animation_IsRunning = "IsRunning";
+    private string animation_Falling = "Falling";
+    private string animation_IsGrounded = "IsGrounded";
+    private string animation_Jumping = "Jumping";
 
     private void Start()
     {
         _moveSpeed = walkingSpeed;
+
+        if (!(tapAndHold.action.interactions.Contains("Hold") && tapAndHold.action.interactions.Contains("SlowTap")))
+        {
+            Debug.Log("exiting contain");
+            return;
+        }
+        
     }
 
     // Update is called once per frame
     void Update()
     {
         //move
-        Vector2 movement = movementControl.action.ReadValue<Vector2>();
+        Vector2 movement = moveControl.action.ReadValue<Vector2>();
         //normalize vector move
         Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
-        // playerAnimator.SetFloat(animator_directionMagnitude, direction.magnitude);
-        playerAnimator.SetFloat(animator_directionMagnitude, rb.velocity.magnitude);
+        playerAnimator.SetFloat(animation_directionMagnitude, rb.velocity.magnitude);
         
-        
-        if (direction.magnitude >= 0.1f)
+        //multi-interaction
+        tapAndHold.action.started += context =>
+        {
+            if (context.interaction is SlowTapInteraction)
+            {
+                Jump();
+            }
+        };
+        tapAndHold.action.performed += context =>
+        {
+            if (context.interaction is HoldInteraction)
+            {
+                Sprint();
+            }
+        };
+        tapAndHold.action.canceled += context => {
+            if (context.interaction is HoldInteraction)
+            {
+                playerAnimator.SetBool(animation_IsRunning, false);
+                _moveSpeed = walkingSpeed;
+            }
+        };
+        Debug.Log(tapAndHold.action.interactions);
+
+        if (direction.magnitude >= 0.1f && _isGrounded)
         {
             float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
             float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
-            // Quaternion rotation = Quaternion.Euler(0f, angle, 0f);
-            // transform.rotation = Quaternion.Lerp(transform.rotation, rotation, Time.deltaTime * turnSmoothTime);
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             
             //update movement
-            if (rb.velocity.magnitude < MaxWalkingSpeed && !playerAnimator.GetBool(animator_IsRunning))
+            if (!playerAnimator.GetBool(animation_IsRunning))
             {
                 rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
             }
-            else if (rb.velocity.magnitude < MaxRunningSpeed && playerAnimator.GetBool(animator_IsRunning))
+            else if (playerAnimator.GetBool(animation_IsRunning))
             {
                 rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
             }
             
-            if (sprint.action.IsPressed())
+            //sprint
+            // if (sprint.action.IsPressed())
+            // {
+            //     playerAnimator.SetBool(animation_IsRunning, true);
+            //     _moveSpeed = runningSpeed;
+            // }
+            // else
+            // {
+            //     playerAnimator.SetBool(animation_IsRunning, false);
+            //     _moveSpeed = walkingSpeed;
+            // }
+        }
+        else
+        {
+            playerAnimator.SetBool(animation_IsRunning, false);
+            _moveSpeed = walkingSpeed;
+        }
+
+        //Add ground friction
+        if (_isGrounded)
+        {
+            playerAnimator.SetBool(animation_Falling, false);
+            rb.drag = _groundDrag;
+            
+            //jumping
+            // if (jump.action.WasPressedThisFrame())
+            // {
+            //     playerAnimator.SetTrigger(animation_Jumping);
+            //     rb.AddForce(Vector3.up * jumpingForce, ForceMode.Impulse);
+            // }
+            
+            //Dashing
+            if (dash.action.triggered && canDash)
             {
-                playerAnimator.SetBool(animator_IsRunning, true);
-                _moveSpeed = runningSpeed;
-            }
-            else
-            {
-                playerAnimator.SetBool(animator_IsRunning, false);
-                _moveSpeed = walkingSpeed;
+                playerAnimator.SetTrigger(animation_Roll);
+                rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
+                canDash = false;
+                StartCoroutine(DashCooldown(3f));
             }
         }
         else
         {
-            playerAnimator.SetBool(animator_IsRunning, false);
-            _moveSpeed = walkingSpeed;
-            if (rb.velocity.magnitude > 0.1f)
-            {
-                rb.velocity -= rb.velocity.normalized * (decelerating * Time.deltaTime);
-            }
+            rb.drag = 0f;
         }
+        playerAnimator.SetBool(animation_IsGrounded, _isGrounded);
         
-        
-        //Dashing
-        if (dashing.action.triggered && canDash)
+    }
+
+    private void FixedUpdate()
+    {
+        //isGround check
+        _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.125f, 0.5f), Quaternion.identity, _groundLayer);
+        //When player falling
+        if (rb.velocity.y < 0 && !_isGrounded)
         {
-            playerAnimator.SetTrigger(animator_Roll);
-            rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
-            canDash = false;
-            StartCoroutine(DashCooldown(3f));
+            playerAnimator.SetBool(animation_Falling, true);
         }
     }
 
-    IEnumerator DashCooldown(float timeToColldown)
+    //Use for test (will change base on stamina)
+    IEnumerator DashCooldown(float timeToCooldown)
     {
-        yield return new WaitForSeconds(timeToColldown);
+        yield return new WaitForSeconds(timeToCooldown);
         canDash = true;
+    }
+
+    public void Sprint()
+    {
+        playerAnimator.SetBool(animation_IsRunning, true);
+        _moveSpeed = runningSpeed;
+    }
+
+    public void Jump()
+    {
+        if (_isGrounded)
+        {
+            playerAnimator.SetTrigger(animation_Jumping);
+            rb.AddForce(Vector3.up * jumpingForce, ForceMode.Impulse);
+        }
     }
 }
