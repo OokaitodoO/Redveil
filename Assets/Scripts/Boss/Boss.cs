@@ -10,75 +10,97 @@ public class Boss : MonoBehaviour
     [SerializeField] private Transform movePositionTransform;
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;
-    [SerializeField] private int atkcount = 0;
-    private bool stun;
+    [SerializeField] private Transform Hitbox;
+    [SerializeField] private float radius;
+    [SerializeField] private LayerMask playerLayerMask;
+    [SerializeField] private bool attack;
+    [SerializeField] private float atkDelay = 0;
+    [SerializeField] private int atkcount;
+    private int bossMaxspeed = 6;
+    private float delay = 2;
+
+    private enum BossState
+    {
+        Idle = 0,
+        Chasing = 1,
+        NormalAtk = 2,
+    }
+
+    [SerializeField] private BossState _bossState;
+    
+    
     [SerializeField] private float cooldown;
     void Awake()
     {
         navMeshAgent.GetComponent<NavMeshAgent>();
         Animator.GetComponent<Animator>();
+        attack = false;
+        _bossState = BossState.Chasing;
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         navMeshAgent.destination = movePositionTransform.position;
-        if (atkcount >= 6)
+        Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, playerLayerMask);
+        switch (_bossState)
         {
-            Animator.SetBool("IsStun",true);
-            Animator.SetBool("IsAttack",false);
-            stun = true;
-        }
-        //Stun
-        if (stun)
-        {
-            navMeshAgent.speed = 0;
-            cooldown += Time.deltaTime;
-            if (cooldown >= 3)
-            {
-                stun = false;
-                atkcount = 0;
-                cooldown = 0;
-                navMeshAgent.speed = 8;
-                Animator.SetBool("IsStun",false);
-            }
+            case BossState.Idle:
+                Idle();
+                break;
+            case BossState.Chasing:
+                Chasing(Player);
+                break;
+            case BossState.NormalAtk:
+                Normalatk();
+                break;
+                
         }
     }
 
-    
-    private void OnCollisionEnter(Collision col)
+    private void OnDrawGizmos()
     {
-        if (col.gameObject.name == "HumanMale_Character_FREE")
+       Gizmos.DrawWireSphere(Hitbox.position,radius);
+    }
+
+    public void Bosscooldown()
+    {
+        _bossState = BossState.Idle;
+        Animator.SetBool("IsAttack",false);
+        Debug.Log("yamete");
+    }
+
+    public void Idle()
+    {
+        navMeshAgent.speed = 0;
+        StartCoroutine(DelayAtk());
+    }
+    public void Chasing(Collider[]player)
+    {
+        Animator.SetBool("IsRunning",true);
+        Animator.SetBool("Delayatk",false);
+        navMeshAgent.speed = bossMaxspeed;
+        if (player.Length == 0)
         {
-            if (!stun)
-            {
-                Animator.SetBool("IsAttack",true);
-                navMeshAgent.speed = 0;
-                atkcount += 1;
-            }
+           
+        }
+        else
+        {
+            _bossState = BossState.NormalAtk;
         }
     }
-    private void OnCollisionStay(Collision col)
+    public void Normalatk()
     {
-        if (col.gameObject.name == "HumanMale_Character_FREE")
-        {
-            if (!stun)
-            {
-                Animator.SetBool("IsAttack",true);
-                navMeshAgent.speed = 0;
-            }
-        }
+        Animator.SetBool("IsAttack",true);
+        Animator.SetBool("IsRunning",false);
+        navMeshAgent.speed = 0;
     }
-    private void OnCollisionExit(Collision col)
+
+    private IEnumerator DelayAtk()
     {
-        if (col.gameObject.name == "HumanMale_Character_FREE")
-        {
-            if (!stun)
-            {
-                Animator.SetBool("IsAttack", false);
-                Animator.SetBool("IsRunning", true);
-                navMeshAgent.speed = 8;
-            }
-        }
+        Animator.SetBool("Delayatk",true);
+        yield return new WaitForSeconds(delay);
+        _bossState = BossState.Chasing;
     }
+
 }
