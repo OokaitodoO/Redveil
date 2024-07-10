@@ -1,6 +1,8 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Cinemachine;
+using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -23,6 +25,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference heavyAtk;
     [SerializeField] private InputActionReference heal;
     [FormerlySerializedAs("_actionReference")] [SerializeField] private InputActionReference tapAndHold;
+    [SerializeField] private InputActionReference LockEnemy;
     
     
     [Header("Stats")]
@@ -37,6 +40,24 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float turnSmoothTime = 0.1f;
     private float turnSmoothVelocity;
 
+    [Header("LockOn")] 
+    [SerializeField] private CinemachineVirtualCamera _cameraLockOn;
+    [SerializeField] private Animator _cameraAnimator;
+    [SerializeField] private float _radiusSphereOverlap;
+    [SerializeField] private LayerMask _enemyLayer;
+    public LayerMask EnemyLayer
+    {
+        get => _enemyLayer;
+    }
+    [SerializeField] private LayerMask _enviroLayer;
+    public LayerMask EnviroLayer
+    {
+        get => _enviroLayer;
+    }
+    private string cameraAnimator_LockOn = "LockOn";
+    [SerializeField] private bool _isLocked;
+    private Collider[] _enemies;
+    
     [Header("Collider")] 
     [SerializeField] private LayerMask _groundLayer;
     [SerializeField] private GameObject _groundCheck;
@@ -52,6 +73,12 @@ public class PlayerController : MonoBehaviour
     private string animation_Falling = "Falling";
     private string animation_IsGrounded = "IsGrounded";
     private string animation_Jumping = "Jumping";
+
+    public bool IsLocked
+    {
+        get => _isLocked;
+        set => _isLocked = value;
+    }
 
     private void Start()
     {
@@ -96,72 +123,33 @@ public class PlayerController : MonoBehaviour
                 _moveSpeed = walkingSpeed;
             }
         };
-        Debug.Log(tapAndHold.action.interactions);
 
-        if (direction.magnitude >= 0.1f && _isGrounded)
+        _enemies = Physics.OverlapSphere(transform.position, _radiusSphereOverlap, _enemyLayer);
+        // Debug.Log(distance);
+        if (!_isLocked)
         {
-            float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
-            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
-            transform.rotation = Quaternion.Euler(0f, angle, 0f);
-
-            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-            
-            //update movement
-            if (!playerAnimator.GetBool(animation_IsRunning))
-            {
-                rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            }
-            else if (playerAnimator.GetBool(animation_IsRunning))
-            {
-                rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            }
-            
-            //sprint
-            // if (sprint.action.IsPressed())
+            NorMove(direction);
+            // if (LockEnemy.action.triggered)
             // {
-            //     playerAnimator.SetBool(animation_IsRunning, true);
-            //     _moveSpeed = runningSpeed;
-            // }
-            // else
-            // {
-            //     playerAnimator.SetBool(animation_IsRunning, false);
-            //     _moveSpeed = walkingSpeed;
+            //     _isLocked = true;
+            //     // _cameraLockOn.LockOnEnemy(_enemies);
+            //     // TriggerCamState();
             // }
         }
         else
         {
-            playerAnimator.SetBool(animation_IsRunning, false);
-            _moveSpeed = walkingSpeed;
+            NorMove(direction);
+            FocusMove();
+            // if (LockEnemy.action.triggered)
+            // {
+            //     _isLocked = false;
+            //     // _cameraLockOn.UnlockOn();
+            //     // TriggerCamState();
+            // }
         }
 
-        //Add ground friction
-        if (_isGrounded)
-        {
-            playerAnimator.SetBool(animation_Falling, false);
-            rb.drag = _groundDrag;
-            
-            //jumping
-            // if (jump.action.WasPressedThisFrame())
-            // {
-            //     playerAnimator.SetTrigger(animation_Jumping);
-            //     rb.AddForce(Vector3.up * jumpingForce, ForceMode.Impulse);
-            // }
-            
-            //Dashing
-            if (dash.action.triggered && canDash)
-            {
-                playerAnimator.SetTrigger(animation_Roll);
-                rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
-                canDash = false;
-                StartCoroutine(DashCooldown(3f));
-            }
-        }
-        else
-        {
-            rb.drag = 0f;
-        }
-        playerAnimator.SetBool(animation_IsGrounded, _isGrounded);
-        
+
+
     }
 
     private void FixedUpdate()
@@ -181,13 +169,71 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(timeToCooldown);
         canDash = true;
     }
+    
+    //Moving character
+    public void NorMove(Vector3 direction)
+    {
+        if (direction.magnitude >= 0.1f && _isGrounded)
+        {
+            float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            
+            //update movement
+            if (!playerAnimator.GetBool(animation_IsRunning))
+            {
+                rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            }
+            else if (playerAnimator.GetBool(animation_IsRunning))
+            {
+                rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            }
+        }
+        else
+        {
+            playerAnimator.SetBool(animation_IsRunning, false);
+            _moveSpeed = walkingSpeed;
+        }
+
+        //Add ground friction
+        if (_isGrounded)
+        {
+            playerAnimator.SetBool(animation_Falling, false);
+            rb.drag = _groundDrag;
+            
+            //Dashing
+            if (dash.action.triggered && canDash)
+            {
+                playerAnimator.SetTrigger(animation_Roll);
+                rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
+                canDash = false;
+                StartCoroutine(DashCooldown(3f));
+            }
+        }
+        else
+        {
+            rb.drag = 0f;
+        }
+        playerAnimator.SetBool(animation_IsGrounded, _isGrounded);
+    }
+
+    public void FocusMove()
+    {
+        Vector3 direction = _cameraLockOn.GetComponent<SecCamera>().Target.position - this.transform.position;
+        transform.rotation = Quaternion.LookRotation(new Vector3(direction.x, 0, direction.z));
+        // transform.LookAt(_cameraLockOn.LookAt.transform, Vector3.up);
+    }
+    
+    //player sprint
     public void Sprint()
     {
         playerAnimator.SetBool(animation_IsRunning, true);
         _moveSpeed = runningSpeed;
     }
 
+    //player jump
     public void Jump()
     {
         if (_isGrounded)
@@ -195,5 +241,22 @@ public class PlayerController : MonoBehaviour
             playerAnimator.SetTrigger(animation_Jumping);
             rb.AddForce(Vector3.up * jumpingForce, ForceMode.Impulse);
         }
+    }
+
+    public void TriggerCamState()
+    {
+        if (_cameraAnimator.GetBool(cameraAnimator_LockOn))
+        {
+            _cameraAnimator.SetBool(cameraAnimator_LockOn,false);
+        }
+        else
+        {
+            _cameraAnimator.SetBool(cameraAnimator_LockOn,true);
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        // Gizmos.DrawWireSphere(transform.position, _radiusSphereOverlap);
     }
 }

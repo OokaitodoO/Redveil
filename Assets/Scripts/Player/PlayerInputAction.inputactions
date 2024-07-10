@@ -94,6 +94,15 @@
                     "processors": "",
                     "interactions": "Hold,SlowTap",
                     "initialStateCheck": false
+                },
+                {
+                    "name": "LockEnemy",
+                    "type": "Button",
+                    "id": "cc8b64e3-c94e-4ed9-9210-97db0e4be68d",
+                    "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
                 }
             ],
             "bindings": [
@@ -215,6 +224,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "TapAndHold",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "da083743-1637-4249-9cb1-ab91770d037d",
+                    "path": "<Gamepad>/rightStickPress",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LockEnemy",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

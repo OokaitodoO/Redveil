@@ -1,0 +1,23 @@
+using System.Collections;
+using System.Collections.Generic;
+using UnityEngine;
+
+public class SimpleLockOn : MonoBehaviour
+{
+    [SerializeField] public Transform target ;
+    [SerializeField] public Transform player ;
+    void OnEnable(){
+        if(target == null) target = Camera.main.transform;
+        StartCoroutine(LookAtTarget());
+    }
+
+    private IEnumerator LookAtTarget(){
+        while(this.gameObject.activeInHierarchy){
+            Vector3 _dir = target.position - player.position;
+            _dir.y = 0;
+            transform.rotation = Quaternion.LookRotation(_dir);
+            transform.position = target.position;
+            yield return null;
+        }
+    }
+}
