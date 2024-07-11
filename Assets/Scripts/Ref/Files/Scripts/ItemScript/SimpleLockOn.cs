@@ -13,7 +13,7 @@ public class SimpleLockOn : MonoBehaviour
 
     private IEnumerator LookAtTarget(){
         while(this.gameObject.activeInHierarchy){
-            Vector3 _dir = target.position - player.position;
+            Vector3 _dir = target.position - Camera.main.transform.position;
             _dir.y = 0;
             transform.rotation = Quaternion.LookRotation(_dir);
             transform.position = target.position;

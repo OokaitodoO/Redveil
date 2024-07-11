@@ -100,11 +100,6 @@ public class SecCamera : MonoBehaviour
             player.IsLocked = true;
             player.TriggerCamState();
         }
-        else
-        {
-            Debug.Log("Double Lock");
-        }
-        
         
     }
     
