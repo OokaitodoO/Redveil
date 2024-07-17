@@ -18,8 +18,8 @@ public class PlayerController : MonoBehaviour
     [Header("Input")]
     [FormerlySerializedAs("movementControl")] [SerializeField] private InputActionReference moveControl;
     [FormerlySerializedAs("dashing")] [SerializeField] private InputActionReference dash;
-    [SerializeField] private InputActionReference sprint;
-    [FormerlySerializedAs("jumping")] [SerializeField] private InputActionReference jump;
+    // [SerializeField] private InputActionReference sprint;
+    // [FormerlySerializedAs("jumping")] [SerializeField] private InputActionReference jump;
     [SerializeField] private InputActionReference changeWeapon;
     [SerializeField] private InputActionReference lightAtk;
     [SerializeField] private InputActionReference heavyAtk;
@@ -28,7 +28,7 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private InputActionReference LockEnemy;
     
     
-    [Header("Stats")]
+    [Header("Attributes")]
     private float _moveSpeed;
     [SerializeField] private float walkingSpeed;
     [SerializeField] private float runningSpeed;
@@ -39,21 +39,12 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float dashForce = 10f;
     [SerializeField] private float turnSmoothTime = 0.1f;
     private float turnSmoothVelocity;
+    private bool canMove;
 
     [Header("LockOn")] 
     [SerializeField] private CinemachineVirtualCamera _cameraLockOn;
     [SerializeField] private Animator _cameraAnimator;
     [SerializeField] private float _radiusSphereOverlap;
-    [SerializeField] private LayerMask _enemyLayer;
-    public LayerMask EnemyLayer
-    {
-        get => _enemyLayer;
-    }
-    [SerializeField] private LayerMask _enviroLayer;
-    public LayerMask EnviroLayer
-    {
-        get => _enviroLayer;
-    }
     private string cameraAnimator_LockOn = "LockOn";
     [SerializeField] private bool _isLocked;
     private Collider[] _enemies;
@@ -61,10 +52,15 @@ public class PlayerController : MonoBehaviour
     [Header("Collider")] 
     [SerializeField] private LayerMask _groundLayer;
     [SerializeField] private GameObject _groundCheck;
+    [SerializeField] private GameObject _attackPoint;
+    private bool _canAttack;
+    private int _currentSwordAtkState;
+    [SerializeField] private float _meleeRange;
     [FormerlySerializedAs("_isGround")] [SerializeField] private bool _isGrounded;
     [SerializeField] private float _groundDrag;
 
     [Header("Animation")] 
+    [SerializeField] private GameObject tail;
     public Animator playerAnimator;
     private bool canDash = true;
     private string animation_directionMagnitude = "directionMagnitude";
@@ -82,6 +78,8 @@ public class PlayerController : MonoBehaviour
 
     private void Start()
     {
+        //set attributes
+        _canAttack = true;
         _moveSpeed = walkingSpeed;
 
         if (!(tapAndHold.action.interactions.Contains("Hold") && tapAndHold.action.interactions.Contains("SlowTap")))
@@ -89,7 +87,7 @@ public class PlayerController : MonoBehaviour
             Debug.Log("exiting contain");
             return;
         }
-        
+        DisableTail();
     }
 
     // Update is called once per frame
@@ -99,7 +97,7 @@ public class PlayerController : MonoBehaviour
         Vector2 movement = moveControl.action.ReadValue<Vector2>();
         //normalize vector move
         Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
-        playerAnimator.SetFloat(animation_directionMagnitude, rb.velocity.magnitude);
+        //playerAnimator.SetFloat(animation_directionMagnitude, rb.velocity.magnitude); old animation
         
         //multi-interaction
         tapAndHold.action.started += context =>
@@ -124,11 +122,14 @@ public class PlayerController : MonoBehaviour
             }
         };
 
-        _enemies = Physics.OverlapSphere(transform.position, _radiusSphereOverlap, _enemyLayer);
+        // _enemies = Physics.OverlapSphere(transform.position, _radiusSphereOverlap, _enemyLayer);
         // Debug.Log(distance);
         if (!_isLocked)
         {
-            NorMove(direction);
+            if (canMove)
+            {
+                NorMove(direction);
+            }
             // if (LockEnemy.action.triggered)
             // {
             //     _isLocked = true;
@@ -138,8 +139,11 @@ public class PlayerController : MonoBehaviour
         }
         else
         {
-            NorMove(direction);
-            FocusMove();
+            if (canMove)
+            {
+                NorMove(direction);
+                FocusMove();
+            }
             // if (LockEnemy.action.triggered)
             // {
             //     _isLocked = false;
@@ -147,10 +151,25 @@ public class PlayerController : MonoBehaviour
             //     // TriggerCamState();
             // }
         }
-
-
+        
+        //update attacking
+        if (lightAtk.action.triggered)
+        {
+            Attacking();
+        }
+        if (_currentSwordAtkState == 0)
+        {
+            canMove = true;
+        }
+        else if(_currentSwordAtkState > 0)
+        {
+            canMove = false;
+        }
+        UpdateAnimation.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
 
     }
+
+    
 
     private void FixedUpdate()
     {
@@ -159,7 +178,7 @@ public class PlayerController : MonoBehaviour
         //When player falling
         if (rb.velocity.y < 0 && !_isGrounded)
         {
-            playerAnimator.SetBool(animation_Falling, true);
+            // playerAnimator.SetBool(animation_Falling, true); old animation
         }
     }
 
@@ -169,10 +188,12 @@ public class PlayerController : MonoBehaviour
         yield return new WaitForSeconds(timeToCooldown);
         canDash = true;
     }
+
     
     //Moving character
     public void NorMove(Vector3 direction)
     {
+        //IsGrounded walking
         if (direction.magnitude >= 0.1f && _isGrounded)
         {
             float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
@@ -181,32 +202,36 @@ public class PlayerController : MonoBehaviour
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             
-            //update movement
-            if (!playerAnimator.GetBool(animation_IsRunning))
-            {
-                rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            }
-            else if (playerAnimator.GetBool(animation_IsRunning))
-            {
-                rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            }
+            //Update movement new naimation
+            rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+
+            //update movement old animation
+            // if (!playerAnimator.GetBool(animation_IsRunning))
+            // {
+            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            // }
+            // else if (playerAnimator.GetBool(animation_IsRunning))
+            // {
+            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            // }
         }
-        else
+        else //Running
         {
-            playerAnimator.SetBool(animation_IsRunning, false);
+            // playerAnimator.SetBool(animation_IsRunning, false); old animation
             _moveSpeed = walkingSpeed;
         }
+        UpdateAnimation.Walk(playerAnimator, direction.x, direction.z);
 
         //Add ground friction
         if (_isGrounded)
         {
-            playerAnimator.SetBool(animation_Falling, false);
+            // playerAnimator.SetBool(animation_Falling, false); old animation
             rb.drag = _groundDrag;
             
             //Dashing
             if (dash.action.triggered && canDash)
             {
-                playerAnimator.SetTrigger(animation_Roll);
+                // playerAnimator.SetTrigger(animation_Roll); old animation
                 rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
                 canDash = false;
                 StartCoroutine(DashCooldown(3f));
@@ -216,7 +241,7 @@ public class PlayerController : MonoBehaviour
         {
             rb.drag = 0f;
         }
-        playerAnimator.SetBool(animation_IsGrounded, _isGrounded);
+        // playerAnimator.SetBool(animation_IsGrounded, _isGrounded); old animation
     }
 
     public void FocusMove()
@@ -229,16 +254,16 @@ public class PlayerController : MonoBehaviour
     //player sprint
     public void Sprint()
     {
-        playerAnimator.SetBool(animation_IsRunning, true);
+        // playerAnimator.SetBool(animation_IsRunning, true); old animation
         _moveSpeed = runningSpeed;
     }
 
     //player jump
     public void Jump()
     {
-        if (_isGrounded)
+        if (_isGrounded && canMove)
         {
-            playerAnimator.SetTrigger(animation_Jumping);
+            // playerAnimator.SetTrigger(animation_Jumping); old animation
             rb.AddForce(Vector3.up * jumpingForce, ForceMode.Impulse);
         }
     }
@@ -255,8 +280,134 @@ public class PlayerController : MonoBehaviour
         }
     }
 
+
+    private string swordAttackState = "swordAttackState";
+    public void Attacking()
+    {
+        if (_canAttack)
+        {
+            _canAttack = false;
+            _currentSwordAtkState += 1;
+            // playerAnimator.SetInteger(swordAttackState, _currentSwordAtkState);
+        }
+    }
+
+    private float timer = 0;
+    IEnumerator CountAtkTime(float delayTime)
+    {
+        while (_canAttack == true && _currentSwordAtkState != 0)
+        {
+            timer += Time.deltaTime;
+            if (timer > delayTime) //reset attack state
+            {
+                _currentSwordAtkState = 0;
+                timer = 0;
+                // playerAnimator.SetInteger(swordAttackState, _currentSwordAtkState);
+            }
+
+            yield return null;
+        }
+    }
+    
+    public void EndAttackAnimEvent()
+    {
+        _canAttack = true;
+        StartCoroutine(CountAtkTime(0.250f));
+        timer = 0;
+    }
+
+    public void EndSwordCombo()
+    {
+        timer = 0;
+        _currentSwordAtkState = 0;
+        _canAttack = true;
+    }
+    
+    public void AttackingAnimEvent()
+    {
+        Collider[] enemies = Physics.OverlapSphere(_attackPoint.transform.position, _meleeRange, LayerManage.instance.GetEnemyLayer());
+        foreach (Collider enemy in enemies)
+        {
+            GameObject _enemy = enemy.gameObject;
+            if (_enemy.GetComponent<ApplyDamage>())
+            {
+                _enemy.GetComponent<ApplyDamage>().TakeDamage(10f);
+            }
+            else if (!_enemy.GetComponent<ApplyDamage>())
+            {
+                Debug.Log($"Cant do damage to {enemy.name} : no ApplyDamage Component");
+            }
+        }
+    }
+    
+    void EnableTail()
+    {
+        tail.SetActive(true);
+    }
+
+    void DisableTail() 
+    { 
+        tail.SetActive(false);
+    }
+
     private void OnDrawGizmos()
     {
         // Gizmos.DrawWireSphere(transform.position, _radiusSphereOverlap);
+        Gizmos.DrawWireSphere(_attackPoint.transform.position, _meleeRange);
     }
+}
+
+public static class UpdateAnimation
+{
+    public static void Run()
+    {
+        
+    }
+
+    public static void Idle()
+    {
+        
+    }
+
+    public static void Walk(Animator animator, float x, float y)
+    {
+        //limit X
+        if (x >= 1)
+        {
+             x = 1;
+        }
+        else if (x <= -1)
+        {
+            x = -1;
+        }
+        //limit Y
+        if (y >= 1)
+        {
+            y = 1;
+        }
+        else if(y <= -1)
+        {
+            y = -1;
+        }
+        
+        //update walk animator
+        animator.SetFloat("x", x);
+        animator.SetFloat("y", y);
+    }
+
+    public static void Roll()
+    {
+        
+    }
+
+    public static void Attack(Animator animator, string animName,int state)
+    {
+        animator.SetInteger(animName, state);
+    }
+
+    public static void Jump()
+    {
+        
+    }
+    
 }
