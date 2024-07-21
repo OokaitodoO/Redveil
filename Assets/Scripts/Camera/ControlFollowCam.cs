@@ -13,13 +13,16 @@ using Vector3 = UnityEngine.Vector3;
 
 public class ControlFollowCam : MonoBehaviour
 {
-    [SerializeField] private InputActionReference _moveCam;
+    // [SerializeField] private InputActionReference _moveCam;
     [SerializeField] private Transform player;
-    [SerializeField] private Transform mainCam;
+    [SerializeField] private CinemachineVirtualCamera _CV;
+    // [SerializeField] private Transform mainCam;
     // Start is called before the first frame update
     [SerializeField] private bool nothing;
     // Update is called once per frame
 
+    private Transform enemyTransform;
+    
     private CinemachineFreeLook _CMFreelook;
     private bool _IsRecentering;
     private void Start()
@@ -34,8 +37,11 @@ public class ControlFollowCam : MonoBehaviour
     public async void Recentre()
     {
         _IsRecentering = true;
+        enemyTransform = _CV.LookAt;
+        Debug.Log($"Before recenter : {enemyTransform.name}");
         await Recentering();
-        Debug.Log($"Un recentering");
+        enemyTransform = _CV.LookAt;
+        Debug.Log($"After recenter : {enemyTransform.name}");
     }
 
     public void UnRecentre()
@@ -47,9 +53,13 @@ public class ControlFollowCam : MonoBehaviour
     {
         while (_IsRecentering)
         {
-            Vector3 playerWorldTransform = transform.TransformPoint(this.transform.position).normalized;
-            float angle = Mathf.Atan2(playerWorldTransform.z, playerWorldTransform.x);
-            _CMFreelook.m_XAxis.Value = angle;
+            if(CinemachineCore.Instance.IsLive(_CV))
+            {
+                Vector3 direction = enemyTransform.position - player.position;
+                float angle = Mathf.Atan2( -direction.z,direction.x) * Mathf.Rad2Deg +90;
+                _CMFreelook.m_XAxis.Value = angle;
+            }
+            await Task.Yield();
         }
     }
 
