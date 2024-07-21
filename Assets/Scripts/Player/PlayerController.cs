@@ -30,6 +30,12 @@ public class PlayerController : MonoBehaviour
     
     [Header("Attributes")]
     private float _moveSpeed;
+    public float MoveSpeed {
+        get
+        {
+            return _moveSpeed;
+        }
+    }
     [SerializeField] private float walkingSpeed;
     [SerializeField] private float runningSpeed;
     [SerializeField] private float jumpingForce;
@@ -69,11 +75,16 @@ public class PlayerController : MonoBehaviour
     private string animation_Falling = "Falling";
     private string animation_IsGrounded = "IsGrounded";
     private string animation_Jumping = "Jumping";
-
+    UpdateAnimation _updateAnimation = new UpdateAnimation();
     public bool IsLocked
     {
         get => _isLocked;
         set => _isLocked = value;
+    }
+
+    private void Awake()
+    {
+        
     }
 
     private void Start()
@@ -130,6 +141,7 @@ public class PlayerController : MonoBehaviour
             {
                 NorMove(direction);
             }
+            _updateAnimation.NorWalk(playerAnimator, rb, direction);
             // if (LockEnemy.action.triggered)
             // {
             //     _isLocked = true;
@@ -142,8 +154,9 @@ public class PlayerController : MonoBehaviour
             if (canMove)
             {
                 NorMove(direction);
-                FocusMove();
+                FocusMove(direction);
             }
+            _updateAnimation.FocusWalk(playerAnimator, direction.x, direction.z);
             // if (LockEnemy.action.triggered)
             // {
             //     _isLocked = false;
@@ -156,6 +169,7 @@ public class PlayerController : MonoBehaviour
         if (lightAtk.action.triggered)
         {
             Attacking();
+            rb.velocity = Vector3.zero;
         }
         if (_currentSwordAtkState == 0)
         {
@@ -165,7 +179,7 @@ public class PlayerController : MonoBehaviour
         {
             canMove = false;
         }
-        UpdateAnimation.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
+        _updateAnimation.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
 
     }
 
@@ -220,7 +234,7 @@ public class PlayerController : MonoBehaviour
             // playerAnimator.SetBool(animation_IsRunning, false); old animation
             _moveSpeed = walkingSpeed;
         }
-        UpdateAnimation.Walk(playerAnimator, direction.x, direction.z);
+       
 
         //Add ground friction
         if (_isGrounded)
@@ -242,12 +256,15 @@ public class PlayerController : MonoBehaviour
             rb.drag = 0f;
         }
         // playerAnimator.SetBool(animation_IsGrounded, _isGrounded); old animation
+        // _updateAnimation.NorWalk(playerAnimator, rb, direction);
     }
 
-    public void FocusMove()
+    public void FocusMove(Vector3 direction)
     {
-        Vector3 direction = _cameraLockOn.GetComponent<SecCamera>().Target.position - this.transform.position;
-        transform.rotation = Quaternion.LookRotation(new Vector3(direction.x, 0, direction.z));
+        Vector3 _direction = _cameraLockOn.GetComponent<SecCamera>().Target.position - this.transform.position;
+        transform.rotation = Quaternion.LookRotation(new Vector3(_direction.x, 0, _direction.z));
+        
+        // _updateAnimation.FocusWalk(playerAnimator, direction.x, direction.z);
         // transform.LookAt(_cameraLockOn.LookAt.transform, Vector3.up);
     }
     
@@ -357,19 +374,58 @@ public class PlayerController : MonoBehaviour
     }
 }
 
-public static class UpdateAnimation
+public class UpdateAnimation
 {
-    public static void Run()
+    public void Run()
     {
         
     }
 
-    public static void Idle()
+    public void Idle()
     {
         
     }
 
-    public static void Walk(Animator animator, float x, float y)
+    //need to blend animation
+    private float _norWalkY = 0;
+    private float _norWalkX = 0;
+    public void NorWalk(Animator animator, Rigidbody rb, Vector3 direction)
+    {
+        // if (rb.velocity.magnitude >= 0.1f)
+        // {  
+        //     _norWalkY += Time.deltaTime;
+        //     
+        // }
+        // else
+        // {
+        //     if (_norWalkY > 0.1f)
+        //     {
+        //         _norWalkY -= Time.deltaTime;
+        //     }
+        //     else
+        //     {
+        //         _norWalkY = 0;
+        //     }
+        // }
+
+        _norWalkY = Mathf.Abs(direction.z);
+        _norWalkX = direction.x;
+
+        if (_norWalkY > 1)
+        {
+            _norWalkY = 1;
+        }
+        else if (_norWalkY < -1)
+        {
+            _norWalkY = -1;
+        }
+        
+        animator.SetFloat("y", _norWalkY);
+        animator.SetFloat("x", _norWalkX);
+    }
+
+    //need to blend animation
+    public void FocusWalk(Animator animator, float x, float y)
     {
         //limit X
         if (x >= 1)
@@ -395,17 +451,17 @@ public static class UpdateAnimation
         animator.SetFloat("y", y);
     }
 
-    public static void Roll()
+    public void Roll()
     {
         
     }
 
-    public static void Attack(Animator animator, string animName,int state)
+    public void Attack(Animator animator, string animName,int state)
     {
         animator.SetInteger(animName, state);
     }
 
-    public static void Jump()
+    public void Jump()
     {
         
     }
