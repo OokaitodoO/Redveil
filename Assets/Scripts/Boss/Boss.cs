@@ -7,7 +7,9 @@ using UnityEngine.AI;
 public class Boss : MonoBehaviour
 {
     // Start is called before the first frame update
+    [SerializeField] private Transform BossTransform;
     [SerializeField] private Transform movePositionTransform;
+    private Vector3 Resettransform;
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;
     [SerializeField] private Transform Hitbox;
@@ -18,12 +20,15 @@ public class Boss : MonoBehaviour
     [SerializeField] private int atkcount;
     private int bossMaxspeed = 6;
     private float delay = 2;
+    private bool Firstnormal = false;
+    [SerializeField] private LineRenderer laser;
 
     private enum BossState
     {
         Idle = 0,
         Chasing = 1,
         NormalAtk = 2,
+        LaserEye = 3,
     }
 
     [SerializeField] private BossState _bossState;
@@ -32,10 +37,15 @@ public class Boss : MonoBehaviour
     [SerializeField] private float cooldown;
     void Awake()
     {
+        LaserReset();
         navMeshAgent.GetComponent<NavMeshAgent>();
         Animator.GetComponent<Animator>();
+        laser.GetComponent<LineRenderer>();
+        laser.positionCount = 2;
         attack = false;
         _bossState = BossState.Chasing;
+        atkcount = 0;
+        Resettransform = new Vector3(0, 0, 0);
     }
 
     // Update is called once per frame
@@ -54,6 +64,9 @@ public class Boss : MonoBehaviour
             case BossState.NormalAtk:
                 Normalatk();
                 break;
+            case BossState.LaserEye:
+                LaserEye();
+                break;
                 
         }
     }
@@ -66,8 +79,7 @@ public class Boss : MonoBehaviour
     public void Bosscooldown()
     {
         _bossState = BossState.Idle;
-        Animator.SetBool("IsAttack",false);
-        Debug.Log("yamete");
+        Animator.SetBool("IsAttack", false);
     }
 
     public void Idle()
@@ -82,11 +94,15 @@ public class Boss : MonoBehaviour
         navMeshAgent.speed = bossMaxspeed;
         if (player.Length == 0)
         {
-           
+            if (Firstnormal)
+            {
+                _bossState = BossState.LaserEye;
+            }
         }
         else
         {
-            _bossState = BossState.NormalAtk;
+                _bossState = BossState.NormalAtk;
+                Firstnormal = true;
         }
     }
     public void Normalatk()
@@ -95,12 +111,30 @@ public class Boss : MonoBehaviour
         Animator.SetBool("IsRunning",false);
         navMeshAgent.speed = 0;
     }
+    public void LaserEye()
+    {
+        Animator.SetBool("Islaser",true);
+        Animator.SetBool("IsAttack",false);
+        Animator.SetBool("IsRunning",false); 
+        navMeshAgent.speed = 0;
+        laser.SetPosition(0,BossTransform.position);
+        laser.SetPosition(1,movePositionTransform.position);
+        Firstnormal = false;
+        _bossState = BossState.Idle;
+    }
 
     private IEnumerator DelayAtk()
     {
         Animator.SetBool("Delayatk",true);
         yield return new WaitForSeconds(delay);
+        LaserReset();
         _bossState = BossState.Chasing;
+    }
+
+    private void LaserReset()
+    {
+        laser.SetPosition(0,Resettransform);
+        laser.SetPosition(1,Resettransform);
     }
 
 }
