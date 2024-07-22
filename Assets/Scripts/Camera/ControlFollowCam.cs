@@ -1,72 +1,56 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
-using System.Numerics;
-using System.Runtime.CompilerServices;
 using System.Threading.Tasks;
 using Cinemachine;
-using Unity.VisualScripting;
 using UnityEngine;
-using UnityEngine.InputSystem;
-using Vector2 = UnityEngine.Vector2;
-using Vector3 = UnityEngine.Vector3;
+using UnityEngine.Serialization;
 
 public class ControlFollowCam : MonoBehaviour
 {
     // [SerializeField] private InputActionReference _moveCam;
     [SerializeField] private Transform player;
-    [SerializeField] private CinemachineVirtualCamera _CV;
+    [FormerlySerializedAs("_CV")] [SerializeField] private CinemachineVirtualCamera cv;
     // [SerializeField] private Transform mainCam;
     // Start is called before the first frame update
     [SerializeField] private bool nothing;
     // Update is called once per frame
 
-    private Transform enemyTransform;
+    private Transform _enemyTransform;
     
-    private CinemachineFreeLook _CMFreelook;
-    private bool _IsRecentering;
+    private CinemachineFreeLook _cmFreelook;
+    private bool _isRecentering;
     private void Start()
     {
-        _IsRecentering = false;
-        if (!_CMFreelook)
+        _isRecentering = false;
+        if (!_cmFreelook)
         {
-            _CMFreelook = GetComponent<CinemachineFreeLook>();
+            _cmFreelook = GetComponent<CinemachineFreeLook>();
         }
     }
 
     public async void Recentre()
     {
-        _IsRecentering = true;
-        enemyTransform = _CV.LookAt;
-        Debug.Log($"Before recenter : {enemyTransform.name}");
+        _isRecentering = true;
+        _enemyTransform = cv.LookAt;
         await Recentering();
-        enemyTransform = _CV.LookAt;
-        Debug.Log($"After recenter : {enemyTransform.name}");
+        _enemyTransform = cv.LookAt;
     }
 
     public void UnRecentre()
     {
-        _IsRecentering = false;
+        _isRecentering = false;
     }
 
     public async Task Recentering()
     {
-        while (_IsRecentering)
+        while (_isRecentering)
         {
-            if(CinemachineCore.Instance.IsLive(_CV))
+            if(CinemachineCore.Instance.IsLive(cv))
             {
-                Vector3 direction = enemyTransform.position - player.position;
+                Vector3 direction = _enemyTransform.position - player.position;
                 float angle = Mathf.Atan2( -direction.z,direction.x) * Mathf.Rad2Deg +90;
-                _CMFreelook.m_XAxis.Value = angle;
+                _cmFreelook.m_XAxis.Value = angle;
             }
             await Task.Yield();
         }
     }
-
-
-
-    public void Update()
-    {
-        
-    }
+    
 }

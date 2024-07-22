@@ -4371,12 +4371,10 @@ GameObject:
   - component: {fileID: 1204320595170480192}
   - component: {fileID: 2218988134367108087}
   - component: {fileID: 3569495777700606942}
-  - component: {fileID: 3780962082051064864}
   - component: {fileID: 5456179111661772884}
   - component: {fileID: 355719959828955346}
   - component: {fileID: 4558377581337450750}
   - component: {fileID: 4397564924756477725}
-  - component: {fileID: 6582281100459604148}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -4503,30 +4501,6 @@ MonoBehaviour:
   _groundDrag: 4.5
   tail: {fileID: 5843580744537532801}
   playerAnimator: {fileID: 1204320595170480192}
---- !u!114 &3780962082051064864
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6649359254945663902}
-  m_Enabled: 0
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: f1bf21acb1ccc564bbd64c902583f83c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  y: 0
-  x: 0
-  speed: 1.5
-  attackDelay: 1
-  currentAttackState: 0
-  attackCooldown: 0.8
-  attackTime: 0
-  attackResetTime: 1.5
-  countAttackTime: 0
-  canAttack: 0
-  canMove: 1
-  tail: {fileID: 5843580744537532801}
 --- !u!114 &5456179111661772884
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4608,32 +4582,6 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
---- !u!143 &6582281100459604148
-CharacterController:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6649359254945663902}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 0
-  serializedVersion: 3
-  m_Height: 1.88
-  m_Radius: 0.5
-  m_SlopeLimit: 45
-  m_StepOffset: 0.3
-  m_SkinWidth: 0.08
-  m_MinMoveDistance: 0.001
-  m_Center: {x: 0, y: 0.99, z: 0}
 --- !u!1 &6661960719800970544
 GameObject:
   m_ObjectHideFlags: 0

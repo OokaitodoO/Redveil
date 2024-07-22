@@ -104,8 +104,10 @@ public class PlayerController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        
         //move
         Vector2 movement = moveControl.action.ReadValue<Vector2>();
+        Debug.Log($"controller move input value : {movement}");
         //normalize vector move
         Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
         //playerAnimator.SetFloat(animation_directionMagnitude, rb.velocity.magnitude); old animation
@@ -153,7 +155,7 @@ public class PlayerController : MonoBehaviour
         {
             if (canMove)
             {
-                NorMove(direction);
+                // NorMove(direction);
                 FocusMove(direction);
             }
             _updateAnimation.FocusWalk(playerAnimator, direction.x, direction.z);
@@ -203,6 +205,25 @@ public class PlayerController : MonoBehaviour
         canDash = true;
     }
 
+    private void NorDashing()
+    {
+        rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
+        canDash = false;
+        StartCoroutine(DashCooldown(3f));
+    }
+
+    private void FocusDashing(Vector3 direction, Vector2 controller)
+    {
+        if (controller == Vector2.zero)
+        {
+            rb.AddForce(-transform.forward * dashForce, ForceMode.Impulse);
+        }
+        else
+        {
+            rb.AddForce(direction * dashForce, ForceMode.Impulse);
+        }
+    }
+
     
     //Moving character
     public void NorMove(Vector3 direction)
@@ -246,9 +267,7 @@ public class PlayerController : MonoBehaviour
             if (dash.action.triggered && canDash)
             {
                 // playerAnimator.SetTrigger(animation_Roll); old animation
-                rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
-                canDash = false;
-                StartCoroutine(DashCooldown(3f));
+                NorDashing();
             }
         }
         else
@@ -259,8 +278,57 @@ public class PlayerController : MonoBehaviour
         // _updateAnimation.NorWalk(playerAnimator, rb, direction);
     }
 
+    private Vector3 dashDir;
     public void FocusMove(Vector3 direction)
     {
+        
+        //IsGrounded walking
+        if (direction.magnitude >= 0.1f && _isGrounded)
+        {
+            float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
+
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            dashDir = moveDir;
+            //Update movement new naimation
+            rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+
+            //update movement old animation
+            // if (!playerAnimator.GetBool(animation_IsRunning))
+            // {
+            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            // }
+            // else if (playerAnimator.GetBool(animation_IsRunning))
+            // {
+            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            // }
+        }
+        else //Running
+        {
+            // playerAnimator.SetBool(animation_IsRunning, false); old animation
+            _moveSpeed = walkingSpeed;
+        }
+       
+
+        //Add ground friction
+        if (_isGrounded)
+        {
+            // playerAnimator.SetBool(animation_Falling, false); old animation
+            rb.drag = _groundDrag;
+            
+            //Dashing
+            if (dash.action.triggered && canDash)
+            {
+                // playerAnimator.SetTrigger(animation_Roll); old animation
+                FocusDashing(dashDir, moveControl.action.ReadValue<Vector2>());
+            }
+        }
+        else
+        {
+            rb.drag = 0f;
+        }
+        
         Vector3 _direction = _cameraLockOn.GetComponent<SecCamera>().Target.position - this.transform.position;
         transform.rotation = Quaternion.LookRotation(new Vector3(_direction.x, 0, _direction.z));
         
