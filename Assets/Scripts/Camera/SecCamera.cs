@@ -44,6 +44,14 @@ public class SecCamera : MonoBehaviour
         UIcanvas.SetActive(false);
     }
 
+    private void Awake()
+    {
+        if (playerObj == null)
+        {
+            playerObj = GameObject.FindWithTag("Player");
+        }
+    }
+
     // Start is called before the first frame update
     void Start()
     {
@@ -86,6 +94,15 @@ public class SecCamera : MonoBehaviour
                     lockingTarget = null;
                 }
             }
+        }
+        
+        //check target die
+        if (lockingTarget != null)
+        {
+            if (!lockingTarget.transform.parent.GetComponent<CharacterStats>().IsAlive)
+            {
+                ResetCam();
+            }    
         }
     }
 

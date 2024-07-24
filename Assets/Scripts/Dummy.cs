@@ -21,7 +21,7 @@ public class Dummy : MonoBehaviour
         }
 
         anim = GetComponent<Animator>();
-        _difHp = GetComponent<ApplyDamage>().CurrentHealth;
+        _difHp = GetComponent<CharacterStats>().CurrentHealth;
         _hp = _difHp;
         anim.Play("Revive");
     }
@@ -29,7 +29,7 @@ public class Dummy : MonoBehaviour
     // Update is called once per frame
     private async void Update()
     {
-        _IsAlive = GetComponent<ApplyDamage>().IsAlive;
+        _IsAlive = GetComponent<CharacterStats>().IsAlive;
         if (!_IsAlive)
         {
             anim.Play("died");
@@ -37,7 +37,7 @@ public class Dummy : MonoBehaviour
         }
         else if(_IsAlive)
         {
-            _difHp = GetComponent<ApplyDamage>().CurrentHealth;
+            _difHp = GetComponent<CharacterStats>().CurrentHealth;
             if (_difHp < _hp)
             {
                 anim.Play("pushed");
@@ -50,7 +50,7 @@ public class Dummy : MonoBehaviour
     {
         await Task.Delay(time * 1000);
         anim.Play("Revive");
-        GetComponent<ApplyDamage>().Revive();
+        GetComponent<CharacterStats>().Revive();
         _hp = _difHp;
     }
 

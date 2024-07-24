@@ -4375,6 +4375,8 @@ GameObject:
   - component: {fileID: 355719959828955346}
   - component: {fileID: 4558377581337450750}
   - component: {fileID: 4397564924756477725}
+  - component: {fileID: 2114188328361236105}
+  - component: {fileID: 8198452524657307026}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -4471,6 +4473,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mainCam: {fileID: 0}
   rb: {fileID: 4558377581337450750}
+  lookAtTransform: {fileID: 2360141027653718671}
   moveControl: {fileID: -8136468890733425179, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   dash: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   changeWeapon: {fileID: 1382547839320370927, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
@@ -4486,8 +4489,10 @@ MonoBehaviour:
   decelerating: 12
   MaxRunningSpeed: 12.5
   dashForce: 35
+  dashingStaminaUsed: 20
   turnSmoothTime: 0.25
   _cameraLockOn: {fileID: 0}
+  _cameraFreeLook: {fileID: 0}
   _cameraAnimator: {fileID: 0}
   _radiusSphereOverlap: 15
   _isLocked: 0
@@ -4582,6 +4587,35 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &2114188328361236105
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6649359254945663902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a14e38a4152db4cb830e80604c5028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &8198452524657307026
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6649359254945663902}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59274be8376340db9501354c7535735f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MAXHEALTH: 100
+  _currentHealth: 0
+  MAXSTAMINA: 100
+  _stamina: 0
+  StaminaRegenRate: 2
 --- !u!1 &6661960719800970544
 GameObject:
   m_ObjectHideFlags: 0

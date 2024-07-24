@@ -23,6 +23,7 @@ public class Boss : MonoBehaviour
     private bool Firstnormal = false;
     [SerializeField] private LineRenderer laser;
 
+    
     private enum BossState
     {
         Idle = 0,
@@ -33,8 +34,15 @@ public class Boss : MonoBehaviour
 
     [SerializeField] private BossState _bossState;
     
-    
     [SerializeField] private float cooldown;
+    
+    [Header("Setting Damage")] 
+    [SerializeField] private float NorAttack = 20;
+
+
+
+    private CharacterStats _stats;
+    
     void Awake()
     {
         LaserReset();
@@ -48,26 +56,48 @@ public class Boss : MonoBehaviour
         Resettransform = new Vector3(0, 0, 0);
     }
 
+    private void Start()
+    {
+        //check missing component
+        if (_stats == null)
+        {
+            _stats = gameObject.GetComponent<CharacterStats>();
+            if (_stats == null)
+            {
+                _stats = gameObject.AddComponent<CharacterStats>();
+            }
+        }
+    }
+    
+
     // Update is called once per frame
     void FixedUpdate()
     {
-        navMeshAgent.destination = movePositionTransform.position;
-        Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, playerLayerMask);
-        switch (_bossState)
+        if (_stats.IsAlive)
         {
-            case BossState.Idle:
-                Idle();
-                break;
-            case BossState.Chasing:
-                Chasing(Player);
-                break;
-            case BossState.NormalAtk:
-                Normalatk();
-                break;
-            case BossState.LaserEye:
-                LaserEye();
-                break;
-                
+            navMeshAgent.destination = movePositionTransform.position;
+            Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, playerLayerMask);
+            switch (_bossState)
+            {
+                case BossState.Idle:
+                    Idle();
+                    break;
+                case BossState.Chasing:
+                    Chasing(Player);
+                    break;
+                case BossState.NormalAtk:
+                    Normalatk();
+                    break;
+                case BossState.LaserEye:
+                    LaserEye();
+                    break;
+                    
+            }    
+        }
+        else
+        {
+            Idle();
+            Destroy(this.gameObject, 3);
         }
     }
 
@@ -137,4 +167,16 @@ public class Boss : MonoBehaviour
         laser.SetPosition(1,Resettransform);
     }
 
+    public void AttackAnimEvent()
+    {
+        Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, playerLayerMask);
+        foreach (Collider player in Player)
+        {
+            if (player.GetComponent<ApplyDamage>())
+            {
+                player.GetComponent<ApplyDamage>().TakeDamage(NorAttack);
+            }
+        }
+    }
+    
 }

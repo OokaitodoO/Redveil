@@ -76,9 +76,10 @@ GameObject:
   - component: {fileID: 3274089792971843430}
   - component: {fileID: 4408635667320313654}
   - component: {fileID: 6645532801921632937}
+  - component: {fileID: 5894897869738603786}
   m_Layer: 8
   m_Name: training_dummy
-  m_TagString: LockTarget
+  m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -147,8 +148,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7a14e38a4152db4cb830e80604c5028, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  MAXHEALTH: 100
-  _currentHealth: 0
 --- !u!136 &4408635667320313654
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -186,6 +185,25 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _hp: 0
   _difHp: 0
+--- !u!114 &5894897869738603786
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2471999829945255631}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59274be8376340db9501354c7535735f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MAXHEALTH: 100
+  _currentHealth: 0
+  MAXSTAMINA: 0
+  _currentStamina: 0
+  StaminaRegenRate: 0.5
+  HpBar: {fileID: 0}
+  StaminaBar: {fileID: 0}
 --- !u!1 &5242420015629564314
 GameObject:
   m_ObjectHideFlags: 0

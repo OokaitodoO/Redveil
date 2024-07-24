@@ -5,7 +5,10 @@ TagManager:
   serializedVersion: 2
   tags:
   - LockTarget
-  - New tag
+  - CamState
+  - CamLock
+  - CamFreelook
+  - Boss
   layers:
   - Default
   - TransparentFX

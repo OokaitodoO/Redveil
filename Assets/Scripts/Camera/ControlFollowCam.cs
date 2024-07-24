@@ -19,6 +19,12 @@ public class ControlFollowCam : MonoBehaviour
     private bool _isRecentering;
     private void Start()
     {
+        //missing player
+        if (player == null)
+        {
+            player = GameObject.FindWithTag("Player").transform;
+        }
+        
         _isRecentering = false;
         if (!_cmFreelook)
         {
@@ -43,12 +49,21 @@ public class ControlFollowCam : MonoBehaviour
     {
         while (_isRecentering)
         {
-            if(CinemachineCore.Instance.IsLive(cv))
+            if (Application.isEditor)
             {
-                Vector3 direction = _enemyTransform.position - player.position;
-                float angle = Mathf.Atan2( -direction.z,direction.x) * Mathf.Rad2Deg +90;
-                _cmFreelook.m_XAxis.Value = angle;
+                if(CinemachineCore.Instance.IsLive(cv))
+                {
+                    Vector3 direction = _enemyTransform.position - player.position;
+                    float angle = Mathf.Atan2( -direction.z,direction.x) * Mathf.Rad2Deg +90;
+                    _cmFreelook.m_XAxis.Value = angle;
+                    _cmFreelook.m_YAxis.Value = 0.5f;
+                }    
             }
+            else
+            {
+                break;
+            }
+            
             await Task.Yield();
         }
     }

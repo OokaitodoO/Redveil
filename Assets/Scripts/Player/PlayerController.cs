@@ -13,6 +13,7 @@ public class PlayerController : MonoBehaviour
 {
     [SerializeField] private Camera mainCam;
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private Transform lookAtTransform;
     
     
     [Header("Input")]
@@ -43,12 +44,15 @@ public class PlayerController : MonoBehaviour
     [SerializeField] private float decelerating;
     [SerializeField] private float MaxRunningSpeed;
     [SerializeField] private float dashForce = 10f;
+    [SerializeField] private float dashingStaminaUsed = 20;
     [SerializeField] private float turnSmoothTime = 0.1f;
     private float turnSmoothVelocity;
     private bool canMove;
+    private CharacterStats _stats;
 
     [Header("LockOn")] 
     [SerializeField] private CinemachineVirtualCamera _cameraLockOn;
+    [SerializeField] private CinemachineFreeLook _cameraFreeLook;
     [SerializeField] private Animator _cameraAnimator;
     [SerializeField] private float _radiusSphereOverlap;
     private string cameraAnimator_LockOn = "LockOn";
@@ -76,6 +80,13 @@ public class PlayerController : MonoBehaviour
     private string animation_IsGrounded = "IsGrounded";
     private string animation_Jumping = "Jumping";
     UpdateAnimation _updateAnimation = new UpdateAnimation();
+
+
+
+    
+    
+    
+    
     public bool IsLocked
     {
         get => _isLocked;
@@ -99,89 +110,125 @@ public class PlayerController : MonoBehaviour
             return;
         }
         DisableTail();
+        
+        //check missing component
+        if(mainCam == null)
+        {
+            mainCam = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
+        }
+        if (_cameraLockOn == null)
+        {
+            _cameraLockOn = GameObject.FindWithTag("CamLock").GetComponent<CinemachineVirtualCamera>();
+        }
+        if (_cameraFreeLook == null)
+        {
+            _cameraFreeLook = GameObject.FindWithTag("CamFreelook").GetComponent<CinemachineFreeLook>();
+        }
+        if (_cameraAnimator == null)
+        {
+            _cameraAnimator = GameObject.FindWithTag("CamState").GetComponent<Animator>();
+        }
+        if (_stats == null)
+        {
+            _stats = GetComponent<CharacterStats>();
+            if (_stats == null)
+            {
+                _stats = gameObject.AddComponent<CharacterStats>();
+            }
+        }
+        
+        //check missing cam info
+        if (_cameraFreeLook.LookAt == null)
+        {
+            _cameraFreeLook.LookAt = lookAtTransform;
+        }
+        if (_cameraFreeLook.Follow == null)
+        {
+            _cameraFreeLook.Follow = transform;
+        }
+        
+
+        if (_cameraLockOn.LookAt == null)
+        {
+            _cameraLockOn.LookAt = GetComponent<LockOnTransform>().lockOn;
+        }
+        if (_cameraLockOn.Follow == null)
+        {
+            _cameraLockOn.Follow = transform;
+        }
     }
 
     // Update is called once per frame
     void Update()
     {
+        if (_stats.IsAlive)
+        {
+            //move
+            Vector2 movement = moveControl.action.ReadValue<Vector2>();
+            //normalize vector move
+            Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
         
-        //move
-        Vector2 movement = moveControl.action.ReadValue<Vector2>();
-        Debug.Log($"controller move input value : {movement}");
-        //normalize vector move
-        Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
-        //playerAnimator.SetFloat(animation_directionMagnitude, rb.velocity.magnitude); old animation
+            //multi-interaction
+            tapAndHold.action.started += context =>
+            {
+                if (context.interaction is SlowTapInteraction)
+                {
+                    Jump();
+                }
+            };
+            tapAndHold.action.performed += context =>
+            {
+                if (context.interaction is HoldInteraction)
+                {
+                    Sprint();
+                }
+            };
+            tapAndHold.action.canceled += context => {
+                if (context.interaction is HoldInteraction)
+                {
+                    playerAnimator.SetBool(animation_IsRunning, false);
+                    _moveSpeed = walkingSpeed;
+                }
+            };
+            
+            //check lock on target mode
+            if (!_isLocked)
+            {
+                if (canMove)
+                {
+                    NorMove(direction);
+                }
+                _updateAnimation.NorWalk(playerAnimator, rb, direction);
+                
+            }
+            else
+            {
+                if (canMove)
+                {
+                    FocusMove(direction);
+                }
+                _updateAnimation.FocusWalk(playerAnimator, direction.x, direction.z);
+                
+            }
         
-        //multi-interaction
-        tapAndHold.action.started += context =>
-        {
-            if (context.interaction is SlowTapInteraction)
+            //update attacking
+            if (lightAtk.action.triggered)
             {
-                Jump();
+                Attacking();
+                rb.velocity = Vector3.zero;
             }
-        };
-        tapAndHold.action.performed += context =>
-        {
-            if (context.interaction is HoldInteraction)
+            if (_currentSwordAtkState == 0)
             {
-                Sprint();
+                canMove = true;
             }
-        };
-        tapAndHold.action.canceled += context => {
-            if (context.interaction is HoldInteraction)
+            else if(_currentSwordAtkState > 0)
             {
-                playerAnimator.SetBool(animation_IsRunning, false);
-                _moveSpeed = walkingSpeed;
+                canMove = false;
             }
-        };
-
-        // _enemies = Physics.OverlapSphere(transform.position, _radiusSphereOverlap, _enemyLayer);
-        // Debug.Log(distance);
-        if (!_isLocked)
-        {
-            if (canMove)
-            {
-                NorMove(direction);
-            }
-            _updateAnimation.NorWalk(playerAnimator, rb, direction);
-            // if (LockEnemy.action.triggered)
-            // {
-            //     _isLocked = true;
-            //     // _cameraLockOn.LockOnEnemy(_enemies);
-            //     // TriggerCamState();
-            // }
+            _updateAnimation.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
+            
+            //Regen stamina
         }
-        else
-        {
-            if (canMove)
-            {
-                // NorMove(direction);
-                FocusMove(direction);
-            }
-            _updateAnimation.FocusWalk(playerAnimator, direction.x, direction.z);
-            // if (LockEnemy.action.triggered)
-            // {
-            //     _isLocked = false;
-            //     // _cameraLockOn.UnlockOn();
-            //     // TriggerCamState();
-            // }
-        }
-        
-        //update attacking
-        if (lightAtk.action.triggered)
-        {
-            Attacking();
-            rb.velocity = Vector3.zero;
-        }
-        if (_currentSwordAtkState == 0)
-        {
-            canMove = true;
-        }
-        else if(_currentSwordAtkState > 0)
-        {
-            canMove = false;
-        }
-        _updateAnimation.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
 
     }
 
@@ -207,21 +254,35 @@ public class PlayerController : MonoBehaviour
 
     private void NorDashing()
     {
-        rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
-        canDash = false;
-        StartCoroutine(DashCooldown(3f));
+        if (_stats.CurrentStamina > dashingStaminaUsed)
+        {
+            rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
+            canDash = false;
+            _stats.CurrentStamina -= dashingStaminaUsed;
+           StartCoroutine(DashCooldown(1f));
+        }
     }
 
     private void FocusDashing(Vector3 direction, Vector2 controller)
     {
-        if (controller == Vector2.zero)
+        if (_stats.CurrentStamina > dashingStaminaUsed)
         {
-            rb.AddForce(-transform.forward * dashForce, ForceMode.Impulse);
+            if (controller == Vector2.zero)
+            {
+                rb.AddForce(-transform.forward * dashForce, ForceMode.Impulse);
+                canDash = false;
+                _stats.CurrentStamina -= dashingStaminaUsed;
+                StartCoroutine(DashCooldown(1f));
+            }
+            else
+            {
+                rb.AddForce(direction * dashForce, ForceMode.Impulse);
+                canDash = false;
+                _stats.CurrentStamina -= dashingStaminaUsed;
+                StartCoroutine(DashCooldown(1f));
+            }
         }
-        else
-        {
-            rb.AddForce(direction * dashForce, ForceMode.Impulse);
-        }
+        
     }
 
     
