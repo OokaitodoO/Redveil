@@ -147,7 +147,7 @@ public class PlayerController : MonoBehaviour
             _cameraFreeLook.Follow = transform;
         }
         
-
+        //Move to camera script
         if (_cameraLockOn.LookAt == null)
         {
             _cameraLockOn.LookAt = GetComponent<LockOnTransform>().lockOn;
