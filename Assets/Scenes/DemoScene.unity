@@ -810,10 +810,30 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4397564924756477725, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
-      propertyPath: m_Enabled
-      value: 0
-      objectReference: {fileID: 0}
+    - target: {fileID: 3569495777700606942, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
+      propertyPath: HpBar
+      value: 
+      objectReference: {fileID: 1234259360}
+    - target: {fileID: 3569495777700606942, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
+      propertyPath: mainCam
+      value: 
+      objectReference: {fileID: 963194227}
+    - target: {fileID: 3569495777700606942, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
+      propertyPath: StaminaBar
+      value: 
+      objectReference: {fileID: 1978496962}
+    - target: {fileID: 3569495777700606942, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
+      propertyPath: _cameraLockOn
+      value: 
+      objectReference: {fileID: 942598978}
+    - target: {fileID: 3569495777700606942, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
+      propertyPath: _cameraAnimator
+      value: 
+      objectReference: {fileID: 129651122}
+    - target: {fileID: 3569495777700606942, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
+      propertyPath: _cameraFreeLook
+      value: 
+      objectReference: {fileID: 511135470}
     - target: {fileID: 4621007746571941818, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
       propertyPath: m_LocalPosition.x
       value: -1.7324593
@@ -857,18 +877,6 @@ PrefabInstance:
     - target: {fileID: 6649359254945663902, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
       propertyPath: m_Name
       value: Player
-      objectReference: {fileID: 0}
-    - target: {fileID: 8198452524657307026, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
-      propertyPath: HpBar
-      value: 
-      objectReference: {fileID: 1234259360}
-    - target: {fileID: 8198452524657307026, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
-      propertyPath: StaminaBar
-      value: 
-      objectReference: {fileID: 1978496962}
-    - target: {fileID: 8198452524657307026, guid: 015853de100939749b1f6ef82d0f22a9, type: 3}
-      propertyPath: StaminaRegenRate
-      value: 20
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -3340,37 +3348,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ac0b09e7857660247b1477e93731de29, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
---- !u!114 &1772634370
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3902637887508110980}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 59274be8376340db9501354c7535735f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  MAXHEALTH: 100
-  _currentHealth: 0
-  MAXSTAMINA: 0
-  _currentStamina: 0
-  StaminaRegenRate: 0.5
-  HpBar: {fileID: 1284777984}
-  StaminaBar: {fileID: 0}
---- !u!114 &1772634371
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3902637887508110980}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: c7a14e38a4152db4cb830e80604c5028, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!114 &1772634377
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -4572,34 +4549,6 @@ Transform:
   - {fileID: 1890458940673530160}
   m_Father: {fileID: 7878740581504866457}
   m_LocalEulerAnglesHint: {x: -0.46752328, y: -5.3939023, z: -4.9391794}
---- !u!114 &3752223108831831819
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3902637887508110980}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 21d4d9bccc2eb6a449ecc725c30199d8, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  BossTransform: {fileID: 451604390598007804}
-  movePositionTransform: {fileID: 52999025}
-  navMeshAgent: {fileID: 3455573331016314620}
-  Animator: {fileID: 8974283861324684341}
-  Hitbox: {fileID: 5175897381284096460}
-  radius: 2.6
-  playerLayerMask:
-    serializedVersion: 2
-    m_Bits: 64
-  attack: 0
-  atkDelay: 0
-  atkcount: 0
-  laser: {fileID: 7671655871140414179}
-  _bossState: 0
-  cooldown: 0
-  NorAttack: 20
 --- !u!4 &3840318797610106118
 Transform:
   m_ObjectHideFlags: 0
@@ -4627,11 +4576,9 @@ GameObject:
   - component: {fileID: 8311743819550419062}
   - component: {fileID: 8974283861324684341}
   - component: {fileID: 1187578153961898089}
-  - component: {fileID: 3752223108831831819}
   - component: {fileID: 3455573331016314620}
-  - component: {fileID: 1772634371}
-  - component: {fileID: 1772634370}
   - component: {fileID: 1772634377}
+  - component: {fileID: 8974283861324684343}
   m_Layer: 8
   m_Name: Boss
   m_TagString: Boss
@@ -5919,6 +5866,32 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8974283861324684343
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3902637887508110980}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 21d4d9bccc2eb6a449ecc725c30199d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  _stats: {fileID: 11400000, guid: 7733b7cc4826cfe4bbd0b9475255b36a, type: 2}
+  BossTransform: {fileID: 8311743819550419062}
+  movePositionTransform: {fileID: 52999025}
+  navMeshAgent: {fileID: 3455573331016314620}
+  Animator: {fileID: 8974283861324684341}
+  Hitbox: {fileID: 5175897381284096460}
+  radius: 4
+  attack: 0
+  atkDelay: 3
+  atkcount: 4
+  laser: {fileID: 7671655871140414179}
+  _bossState: 0
+  cooldown: 3
+  NorAttack: 20
 --- !u!1 &9033976389112313187
 GameObject:
   m_ObjectHideFlags: 0

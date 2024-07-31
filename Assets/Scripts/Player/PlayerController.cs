@@ -9,46 +9,17 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.Serialization;
 
-public class PlayerController : MonoBehaviour
+public class PlayerController : PlayerStats
 {
+    [Header("CameraRef")]
     [SerializeField] private Camera mainCam;
-    [SerializeField] private Rigidbody rb;
     [SerializeField] private Transform lookAtTransform;
     
-    
-    [Header("Input")]
-    [FormerlySerializedAs("movementControl")] [SerializeField] private InputActionReference moveControl;
-    [FormerlySerializedAs("dashing")] [SerializeField] private InputActionReference dash;
-    // [SerializeField] private InputActionReference sprint;
-    // [FormerlySerializedAs("jumping")] [SerializeField] private InputActionReference jump;
-    [SerializeField] private InputActionReference changeWeapon;
-    [SerializeField] private InputActionReference lightAtk;
-    [SerializeField] private InputActionReference heavyAtk;
-    [SerializeField] private InputActionReference heal;
-    [FormerlySerializedAs("_actionReference")] [SerializeField] private InputActionReference tapAndHold;
-    [SerializeField] private InputActionReference LockEnemy;
-    
-    
-    [Header("Attributes")]
-    private float _moveSpeed;
-    public float MoveSpeed {
-        get
-        {
-            return _moveSpeed;
-        }
-    }
-    [SerializeField] private float walkingSpeed;
-    [SerializeField] private float runningSpeed;
-    [SerializeField] private float jumpingForce;
-    [FormerlySerializedAs("MaxSpeed")] [SerializeField] private float MaxWalkingSpeed;
-    [SerializeField] private float decelerating;
-    [SerializeField] private float MaxRunningSpeed;
-    [SerializeField] private float dashForce = 10f;
-    [SerializeField] private float dashingStaminaUsed = 20;
-    [SerializeField] private float turnSmoothTime = 0.1f;
+    [Header("Physics")]
+    [SerializeField] private Rigidbody rb;
     private float turnSmoothVelocity;
     private bool canMove;
-    private CharacterStats _stats;
+    private float _moveSpeed;
 
     [Header("LockOn")] 
     [SerializeField] private CinemachineVirtualCamera _cameraLockOn;
@@ -60,7 +31,6 @@ public class PlayerController : MonoBehaviour
     private Collider[] _enemies;
     
     [Header("Collider")] 
-    [SerializeField] private LayerMask _groundLayer;
     [SerializeField] private GameObject _groundCheck;
     [SerializeField] private GameObject _attackPoint;
     private bool _canAttack;
@@ -80,11 +50,6 @@ public class PlayerController : MonoBehaviour
     private string animation_IsGrounded = "IsGrounded";
     private string animation_Jumping = "Jumping";
     UpdateAnimation _updateAnimation = new UpdateAnimation();
-
-
-
-    
-    
     
     
     public bool IsLocked
@@ -93,18 +58,15 @@ public class PlayerController : MonoBehaviour
         set => _isLocked = value;
     }
 
-    private void Awake()
+    protected override void Start()
     {
-        
-    }
-
-    private void Start()
-    {
+        base.Start();
         //set attributes
         _canAttack = true;
-        _moveSpeed = walkingSpeed;
+        _moveSpeed = _stats.walkingSpeed;
+        // _moveSpeed = walkingSpeed;
 
-        if (!(tapAndHold.action.interactions.Contains("Hold") && tapAndHold.action.interactions.Contains("SlowTap")))
+        if (!(_stats.actionTapAndHold.action.interactions.Contains("Hold") && _stats.actionTapAndHold.action.interactions.Contains("SlowTap")))
         {
             Debug.Log("exiting contain");
             return;
@@ -127,14 +89,6 @@ public class PlayerController : MonoBehaviour
         if (_cameraAnimator == null)
         {
             _cameraAnimator = GameObject.FindWithTag("CamState").GetComponent<Animator>();
-        }
-        if (_stats == null)
-        {
-            _stats = GetComponent<CharacterStats>();
-            if (_stats == null)
-            {
-                _stats = gameObject.AddComponent<CharacterStats>();
-            }
         }
         
         //check missing cam info
@@ -159,35 +113,36 @@ public class PlayerController : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    protected override void Update()
     {
-        if (_stats.IsAlive)
+        base.Update();
+        if (IsAlive)
         {
             //move
-            Vector2 movement = moveControl.action.ReadValue<Vector2>();
+            Vector2 movement = _stats.actionMoveControl.action.ReadValue<Vector2>();
             //normalize vector move
             Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
         
             //multi-interaction
-            tapAndHold.action.started += context =>
+            _stats.actionTapAndHold.action.started += context =>
             {
                 if (context.interaction is SlowTapInteraction)
                 {
                     Jump();
                 }
             };
-            tapAndHold.action.performed += context =>
+            _stats.actionTapAndHold.action.performed += context =>
             {
                 if (context.interaction is HoldInteraction)
                 {
                     Sprint();
                 }
             };
-            tapAndHold.action.canceled += context => {
+            _stats.actionTapAndHold.action.canceled += context => {
                 if (context.interaction is HoldInteraction)
                 {
                     playerAnimator.SetBool(animation_IsRunning, false);
-                    _moveSpeed = walkingSpeed;
+                    _moveSpeed = _stats.walkingSpeed;
                 }
             };
             
@@ -212,7 +167,7 @@ public class PlayerController : MonoBehaviour
             }
         
             //update attacking
-            if (lightAtk.action.triggered)
+            if (_stats.actionLightAtk.action.triggered)
             {
                 Attacking();
                 rb.velocity = Vector3.zero;
@@ -226,8 +181,6 @@ public class PlayerController : MonoBehaviour
                 canMove = false;
             }
             _updateAnimation.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
-            
-            //Regen stamina
         }
 
     }
@@ -237,7 +190,7 @@ public class PlayerController : MonoBehaviour
     private void FixedUpdate()
     {
         //isGround check
-        _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.125f, 0.5f), Quaternion.identity, _groundLayer);
+        _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.125f, 0.5f), Quaternion.identity, _stats.groundLayer);
         //When player falling
         if (rb.velocity.y < 0 && !_isGrounded)
         {
@@ -254,31 +207,31 @@ public class PlayerController : MonoBehaviour
 
     private void NorDashing()
     {
-        if (_stats.CurrentStamina > dashingStaminaUsed)
+        if (CurrentStamina > _stats.rollingStaminaUsed)
         {
-            rb.AddForce(transform.forward * dashForce, ForceMode.Impulse);
+            rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
             canDash = false;
-            _stats.CurrentStamina -= dashingStaminaUsed;
-           StartCoroutine(DashCooldown(1f));
+            CurrentStamina -= _stats.rollingStaminaUsed;
+            StartCoroutine(DashCooldown(1f));
         }
     }
 
     private void FocusDashing(Vector3 direction, Vector2 controller)
     {
-        if (_stats.CurrentStamina > dashingStaminaUsed)
+        if (CurrentStamina > _stats.rollingStaminaUsed)
         {
             if (controller == Vector2.zero)
             {
-                rb.AddForce(-transform.forward * dashForce, ForceMode.Impulse);
+                rb.AddForce(-transform.forward * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
-                _stats.CurrentStamina -= dashingStaminaUsed;
+                CurrentStamina -= _stats.rollingStaminaUsed;
                 StartCoroutine(DashCooldown(1f));
             }
             else
             {
-                rb.AddForce(direction * dashForce, ForceMode.Impulse);
+                rb.AddForce(direction * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
-                _stats.CurrentStamina -= dashingStaminaUsed;
+                CurrentStamina -= _stats.rollingStaminaUsed;
                 StartCoroutine(DashCooldown(1f));
             }
         }
@@ -293,41 +246,28 @@ public class PlayerController : MonoBehaviour
         if (direction.magnitude >= 0.1f && _isGrounded)
         {
             float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
-            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, _stats.turnSmoothTime);
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             
             //Update movement new naimation
             rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-
-            //update movement old animation
-            // if (!playerAnimator.GetBool(animation_IsRunning))
-            // {
-            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            // }
-            // else if (playerAnimator.GetBool(animation_IsRunning))
-            // {
-            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            // }
         }
         else //Running
         {
-            // playerAnimator.SetBool(animation_IsRunning, false); old animation
-            _moveSpeed = walkingSpeed;
+            _moveSpeed = _stats.walkingSpeed;
         }
        
 
         //Add ground friction
         if (_isGrounded)
         {
-            // playerAnimator.SetBool(animation_Falling, false); old animation
             rb.drag = _groundDrag;
             
             //Dashing
-            if (dash.action.triggered && canDash)
+            if (_stats.actionRolling.action.triggered && canDash)
             {
-                // playerAnimator.SetTrigger(animation_Roll); old animation
                 NorDashing();
             }
         }
@@ -335,8 +275,6 @@ public class PlayerController : MonoBehaviour
         {
             rb.drag = 0f;
         }
-        // playerAnimator.SetBool(animation_IsGrounded, _isGrounded); old animation
-        // _updateAnimation.NorWalk(playerAnimator, rb, direction);
     }
 
     private Vector3 dashDir;
@@ -347,42 +285,29 @@ public class PlayerController : MonoBehaviour
         if (direction.magnitude >= 0.1f && _isGrounded)
         {
             float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
-            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, _stats.turnSmoothTime);
             transform.rotation = Quaternion.Euler(0f, angle, 0f);
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             dashDir = moveDir;
-            //Update movement new naimation
             rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-
-            //update movement old animation
-            // if (!playerAnimator.GetBool(animation_IsRunning))
-            // {
-            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            // }
-            // else if (playerAnimator.GetBool(animation_IsRunning))
-            // {
-            //     rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-            // }
+            
         }
         else //Running
         {
-            // playerAnimator.SetBool(animation_IsRunning, false); old animation
-            _moveSpeed = walkingSpeed;
+            _moveSpeed = _stats.walkingSpeed;
         }
        
 
         //Add ground friction
         if (_isGrounded)
         {
-            // playerAnimator.SetBool(animation_Falling, false); old animation
             rb.drag = _groundDrag;
             
             //Dashing
-            if (dash.action.triggered && canDash)
+            if (_stats.actionRolling.action.triggered && canDash)
             {
-                // playerAnimator.SetTrigger(animation_Roll); old animation
-                FocusDashing(dashDir, moveControl.action.ReadValue<Vector2>());
+                FocusDashing(dashDir, _stats.actionMoveControl.action.ReadValue<Vector2>());
             }
         }
         else
@@ -392,16 +317,12 @@ public class PlayerController : MonoBehaviour
         
         Vector3 _direction = _cameraLockOn.GetComponent<SecCamera>().Target.position - this.transform.position;
         transform.rotation = Quaternion.LookRotation(new Vector3(_direction.x, 0, _direction.z));
-        
-        // _updateAnimation.FocusWalk(playerAnimator, direction.x, direction.z);
-        // transform.LookAt(_cameraLockOn.LookAt.transform, Vector3.up);
     }
     
     //player sprint
     public void Sprint()
     {
-        // playerAnimator.SetBool(animation_IsRunning, true); old animation
-        _moveSpeed = runningSpeed;
+        _moveSpeed = _stats.runningSpeed;
     }
 
     //player jump
@@ -409,8 +330,7 @@ public class PlayerController : MonoBehaviour
     {
         if (_isGrounded && canMove)
         {
-            // playerAnimator.SetTrigger(animation_Jumping); old animation
-            rb.AddForce(Vector3.up * jumpingForce, ForceMode.Impulse);
+            rb.AddForce(Vector3.up * _stats.jumpingForce, ForceMode.Impulse);
         }
     }
 
@@ -434,7 +354,6 @@ public class PlayerController : MonoBehaviour
         {
             _canAttack = false;
             _currentSwordAtkState += 1;
-            // playerAnimator.SetInteger(swordAttackState, _currentSwordAtkState);
         }
     }
 
@@ -448,7 +367,6 @@ public class PlayerController : MonoBehaviour
             {
                 _currentSwordAtkState = 0;
                 timer = 0;
-                // playerAnimator.SetInteger(swordAttackState, _currentSwordAtkState);
             }
 
             yield return null;
@@ -475,13 +393,9 @@ public class PlayerController : MonoBehaviour
         foreach (Collider enemy in enemies)
         {
             GameObject _enemy = enemy.gameObject;
-            if (_enemy.GetComponent<ApplyDamage>())
+            if (_enemy.CompareTag("Boss"))
             {
-                _enemy.GetComponent<ApplyDamage>().TakeDamage(10f);
-            }
-            else if (!_enemy.GetComponent<ApplyDamage>())
-            {
-                Debug.Log($"Cant do damage to {enemy.name} : no ApplyDamage Component");
+                _enemy.GetComponent<MonsterStats>().TakeDamage(_stats.swordLightAtkDamage);
             }
         }
     }
@@ -498,7 +412,6 @@ public class PlayerController : MonoBehaviour
 
     private void OnDrawGizmos()
     {
-        // Gizmos.DrawWireSphere(transform.position, _radiusSphereOverlap);
         Gizmos.DrawWireSphere(_attackPoint.transform.position, _meleeRange);
     }
 }
@@ -520,23 +433,6 @@ public class UpdateAnimation
     private float _norWalkX = 0;
     public void NorWalk(Animator animator, Rigidbody rb, Vector3 direction)
     {
-        // if (rb.velocity.magnitude >= 0.1f)
-        // {  
-        //     _norWalkY += Time.deltaTime;
-        //     
-        // }
-        // else
-        // {
-        //     if (_norWalkY > 0.1f)
-        //     {
-        //         _norWalkY -= Time.deltaTime;
-        //     }
-        //     else
-        //     {
-        //         _norWalkY = 0;
-        //     }
-        // }
-
         _norWalkY = Mathf.Abs(direction.z);
         _norWalkX = direction.x;
 

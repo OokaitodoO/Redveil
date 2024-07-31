@@ -4,8 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
-public class Boss : MonoBehaviour
+public class Boss : MonsterStats
 {
+    [Header("Preset")] 
+    // [SerializeField] private BossSettingPreset _stats;
+    
+    [Header("Attributes")]
     // Start is called before the first frame update
     [SerializeField] private Transform BossTransform;
     [SerializeField] private Transform movePositionTransform;
@@ -14,7 +18,7 @@ public class Boss : MonoBehaviour
     [SerializeField] private Animator Animator;
     [SerializeField] private Transform Hitbox;
     [SerializeField] private float radius;
-    [SerializeField] private LayerMask playerLayerMask;
+    // [SerializeField] private LayerMask playerLayerMask;
     [SerializeField] private bool attack;
     [SerializeField] private float atkDelay = 0;
     [SerializeField] private int atkcount;
@@ -22,7 +26,7 @@ public class Boss : MonoBehaviour
     private float delay = 2;
     private bool Firstnormal = false;
     [SerializeField] private LineRenderer laser;
-
+    
     
     private enum BossState
     {
@@ -38,10 +42,6 @@ public class Boss : MonoBehaviour
     
     [Header("Setting Damage")] 
     [SerializeField] private float NorAttack = 20;
-
-
-
-    private CharacterStats _stats;
     
     void Awake()
     {
@@ -56,27 +56,14 @@ public class Boss : MonoBehaviour
         Resettransform = new Vector3(0, 0, 0);
     }
 
-    private void Start()
-    {
-        //check missing component
-        if (_stats == null)
-        {
-            _stats = gameObject.GetComponent<CharacterStats>();
-            if (_stats == null)
-            {
-                _stats = gameObject.AddComponent<CharacterStats>();
-            }
-        }
-    }
-    
 
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (_stats.IsAlive)
+        if (IsAlive)
         {
             navMeshAgent.destination = movePositionTransform.position;
-            Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, playerLayerMask);
+            Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, _stats.playerLayer);
             switch (_bossState)
             {
                 case BossState.Idle:
@@ -91,7 +78,6 @@ public class Boss : MonoBehaviour
                 case BossState.LaserEye:
                     LaserEye();
                     break;
-                    
             }    
         }
         else
@@ -169,12 +155,13 @@ public class Boss : MonoBehaviour
 
     public void AttackAnimEvent()
     {
-        Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, playerLayerMask);
+        Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, _stats.playerLayer);
         foreach (Collider player in Player)
         {
-            if (player.GetComponent<ApplyDamage>())
+            GameObject _player = player.gameObject;
+            if (_player.CompareTag("Player"))
             {
-                player.GetComponent<ApplyDamage>().TakeDamage(NorAttack);
+                _player.GetComponent<PlayerStats>().TakeDamage(_stats.normalAttackDamage);
             }
         }
     }
