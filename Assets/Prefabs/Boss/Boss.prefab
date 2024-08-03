@@ -1246,6 +1246,8 @@ GameObject:
   - component: {fileID: 1187578152189264233}
   - component: {fileID: 3752223110280422923}
   - component: {fileID: 3455573330355171324}
+  - component: {fileID: 6431860589830576102}
+  - component: {fileID: 2458565332660217349}
   m_Layer: 0
   m_Name: Boss
   m_TagString: Untagged
@@ -1261,7 +1263,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3902637886810267524}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0.9999023, z: -0, w: 0.013980578}
+  m_LocalRotation: {x: 0, y: -0.9999023, z: 0, w: 0.013979705}
   m_LocalPosition: {x: 1.3, y: 0.0625, z: 41.82}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -1344,6 +1346,7 @@ MonoBehaviour:
   laser: {fileID: 7671655870496048099}
   _bossState: 0
   cooldown: 0
+  NorAttack: 20
 --- !u!195 &3455573330355171324
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1366,6 +1369,37 @@ NavMeshAgent:
   m_BaseOffset: 0
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &6431860589830576102
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3902637886810267524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 59274be8376340db9501354c7535735f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  MAXHEALTH: 10000
+  _currentHealth: 0
+  MAXSTAMINA: 0
+  _currentStamina: 0
+  StaminaRegenRate: 0.5
+  HpBar: {fileID: 0}
+  StaminaBar: {fileID: 0}
+--- !u!114 &2458565332660217349
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3902637886810267524}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c7a14e38a4152db4cb830e80604c5028, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &4207659124110605240
 GameObject:
   m_ObjectHideFlags: 0

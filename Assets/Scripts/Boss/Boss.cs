@@ -1,14 +1,19 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
+using Task = System.Threading.Tasks.Task;
 
 public class Boss : MonoBehaviour
 {
     // Start is called before the first frame update
-    [SerializeField] private Transform BossTransform;
-    [SerializeField] private Transform movePositionTransform;
+    [SerializeField] private Transform BossLaserpoint;
+    [SerializeField] private Transform Laserfirstpoint;
+    private Transform LaserfirstpointOrigin;
+    private Transform playerlastpos;
+    [SerializeField] private Transform playerpos;
     private Vector3 Resettransform;
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;
@@ -22,6 +27,7 @@ public class Boss : MonoBehaviour
     private float delay = 2;
     private bool Firstnormal = false;
     [SerializeField] private LineRenderer laser;
+    private float timer;
 
     
     private enum BossState
@@ -75,8 +81,9 @@ public class Boss : MonoBehaviour
     {
         if (_stats.IsAlive)
         {
-            navMeshAgent.destination = movePositionTransform.position;
+            navMeshAgent.destination = playerpos.position;
             Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, playerLayerMask);
+            
             switch (_bossState)
             {
                 case BossState.Idle:
@@ -90,6 +97,7 @@ public class Boss : MonoBehaviour
                     break;
                 case BossState.LaserEye:
                     LaserEye();
+                    
                     break;
                     
             }    
@@ -141,27 +149,49 @@ public class Boss : MonoBehaviour
         Animator.SetBool("IsRunning",false);
         navMeshAgent.speed = 0;
     }
-    public void LaserEye()
+    public async void LaserEye()
     {
         Animator.SetBool("Islaser",true);
         Animator.SetBool("IsAttack",false);
         Animator.SetBool("IsRunning",false); 
         navMeshAgent.speed = 0;
-        laser.SetPosition(0,BossTransform.position);
-        laser.SetPosition(1,movePositionTransform.position);
+        await GetPosLaserTime(1);
+        await LaserTime(1);
+        Laserfirstpoint.localPosition = new Vector3(0,0,5.34f);
         Firstnormal = false;
-        _bossState = BossState.Idle;
+        //_bossState = BossState.Chasing;
     }
 
+    private async Task GetPosLaserTime(float duration)
+    {
+        float end = Time.time + duration;
+        while (Time.time < end)
+        {
+            playerlastpos = playerpos;
+            await Task.Yield();
+        }
+    }
+    private async Task LaserTime(float duration)
+    {
+        float end = Time.time + duration;
+        Vector3 direction = playerlastpos.position - this.transform.position;
+        while (Time.time < end)
+        {
+            laser.SetPosition(0,BossLaserpoint.position);
+            laser.SetPosition(1, Laserfirstpoint.position);
+            Laserfirstpoint.position += direction * Time.deltaTime * 2;
+            await Task.Yield();
+        }
+        LaserReset();
+    }
     private IEnumerator DelayAtk()
     {
         Animator.SetBool("Delayatk",true);
         yield return new WaitForSeconds(delay);
-        LaserReset();
         _bossState = BossState.Chasing;
     }
 
-    private void LaserReset()
+    private void LaserReset() //Reset LineRender
     {
         laser.SetPosition(0,Resettransform);
         laser.SetPosition(1,Resettransform);
