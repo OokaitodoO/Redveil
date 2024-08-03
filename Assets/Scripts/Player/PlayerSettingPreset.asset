@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dbb392af5c871f24f9e5f7a5c2c10abd, type: 3}
+  m_Name: PlayerSettingPreset
+  m_EditorClassIdentifier: 
+  MAXHEALTH: 100
+  MAXSTAMINA: 100
+  StaminaRegenRate: 10
+  walkingSpeed: 20
+  runningSpeed: 35
+  jumpingForce: 12
+  rollingForce: 10
+  rollingStaminaUsed: 20
+  turnSmoothTime: 0.25
+  IsAlive: 1
+  groundLayer:
+    serializedVersion: 2
+    m_Bits: 128
+  swordLightAtkDamage: 10
+  actionMoveControl: {fileID: -8136468890733425179, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionRolling: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionChangeWeapon: {fileID: 1382547839320370927, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionLightAtk: {fileID: 8719496396423094130, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionHeavyAtk: {fileID: -7575641133744518523, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionHealing: {fileID: 8280733864120670973, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionTapAndHold: {fileID: 6197914809779771803, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}

@@ -97,13 +97,13 @@ public class SecCamera : MonoBehaviour
         }
         
         //check target die
-        if (lockingTarget != null)
-        {
-            if (!lockingTarget.transform.parent.GetComponent<CharacterStats>().IsAlive)
-            {
-                ResetCam();
-            }    
-        }
+        // if (lockingTarget != null)
+        // {
+        //     if (!lockingTarget.transform.parent.GetComponent<PlayerStats>().IsAlive)
+        //     {
+        //         ResetCam();
+        //     }    
+        // }
     }
 
     public void LockOnTarget()
