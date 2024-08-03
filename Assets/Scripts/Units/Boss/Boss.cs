@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
 
@@ -11,9 +12,8 @@ public class Boss : MonsterStats
     
     [Header("Attributes")]
     // Start is called before the first frame update
-    [SerializeField] private Transform BossTransform;
-    [SerializeField] private Transform movePositionTransform;
-    private Vector3 Resettransform;
+    private Transform playerlastpos;
+    [SerializeField] private Transform playerpos;
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;
     [SerializeField] private Transform Hitbox;
@@ -25,18 +25,21 @@ public class Boss : MonsterStats
     private int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
-    [SerializeField] private LineRenderer laser;
+    public LaserEye _laserEye;
+    private bool Isaction;
     
     
-    private enum BossState
+    
+    public enum BossState
     {
         Idle = 0,
         Chasing = 1,
         NormalAtk = 2,
         LaserEye = 3,
+        Delay = 4,
     }
 
-    [SerializeField] private BossState _bossState;
+    public BossState _bossState;
     
     [SerializeField] private float cooldown;
     
@@ -45,15 +48,11 @@ public class Boss : MonsterStats
     
     void Awake()
     {
-        LaserReset();
         navMeshAgent.GetComponent<NavMeshAgent>();
         Animator.GetComponent<Animator>();
-        laser.GetComponent<LineRenderer>();
-        laser.positionCount = 2;
         attack = false;
         _bossState = BossState.Chasing;
         atkcount = 0;
-        Resettransform = new Vector3(0, 0, 0);
     }
 
 
@@ -62,7 +61,7 @@ public class Boss : MonsterStats
     {
         if (IsAlive)
         {
-            navMeshAgent.destination = movePositionTransform.position;
+            navMeshAgent.destination = playerpos.position;
             Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, _stats.playerLayer);
             switch (_bossState)
             {
@@ -77,6 +76,9 @@ public class Boss : MonsterStats
                     break;
                 case BossState.LaserEye:
                     LaserEye();
+                    break;
+                case BossState.Delay:
+                    StartCoroutine(DelayAtk(Player));
                     break;
             }    
         }
@@ -101,15 +103,20 @@ public class Boss : MonsterStats
     public void Idle()
     {
         navMeshAgent.speed = 0;
-        StartCoroutine(DelayAtk());
+        _bossState = BossState.Delay;
     }
+    
     public void Chasing(Collider[]player)
     {
         Animator.SetBool("IsRunning",true);
         Animator.SetBool("Delayatk",false);
-        navMeshAgent.speed = bossMaxspeed;
+        if (!Isaction)
+        {
+            navMeshAgent.speed = bossMaxspeed;
+        }
         if (player.Length == 0)
         {
+            Animator.SetBool("IsLaser",false);
             if (Firstnormal)
             {
                 _bossState = BossState.LaserEye;
@@ -118,7 +125,6 @@ public class Boss : MonsterStats
         else
         {
                 _bossState = BossState.NormalAtk;
-                Firstnormal = true;
         }
     }
     public void Normalatk()
@@ -126,32 +132,35 @@ public class Boss : MonsterStats
         Animator.SetBool("IsAttack",true);
         Animator.SetBool("IsRunning",false);
         navMeshAgent.speed = 0;
+        Firstnormal = true;
     }
     public void LaserEye()
     {
-        Animator.SetBool("Islaser",true);
-        Animator.SetBool("IsAttack",false);
-        Animator.SetBool("IsRunning",false); 
+        Isaction = true;
         navMeshAgent.speed = 0;
-        laser.SetPosition(0,BossTransform.position);
-        laser.SetPosition(1,movePositionTransform.position);
+        _laserEye.LaserState = true;
         Firstnormal = false;
-        _bossState = BossState.Idle;
+        Animator.SetBool("IsRunning",false);
+        Animator.SetBool("IsLaser",true);
     }
-
-    private IEnumerator DelayAtk()
+    
+    private IEnumerator DelayAtk(Collider[]player)
     {
         Animator.SetBool("Delayatk",true);
         yield return new WaitForSeconds(delay);
-        LaserReset();
-        _bossState = BossState.Chasing;
+        Isaction = false;
+        if (player.Length == 0)
+        {
+            _bossState = BossState.Chasing;
+        }
+        else
+        {
+            Animator.SetBool("IsAttack",true);
+            Animator.SetBool("Delayatk",false);
+            _bossState = BossState.NormalAtk;
+        }
     }
-
-    private void LaserReset()
-    {
-        laser.SetPosition(0,Resettransform);
-        laser.SetPosition(1,Resettransform);
-    }
+    
 
     public void AttackAnimEvent()
     {
