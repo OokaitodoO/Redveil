@@ -5,9 +5,9 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class PlayerStats : MonoBehaviour, IApplyDamage
+public class PlayerStats : MonoBehaviour, IApplyDamage, IStatusUI
 {
-    [SerializeField]protected PlayerStatsPreset _stats;
+    [SerializeField] protected PlayerStatsPreset _stats;
     
     //Attributes
     protected float CurrentHealth;
@@ -26,6 +26,7 @@ public class PlayerStats : MonoBehaviour, IApplyDamage
     protected bool IsAlive;
     
     //UI 
+    [SerializeField] protected GameObject UI;
     [SerializeField] protected Image HpBar;
     [SerializeField] protected Image StaminaBar;
     // Start is called before the first frame update
@@ -35,19 +36,21 @@ public class PlayerStats : MonoBehaviour, IApplyDamage
         CurrentStamina = _stats.MAXSTAMINA;
         IsAlive = true;
         
+        //Create UI
+        CreateUI(GameObject.Find("HUD").transform);
         
         //check missing ref ui
-        if (!gameObject.CompareTag("Player"))
-        {
-            if (HpBar == null)
-            {
-                return;
-            }
-            if (StaminaBar == null)
-            {
-                return;
-            }
-        }
+        // if (!gameObject.CompareTag("Player"))
+        // {
+        //     if (HpBar == null)
+        //     {
+        //         return;
+        //     }
+        //     if (StaminaBar == null)
+        //     {
+        //         return;
+        //     }
+        // }
     }
 
     // Update is called once per frame
@@ -74,6 +77,7 @@ public class PlayerStats : MonoBehaviour, IApplyDamage
             }    
         }
 
+        // UpdateUI();
         UpdateUI();
     }
     
@@ -82,14 +86,28 @@ public class PlayerStats : MonoBehaviour, IApplyDamage
         CurrentHealth = _stats.MAXHEALTH;
     }
     
-    private void UpdateUI()
-    {
-        HpBar.fillAmount = CurrentHealth /  _stats.MAXHEALTH;
-        StaminaBar.fillAmount = CurrentStamina /  _stats.MAXSTAMINA;
-    }
+    // private void UpdateUI()
+    // {
+    //     HpBar.fillAmount = CurrentHealth /  _stats.MAXHEALTH;
+    //     StaminaBar.fillAmount = CurrentStamina /  _stats.MAXSTAMINA;
+    // }
 
     public void TakeDamage(float damage)
     {
         CurrentHealth -= damage;
+    }
+
+    public void UpdateUI()
+    {
+        HpBar.fillAmount = CurrentHealth / _stats.MAXHEALTH;
+        StaminaBar.fillAmount = CurrentStamina / _stats.MAXSTAMINA;
+    }
+
+    public void CreateUI(Transform parent)
+    {
+        UI.transform.parent = parent;
+        RectTransform rect = UI.GetComponent<RectTransform>();
+        rect.offsetMax = Vector2.zero;
+        rect.offsetMin = Vector2.zero;
     }
 }

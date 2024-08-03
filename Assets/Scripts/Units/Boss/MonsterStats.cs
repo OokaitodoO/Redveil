@@ -2,12 +2,17 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.UI;
 
-public class MonsterStats : MonoBehaviour, IApplyDamage
+public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI
 {
     [Header("Setting")]
     [SerializeField] protected BossSettingPreset _stats;
 
+    [Header("UI")] 
+    [SerializeField] protected GameObject UI;
+    [SerializeField] protected Image hpBar;
+    
     protected float CurrentHealth;
     protected bool IsAlive;
     
@@ -28,11 +33,28 @@ public class MonsterStats : MonoBehaviour, IApplyDamage
         {
             IsAlive = true;
         }
+        
+        UpdateUI();
     }
 
     public void TakeDamage(float damage)
     {
         CurrentHealth -= damage;
         Debug.Log($"Take : {damage} damages, HP : {CurrentHealth}");
+    }
+
+    public virtual void UpdateUI()
+    {
+        hpBar.fillAmount = CurrentHealth / _stats.maxHealth;
+    }
+
+    public virtual void CreateUI(Transform parent)
+    {
+        UI.transform.parent = parent;
+        RectTransform rect = UI.GetComponent<RectTransform>();
+        rect.offsetMax = Vector2.zero;
+        rect.offsetMin = Vector2.zero;
+        rect.rotation = Quaternion.identity;
+        // hpBar.transform.parent.position = new Vector3(0, 80, 0);
     }
 }

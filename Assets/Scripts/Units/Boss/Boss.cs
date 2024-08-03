@@ -1,18 +1,15 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
 
 public class Boss : MonsterStats
 {
-    [Header("Preset")] 
-    // [SerializeField] private BossSettingPreset _stats;
-    
     [Header("Attributes")]
     // Start is called before the first frame update
-    private Transform playerlastpos;
     [SerializeField] private Transform playerpos;
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;
@@ -22,6 +19,7 @@ public class Boss : MonsterStats
     [SerializeField] private bool attack;
     [SerializeField] private float atkDelay = 0;
     [SerializeField] private int atkcount;
+    private Transform playerlastpos;
     private int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
@@ -43,8 +41,6 @@ public class Boss : MonsterStats
     
     [SerializeField] private float cooldown;
     
-    [Header("Setting Damage")] 
-    [SerializeField] private float NorAttack = 20;
     
     void Awake()
     {
@@ -53,6 +49,14 @@ public class Boss : MonsterStats
         attack = false;
         _bossState = BossState.Chasing;
         atkcount = 0;
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+
+        playerpos = GameObject.FindWithTag("Player").transform;
+        CreateUI(GameObject.Find("HUD").transform);
     }
 
 
@@ -88,6 +92,7 @@ public class Boss : MonsterStats
             Destroy(this.gameObject, 3);
         }
     }
+    
 
     private void OnDrawGizmos()
     {
@@ -170,7 +175,8 @@ public class Boss : MonsterStats
             GameObject _player = player.gameObject;
             if (_player.CompareTag("Player"))
             {
-                _player.GetComponent<PlayerStats>().TakeDamage(_stats.normalAttackDamage);
+                // _player.GetComponent<PlayerStats>().TakeDamage(_stats.normalAttackDamage);
+                _player.GetComponent<PlayerStats>().TakeDamage(0);
             }
         }
     }

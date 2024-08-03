@@ -61,6 +61,7 @@ public class PlayerController : PlayerStats
     protected override void Start()
     {
         base.Start();
+        
         //set attributes
         _canAttack = true;
         _moveSpeed = _stats.walkingSpeed;
