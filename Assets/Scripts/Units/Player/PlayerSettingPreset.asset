@@ -17,7 +17,8 @@ MonoBehaviour:
   StaminaRegenRate: 10
   walkingSpeed: 20
   runningSpeed: 35
-  jumpingForce: 12
+  jumpingForce: 6
+  jumpStaminaUsed: 10
   rollingForce: 10
   rollingStaminaUsed: 20
   turnSmoothTime: 0.25

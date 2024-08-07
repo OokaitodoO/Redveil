@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using Cinemachine;
 using TMPro;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -23,7 +24,8 @@ public class PlayerController : PlayerStats
 
     [Header("LockOn")] 
     [SerializeField] private CinemachineVirtualCamera _cameraLockOn;
-    [SerializeField] private CinemachineFreeLook _cameraFreeLook;
+    [SerializeField] private CameraAimController _cameraAim;
+    // [SerializeField] private CinemachineFreeLook _cameraFreeLook;
     [SerializeField] private Animator _cameraAnimator;
     [SerializeField] private float _radiusSphereOverlap;
     private string cameraAnimator_LockOn = "LockOn";
@@ -40,8 +42,9 @@ public class PlayerController : PlayerStats
     [SerializeField] private float _groundDrag;
 
     [Header("Animation")] 
-    [SerializeField] private GameObject tail;
+    // [SerializeField] private GameObject tail;
     public Animator playerAnimator;
+    private PlayerUpdateAnimation _animationController;
     private bool canDash = true;
     private string animation_directionMagnitude = "directionMagnitude";
     private string animation_Roll = "Roll";
@@ -49,7 +52,7 @@ public class PlayerController : PlayerStats
     private string animation_Falling = "Falling";
     private string animation_IsGrounded = "IsGrounded";
     private string animation_Jumping = "Jumping";
-    UpdateAnimation _updateAnimation = new UpdateAnimation();
+    // UpdateAnimation _updateAnimation = new UpdateAnimation();
     
     
     public bool IsLocked
@@ -72,7 +75,8 @@ public class PlayerController : PlayerStats
             Debug.Log("exiting contain");
             return;
         }
-        DisableTail();
+
+        #region TakeMissingComponent
         
         //check missing component
         if(mainCam == null)
@@ -83,24 +87,11 @@ public class PlayerController : PlayerStats
         {
             _cameraLockOn = GameObject.FindWithTag("CamLock").GetComponent<CinemachineVirtualCamera>();
         }
-        if (_cameraFreeLook == null)
-        {
-            _cameraFreeLook = GameObject.FindWithTag("CamFreelook").GetComponent<CinemachineFreeLook>();
-        }
         if (_cameraAnimator == null)
         {
             _cameraAnimator = GameObject.FindWithTag("CamState").GetComponent<Animator>();
         }
         
-        //check missing cam info
-        if (_cameraFreeLook.LookAt == null)
-        {
-            _cameraFreeLook.LookAt = lookAtTransform;
-        }
-        if (_cameraFreeLook.Follow == null)
-        {
-            _cameraFreeLook.Follow = transform;
-        }
         
         //Move to camera script
         if (_cameraLockOn.LookAt == null)
@@ -111,6 +102,19 @@ public class PlayerController : PlayerStats
         {
             _cameraLockOn.Follow = transform;
         }
+        
+        //update animation script
+        if (!GetComponent<PlayerUpdateAnimation>())
+        {
+            _animationController = gameObject.AddComponent<PlayerUpdateAnimation>();
+        }
+        else
+        {
+            _animationController = GetComponent<PlayerUpdateAnimation>();
+        }
+
+        #endregion
+        
     }
 
     // Update is called once per frame
@@ -142,29 +146,35 @@ public class PlayerController : PlayerStats
             _stats.actionTapAndHold.action.canceled += context => {
                 if (context.interaction is HoldInteraction)
                 {
-                    playerAnimator.SetBool(animation_IsRunning, false);
                     _moveSpeed = _stats.walkingSpeed;
                 }
             };
             
-            //check lock on target mode
-            if (!_isLocked)
+            //define player move set
+            if (!_isLocked && !_cameraAim.IsAiming)
             {
                 if (canMove)
                 {
                     NorMove(direction);
                 }
-                _updateAnimation.NorWalk(playerAnimator, rb, direction);
+                _animationController.NorWalk(playerAnimator, rb, direction);
                 
             }
-            else
+            else if(_isLocked && !_cameraAim.IsAiming)
             {
                 if (canMove)
                 {
                     FocusMove(direction);
                 }
-                _updateAnimation.FocusWalk(playerAnimator, direction.x, direction.z);
+                _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
                 
+            }
+            else if (!_isLocked && _cameraAim.IsAiming)
+            {
+                if (canMove)
+                {
+                    AimMove(direction);
+                }
             }
         
             //update attacking
@@ -181,13 +191,11 @@ public class PlayerController : PlayerStats
             {
                 canMove = false;
             }
-            _updateAnimation.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
+            _animationController.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
         }
 
     }
-
     
-
     private void FixedUpdate()
     {
         //isGround check
@@ -199,6 +207,7 @@ public class PlayerController : PlayerStats
         }
     }
 
+    #region Rolling
     //Use for test (will change base on stamina)
     IEnumerator DashCooldown(float timeToCooldown)
     {
@@ -238,8 +247,11 @@ public class PlayerController : PlayerStats
         }
         
     }
-
     
+
+    #endregion
+    
+    #region Moving
     //Moving character
     public void NorMove(Vector3 direction)
     {
@@ -254,10 +266,6 @@ public class PlayerController : PlayerStats
             
             //Update movement new naimation
             rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
-        }
-        else //Running
-        {
-            _moveSpeed = _stats.walkingSpeed;
         }
        
 
@@ -277,11 +285,10 @@ public class PlayerController : PlayerStats
             rb.drag = 0f;
         }
     }
-
+    
     private Vector3 dashDir;
     public void FocusMove(Vector3 direction)
     {
-        
         //IsGrounded walking
         if (direction.magnitude >= 0.1f && _isGrounded)
         {
@@ -293,10 +300,6 @@ public class PlayerController : PlayerStats
             dashDir = moveDir;
             rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
             
-        }
-        else //Running
-        {
-            _moveSpeed = _stats.walkingSpeed;
         }
        
 
@@ -316,9 +319,30 @@ public class PlayerController : PlayerStats
             rb.drag = 0f;
         }
         
-        Vector3 _direction = _cameraLockOn.GetComponent<SecCamera>().Target.position - this.transform.position;
+        Vector3 _direction = _cameraLockOn.GetComponent<CameraTargetLockingController>().Target.position - this.transform.position;
         transform.rotation = Quaternion.LookRotation(new Vector3(_direction.x, 0, _direction.z));
     }
+
+    public void AimMove(Vector3 direction)
+    {
+        float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
+        float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, _stats.turnSmoothTime);
+        // transform.rotation = Quaternion.Euler(0f, angle, 0f);
+        
+        if (direction.magnitude >= 0.1f && _isGrounded)
+        {
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            rb.velocity += moveDir.normalized * (_moveSpeed/2 * Time.deltaTime);
+            Quaternion rotation = Quaternion.Euler(0, mainCam.transform.eulerAngles.y, 0);
+            transform.rotation = Quaternion.Lerp(transform.rotation, rotation, _stats.turnSmoothTime);
+        }
+        else if(direction.magnitude < 0.1f && _isGrounded)
+        {
+            Quaternion rotation = Quaternion.Euler(0, mainCam.transform.eulerAngles.y, 0);
+            transform.rotation = Quaternion.Lerp(transform.rotation, rotation, _stats.turnSmoothTime);
+        }
+    }
+    
     
     //player sprint
     public void Sprint()
@@ -335,19 +359,9 @@ public class PlayerController : PlayerStats
         }
     }
 
-    public void TriggerCamState()
-    {
-        if (_cameraAnimator.GetBool(cameraAnimator_LockOn))
-        {
-            _cameraAnimator.SetBool(cameraAnimator_LockOn,false);
-        }
-        else
-        {
-            _cameraAnimator.SetBool(cameraAnimator_LockOn,true);
-        }
-    }
+    #endregion
 
-
+    #region Attacking
     private string swordAttackState = "swordAttackState";
     public void Attacking()
     {
@@ -401,15 +415,22 @@ public class PlayerController : PlayerStats
         }
     }
     
-    void EnableTail()
+
+    #endregion
+    public void TriggerCamState()
     {
-        tail.SetActive(true);
+        if (_cameraAnimator.GetBool(cameraAnimator_LockOn))
+        {
+            _cameraAnimator.SetBool(cameraAnimator_LockOn,false);
+        }
+        else
+        {
+            _cameraAnimator.SetBool(cameraAnimator_LockOn,true);
+        }
     }
 
-    void DisableTail() 
-    { 
-        tail.SetActive(false);
-    }
+
+    
 
     private void OnDrawGizmos()
     {

@@ -14,7 +14,8 @@ public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI
     [SerializeField] protected Image hpBar;
     
     protected float CurrentHealth;
-    protected bool IsAlive;
+    public bool IsAlive;
+    
     
     // Start is called before the first frame update
     protected virtual void Start()
@@ -50,6 +51,7 @@ public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI
 
     public virtual void CreateUI(Transform parent)
     {
+        Debug.Log($"Boss UI created");
         UI.transform.parent = parent;
         RectTransform rect = UI.GetComponent<RectTransform>();
         rect.offsetMax = Vector2.zero;

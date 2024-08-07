@@ -65,17 +65,14 @@ public class PlayerStats : MonoBehaviour, IApplyDamage, IStatusUI
             IsAlive = true;
         }
 
-        if (gameObject.CompareTag("Player"))
+        if (CurrentStamina >= 100)
         {
-            if (CurrentStamina >= 100)
-            {
-                CurrentStamina = 100;
-            }
-            else if(CurrentStamina < 100)
-            {
-                CurrentStamina += _stats.StaminaRegenRate * Time.deltaTime;
-            }    
+            CurrentStamina = 100;
         }
+        else if(CurrentStamina < 100)
+        {
+            CurrentStamina += _stats.StaminaRegenRate * Time.deltaTime;
+        }  
 
         // UpdateUI();
         UpdateUI();

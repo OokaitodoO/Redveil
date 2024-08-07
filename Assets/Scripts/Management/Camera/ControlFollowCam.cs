@@ -7,7 +7,9 @@ public class ControlFollowCam : MonoBehaviour
 {
     // [SerializeField] private InputActionReference _moveCam;
     [SerializeField] private Transform player;
-    [FormerlySerializedAs("_CV")] [SerializeField] private CinemachineVirtualCamera cv;
+    [FormerlySerializedAs("_CV")] 
+    [SerializeField] private CinemachineVirtualCamera cv;
+    [SerializeField] private CinemachineVirtualCamera cvAim;
     // [SerializeField] private Transform mainCam;
     // Start is called before the first frame update
     [SerializeField] private bool nothing;
@@ -38,6 +40,25 @@ public class ControlFollowCam : MonoBehaviour
         _enemyTransform = cv.LookAt;
         await Recentering();
         _enemyTransform = cv.LookAt;
+    }
+
+    public async void Aim()
+    {
+        await Aiming();
+    }
+
+    public async Task Aiming()
+    {
+        while (true)
+        {
+            if (Application.isEditor)
+            {
+                if (CinemachineCore.Instance.IsLive(cvAim))
+                {
+                    
+                }
+            }
+        }
     }
 
     public void UnRecentre()

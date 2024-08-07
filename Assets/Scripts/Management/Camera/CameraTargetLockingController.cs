@@ -9,7 +9,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class SecCamera : MonoBehaviour
+public class CameraTargetLockingController : MonoBehaviour
 {
     public Transform dummy;
     [FormerlySerializedAs("player")] [SerializeField] private GameObject playerObj;
@@ -99,7 +99,7 @@ public class SecCamera : MonoBehaviour
         //check target die
         // if (lockingTarget != null)
         // {
-        //     if (!lockingTarget.transform.parent.GetComponent<PlayerStats>().IsAlive)
+        //     if (!lockingTarget.transform.parent.GetComponent<MonsterStats>().IsAlive)
         //     {
         //         ResetCam();
         //     }    
