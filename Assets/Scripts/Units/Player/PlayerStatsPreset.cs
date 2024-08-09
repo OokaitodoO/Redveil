@@ -36,6 +36,6 @@ public class PlayerStatsPreset : ScriptableObject
     public InputActionReference actionLightAtk;
     public InputActionReference actionHeavyAtk;
     public InputActionReference actionHealing;
-    [FormerlySerializedAs("tapAndHold")] public InputActionReference actionTapAndHold;
+    public InputActionReference actionTapAndHold;
     
 }

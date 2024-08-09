@@ -675,6 +675,38 @@ PrefabInstance:
       propertyPath: _cameraFreeLook
       value: 
       objectReference: {fileID: 0}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: _cameraTargetLocking
+      value: 
+      objectReference: {fileID: 942598978}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: playerEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: playerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: playerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2009340355}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: playerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: playerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerPlayerLockingTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: playerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CameraTargetLockingController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: playerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 2600304966865213188, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
       propertyPath: m_Name
       value: Player
@@ -1154,7 +1186,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2833809014627135765, guid: 544035e8c9b09404d836d50a2ee2e9e7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4538345692955959644, guid: 544035e8c9b09404d836d50a2ee2e9e7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1262,6 +1294,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6262854143835599770, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
   m_PrefabInstance: {fileID: 258387811}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &925668703 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+  m_PrefabInstance: {fileID: 258387811}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925668696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8fdb88172fb2cb45a9f194204f8aac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &927507781
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,7 +1499,7 @@ MonoBehaviour:
   m_ShowCameraFrustum: 1
   m_IgnoreTimeScale: 0
   m_WorldUpOverride: {fileID: 0}
-  m_UpdateMethod: 2
+  m_UpdateMethod: 0
   m_BlendUpdateMethod: 1
   m_DefaultBlend:
     m_Style: 1
@@ -1699,6 +1742,37 @@ Transform:
   - {fileID: 1406655728}
   - {fileID: 781679800}
   - {fileID: 95998022}
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1392053606
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1392053607}
+  m_Layer: 0
+  m_Name: GameObject
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1392053607
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1392053606}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: -0.59148484, y: 4.086693, z: -12.603251}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1406655727
@@ -2118,6 +2192,17 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &2009340355 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+  m_PrefabInstance: {fileID: 7047171164479643608}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a3b1f01fe2dbe647bed9439df019783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!4 &2079761938 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7737736649260479512, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
@@ -2426,6 +2511,34 @@ PrefabInstance:
       propertyPath: targetLocator
       value: 
       objectReference: {fileID: 163323042}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: triggerPlayerEvent.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: triggerPlayerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: triggerPlayerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 2009340355}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: triggerPlayerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: triggerPlayerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: TriggerPlayerLockingTarget
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: triggerPlayerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: CameraTargetLockingController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: triggerPlayerEvent.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 5199310182582583401, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
       propertyPath: m_Follow
       value: 
@@ -2496,7 +2609,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a86ce1a45c2563479cd113a2834c37e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cameraTargetLockingController: {fileID: 2009340355}
+  cameraState: {fileID: 1271917321}
+  aimingPoint: {fileID: 142370598}
   aimingInput: {fileID: -2090807155242524375, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  player: {fileID: 925668703}
   IsAiming: 0
 --- !u!114 &7483959549961655583
 MonoBehaviour:
@@ -2545,3 +2662,4 @@ SceneRoots:
   - {fileID: 1708429800}
   - {fileID: 820944037}
   - {fileID: 92066428}
+  - {fileID: 1392053607}
