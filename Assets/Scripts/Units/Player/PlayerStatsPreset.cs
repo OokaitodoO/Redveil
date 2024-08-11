@@ -37,5 +37,6 @@ public class PlayerStatsPreset : ScriptableObject
     public InputActionReference actionHeavyAtk;
     public InputActionReference actionHealing;
     public InputActionReference actionTapAndHold;
-    
+    public InputActionReference actionShoot;
+
 }

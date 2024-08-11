@@ -6,5 +6,6 @@ public enum PlayerMoveState
 {
     NorMove,
     FocusMove,
-    AimMove
+    AimMove,
+    SwordAttacking
 }

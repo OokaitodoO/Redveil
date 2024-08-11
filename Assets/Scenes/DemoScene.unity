@@ -671,6 +671,14 @@ PrefabInstance:
       propertyPath: _cameraAnimator
       value: 
       objectReference: {fileID: 1271917321}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: _maxShootDistance
+      value: 500
+      objectReference: {fileID: 0}
+    - target: {fileID: 2165406100852030912, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      propertyPath: _cameraTargetLocking
+      value: 
+      objectReference: {fileID: 942598978}
     - target: {fileID: 2600304966865213188, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
       propertyPath: m_Name
       value: Player
@@ -718,7 +726,10 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 2600304966865213188, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 925668711}
   m_SourcePrefab: {fileID: 100100000, guid: 514e467c6cb8df74c99c9fd9114aa4de, type: 3}
 --- !u!1 &407832937
 GameObject:
@@ -1265,6 +1276,104 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8fdb88172fb2cb45a9f194204f8aac3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &925668711
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 925668696}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ImpulseDefinition:
+    m_ImpulseChannel: 1
+    m_ImpulseShape: 1
+    m_CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 2.7055943
+        outSlope: 2.7055943
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.0884789
+        value: 0.23938802
+        inSlope: 0.04150438
+        outSlope: 0.04150438
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.6763515
+      - serializedVersion: 3
+        time: 0.28978086
+        value: -0.17854935
+        inSlope: -0.014544716
+        outSlope: -0.014544716
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.50982064
+      - serializedVersion: 3
+        time: 0.63812476
+        value: 0.1560556
+        inSlope: -0.58973414
+        outSlope: -0.58973414
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.17993075
+        outWeight: 0.16120405
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -0.43124145
+        outSlope: -0.43124145
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_ImpulseDuration: 1
+    m_ImpulseType: 0
+    m_DissipationRate: 0.25
+    m_RawSignal: {fileID: 11400000, guid: 796c3eeec48b9464bbcc68bd7aa0b81b, type: 2}
+    m_AmplitudeGain: 1
+    m_FrequencyGain: 1
+    m_RepeatMode: 0
+    m_Randomize: 1
+    m_TimeEnvelope:
+      m_AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_AttackTime: 0
+      m_SustainTime: 0.2
+      m_DecayTime: 0.7
+      m_ScaleWithImpact: 1
+      m_HoldForever: 0
+    m_ImpactRadius: 100
+    m_DirectionMode: 0
+    m_DissipationMode: 2
+    m_DissipationDistance: 1000
+    m_PropagationSpeed: 343
+  m_DefaultVelocity: {x: 0, y: 0, z: -1}
 --- !u!1 &927507781
 GameObject:
   m_ObjectHideFlags: 0
@@ -1349,6 +1458,17 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3985415439064650391, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
   m_PrefabInstance: {fileID: 7047171164479643608}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &942598980 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+  m_PrefabInstance: {fileID: 7047171164479643608}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a3b1f01fe2dbe647bed9439df019783, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &963194225
 GameObject:
   m_ObjectHideFlags: 0
@@ -1867,6 +1987,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _playerObserver: {fileID: 925668704}
+  _aimCamera: {fileID: 7034715902849119071}
+  _impulseSource: {fileID: 925668711}
+  cameraImpulseForce: 1
 --- !u!4 &1585838732
 Transform:
   m_ObjectHideFlags: 0
@@ -2397,6 +2520,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4678972593591621070, guid: bc6a51a2f7f6b0c4c978f5224c67a412, type: 3}
       insertIndex: -1
       addedObject: {fileID: 7483959549961655583}
+    - targetCorrespondingSourceObject: {fileID: 4678972593591621070, guid: bc6a51a2f7f6b0c4c978f5224c67a412, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7483959549961655585}
   m_SourcePrefab: {fileID: 100100000, guid: bc6a51a2f7f6b0c4c978f5224c67a412, type: 3}
 --- !u!1 &5268746928633398366 stripped
 GameObject:
@@ -2544,7 +2670,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4a86ce1a45c2563479cd113a2834c37e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  cameraTargetLockingController: {fileID: 942598980}
+  cameraState: {fileID: 1271917321}
+  aimingPoint: {fileID: 142370598}
   aimingInput: {fileID: -2090807155242524375, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  player: {fileID: 925668704}
   IsAiming: 0
 --- !u!114 &7483959549961655583
 MonoBehaviour:
@@ -2576,6 +2706,29 @@ MonoBehaviour:
   m_Damping: 0
   m_DampingWhenOccluded: 0
   m_OptimalTargetDistance: 0
+--- !u!114 &7483959549961655585
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5268746928633398366}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 00b2d199b96b516448144ab30fb26aed, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ApplyAfter: 2
+  m_ChannelMask: 1
+  m_Gain: 1
+  m_Use2DDistance: 0
+  m_UseCameraSpace: 1
+  m_ReactionSettings:
+    m_SecondaryNoise: {fileID: 0}
+    m_AmplitudeGain: 1
+    m_FrequencyGain: 1
+    m_Duration: 1
+    m_NoiseOffsets: {x: 0, y: 0, z: 0}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

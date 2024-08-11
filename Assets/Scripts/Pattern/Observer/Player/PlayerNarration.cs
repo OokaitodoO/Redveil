@@ -1,11 +1,18 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Cinemachine;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PlayerNarration : MonoBehaviour, IObserver
 {
     [SerializeField] private Observers _playerObserver;
+
+    [Header("Camera")] 
+    [SerializeField] private CinemachineVirtualCamera _aimCamera;
+    [SerializeField] private CinemachineImpulseSource _impulseSource;
+    [FormerlySerializedAs("canemraImpulseForce")] public float cameraImpulseForce;
 
     private void OnEnable()
     {
@@ -36,5 +43,8 @@ public class PlayerNarration : MonoBehaviour, IObserver
     {
         //Custom shooting logic here
         //Player sound
+        //Impulse force camera
+        _impulseSource.GenerateImpulseWithForce(0.25f);
+        //Show visual effect
     }
 }

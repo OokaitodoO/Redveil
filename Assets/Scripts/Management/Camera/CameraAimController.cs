@@ -42,21 +42,29 @@ public class CameraAimController : MonoBehaviour
     {
         if (!cameraTargetLockingController.isLocking)
         {
-            if (aimingInput.action.IsInProgress())
+            if (player.moveState == PlayerMoveState.NorMove || player.moveState == PlayerMoveState.AimMove)
             {
-                IsAiming = true;
-                cameraState.SetBool(_aimingStateName, true);
-                aimingPoint.SetActive(true);
-                player.moveState = PlayerMoveState.AimMove;
+                if (aimingInput.action.IsInProgress())
+                {
+                    IsAiming = true;
+                    cameraState.SetBool(_aimingStateName, true);
+                    aimingPoint.SetActive(true);
+                    player.moveState = PlayerMoveState.AimMove;
+                }
+                else if(!aimingInput.action.IsInProgress())
+                {
+                    IsAiming = false;
+                    cameraState.SetBool(_aimingStateName, false);
+                    aimingPoint.SetActive(false);
+                    player.moveState = PlayerMoveState.NorMove;
+                }    
             }
-            else if(aimingInput.action.WasReleasedThisFrame())
+            else
             {
-                _vCamera.Priority = _oldPriority;
                 IsAiming = false;
                 cameraState.SetBool(_aimingStateName, false);
                 aimingPoint.SetActive(false);
-                player.moveState = PlayerMoveState.NorMove;
-            }    
+            }
         }
     }
 

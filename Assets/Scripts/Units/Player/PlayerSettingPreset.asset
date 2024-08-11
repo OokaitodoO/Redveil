@@ -15,6 +15,7 @@ MonoBehaviour:
   MAXHEALTH: 100
   MAXSTAMINA: 100
   StaminaRegenRate: 10
+  aimingWalkSpeed: 10
   walkingSpeed: 20
   runningSpeed: 35
   jumpingForce: 6
@@ -34,3 +35,4 @@ MonoBehaviour:
   actionHeavyAtk: {fileID: -7575641133744518523, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionHealing: {fileID: 8280733864120670973, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionTapAndHold: {fileID: 6197914809779771803, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionShoot: {fileID: -3932458465645476672, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
