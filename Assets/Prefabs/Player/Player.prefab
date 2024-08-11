@@ -6762,7 +6762,7 @@ GameObject:
   - component: {fileID: 196461797181421061}
   m_Layer: 6
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -6903,7 +6903,7 @@ MonoBehaviour:
   lookAtTransform: {fileID: 7737736649260479512}
   rb: {fileID: 5461153069624391367}
   _cameraLockOn: {fileID: 0}
-  _cameraFreeLook: {fileID: 0}
+  _cameraAim: {fileID: 0}
   _cameraAnimator: {fileID: 0}
   _radiusSphereOverlap: 15
   _isLocked: 0

@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class PlayerStats : MonoBehaviour, IApplyDamage, IStatusUI
+public class PlayerStats : Observers, IApplyDamage, IStatusUI
 {
     [SerializeField] protected PlayerStatsPreset _stats;
     

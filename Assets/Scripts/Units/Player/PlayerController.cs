@@ -10,6 +10,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.Serialization;
 
+[RequireComponent(typeof(PlayerUpdateAnimation))]
 public class PlayerController : PlayerStats
 {
     [Header("CameraRef")]
@@ -53,8 +54,12 @@ public class PlayerController : PlayerStats
     private string animation_IsGrounded = "IsGrounded";
     private string animation_Jumping = "Jumping";
     // UpdateAnimation _updateAnimation = new UpdateAnimation();
+
+
+    [Header("Player shooting gun")] [Tooltip("Define attribute for player shooting gun")] 
+    [SerializeField] private float _maxShootDistance = 100f;
     
-    
+
     public bool IsLocked
     {
         get => _isLocked;
@@ -115,6 +120,8 @@ public class PlayerController : PlayerStats
 
         #endregion
         
+        
+        NotifyObservers(PlayerAction.Test);
     }
 
     // Update is called once per frame
@@ -180,7 +187,7 @@ public class PlayerController : PlayerStats
             //update attacking
             if (_stats.actionLightAtk.action.triggered)
             {
-                Attacking();
+                SwordAttacking();
                 rb.velocity = Vector3.zero;
             }
             if (_currentSwordAtkState == 0)
@@ -363,7 +370,7 @@ public class PlayerController : PlayerStats
 
     #region Attacking
     private string swordAttackState = "swordAttackState";
-    public void Attacking()
+    public void SwordAttacking()
     {
         if (_canAttack)
         {
@@ -414,8 +421,17 @@ public class PlayerController : PlayerStats
             }
         }
     }
-    
 
+    public void GunShooting()
+    {
+        RaycastHit hit;
+        Ray ray;
+        if (Physics.Raycast(_cameraAim.transform.position, Vector3.forward, out hit, _maxShootDistance, LayerManage.instance.GetEnemyLayer()))
+        {
+            Debug.Log($"Cast hit enemy");
+        }
+    }
+    
     #endregion
     public void TriggerCamState()
     {
@@ -436,81 +452,4 @@ public class PlayerController : PlayerStats
     {
         Gizmos.DrawWireSphere(_attackPoint.transform.position, _meleeRange);
     }
-}
-
-public class UpdateAnimation
-{
-    public void Run()
-    {
-        
-    }
-
-    public void Idle()
-    {
-        
-    }
-
-    //need to blend animation
-    private float _norWalkY = 0;
-    private float _norWalkX = 0;
-    public void NorWalk(Animator animator, Rigidbody rb, Vector3 direction)
-    {
-        _norWalkY = Mathf.Abs(direction.z);
-        _norWalkX = direction.x;
-
-        if (_norWalkY > 1)
-        {
-            _norWalkY = 1;
-        }
-        else if (_norWalkY < -1)
-        {
-            _norWalkY = -1;
-        }
-        
-        animator.SetFloat("y", _norWalkY);
-        animator.SetFloat("x", _norWalkX);
-    }
-
-    //need to blend animation
-    public void FocusWalk(Animator animator, float x, float y)
-    {
-        //limit X
-        if (x >= 1)
-        {
-             x = 1;
-        }
-        else if (x <= -1)
-        {
-            x = -1;
-        }
-        //limit Y
-        if (y >= 1)
-        {
-            y = 1;
-        }
-        else if(y <= -1)
-        {
-            y = -1;
-        }
-        
-        //update walk animator
-        animator.SetFloat("x", x);
-        animator.SetFloat("y", y);
-    }
-
-    public void Roll()
-    {
-        
-    }
-
-    public void Attack(Animator animator, string animName,int state)
-    {
-        animator.SetInteger(animName, state);
-    }
-
-    public void Jump()
-    {
-        
-    }
-    
 }
