@@ -26,15 +26,15 @@ public class CameraStateController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        if (aimingButton.action.inProgress)
-        {
-            cameraState.SetBool(aimingState, true);
-            aimingUI.SetActive(true);
-        }
-        else
-        {
-            cameraState.SetBool(aimingState, false);
-            aimingUI.SetActive(false);
-        }
+        // if (aimingButton.action.inProgress)
+        // {
+        //     cameraState.SetBool(aimingState, true);
+        //     aimingUI.SetActive(true);
+        // }
+        // else
+        // {
+        //     cameraState.SetBool(aimingState, false);
+        //     aimingUI.SetActive(false);
+        // }
     }
 }

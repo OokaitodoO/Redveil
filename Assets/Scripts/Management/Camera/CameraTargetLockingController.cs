@@ -3,16 +3,22 @@ using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using Cinemachine;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
 public class CameraTargetLockingController : MonoBehaviour
 {
-    public Transform dummy;
-    [FormerlySerializedAs("player")] [SerializeField] private GameObject playerObj;
+    [FormerlySerializedAs("player")] 
+    [SerializeField] 
+    private GameObject playerObj;
+    public bool isLocking;
+    public UnityEvent triggerPlayerEvent;
+   
     [Header("Lock On")] 
     [SerializeField] private CinemachineVirtualCamera secCamera;
     [SerializeField] private float lockOnDistance = 20;
@@ -20,8 +26,9 @@ public class CameraTargetLockingController : MonoBehaviour
     [SerializeField] private float minimumViewAngle = -50;
     [SerializeField] private float maximumViewAngle = 50;
     
+    [FormerlySerializedAs("LockEnemy")]
     [Header("Input")]
-    [SerializeField] private InputActionReference LockEnemy;
+    [SerializeField] private InputActionReference InputLockEnemy;
 
     [Header("UI Locate target")] 
     [SerializeField] private GameObject UIcanvas;
@@ -42,6 +49,12 @@ public class CameraTargetLockingController : MonoBehaviour
     private void OnEnable()
     {
         UIcanvas.SetActive(false);
+        triggerPlayerEvent.AddListener(TriggerPlayerLockingTarget);
+    }
+
+    private void OnDisable()
+    {
+        triggerPlayerEvent.RemoveListener(TriggerPlayerLockingTarget);
     }
 
     private void Awake()
@@ -51,6 +64,13 @@ public class CameraTargetLockingController : MonoBehaviour
             playerObj = GameObject.FindWithTag("Player");
         }
     }
+    
+    //++++Remind++++
+    //Fix decision to get target (OverlapSphere -> Ray cast with fixed angle value)
+    //Do change target while locking mechanic (move controller's right analog)
+    //Check if target die cancel locking
+    
+    
 
     // Start is called before the first frame update
     void Start()
@@ -58,10 +78,12 @@ public class CameraTargetLockingController : MonoBehaviour
         originLookat = secCamera.LookAt;
         player = playerObj.GetComponent<PlayerController>();
     }
+    
 
     // Update is called once per frame
     void Update()
     {
+        //Get enemies in overlap sphere shape
         Collider[] enemies = Physics.OverlapSphere(playerObj.transform.position, maximumLockOnDistance, LayerManage.instance.GetEnemyLayer());
         if (enemies != null)
         {
@@ -74,18 +96,19 @@ public class CameraTargetLockingController : MonoBehaviour
             Array.Sort(sortEnemies);
         }
         
+        //Check have enemy?
         if (sortEnemies.Length != 0)
         {
-            if (LockEnemy.action.triggered && !player.IsLocked)
+            if (InputLockEnemy.action.triggered && !isLocking)
             {
                 LockOnTarget();
             }
-            else if (LockEnemy.action.triggered && player.IsLocked)
+            else if (InputLockEnemy.action.triggered && isLocking)
             {
                 ResetCam();
             }
 
-            if (player.IsLocked)
+            if (isLocking)
             {
                 //out of range
                 if (Vector3.Distance(lockingTarget.transform.position, playerObj.transform.position) > maximumLockOnDistance)
@@ -110,11 +133,12 @@ public class CameraTargetLockingController : MonoBehaviour
     {
         if (lockingTarget == null)
         {
+            triggerPlayerEvent.Invoke();
             UIcanvas.SetActive(true);
             lockingTarget = sortEnemies[0].targetTransform.gameObject;
             targetLocator.target = lockingTarget.transform;
             secCamera.LookAt = lockingTarget.transform;
-            player.IsLocked = true;
+            isLocking = true;
             player.TriggerCamState();
         }
         
@@ -123,11 +147,12 @@ public class CameraTargetLockingController : MonoBehaviour
     private void ResetCam()
     {
         //reset cam when cancel lock on mode
+        triggerPlayerEvent.Invoke();
         UIcanvas.SetActive(false);
         lockingTarget = null;
         targetLocator.target = null;
         secCamera.LookAt = originLookat;
-        player.IsLocked = false;
+        isLocking = false;
         player.TriggerCamState();
     }
     
@@ -159,6 +184,19 @@ public class CameraTargetLockingController : MonoBehaviour
         public int CompareTo(EnemyDataFormat other)
         {
             return this.distance.CompareTo(other.distance);
+        }
+    }
+
+    public void TriggerPlayerLockingTarget()
+    {
+        Debug.Log($"did event");
+        if (!isLocking)
+        {
+            player.moveState = PlayerMoveState.FocusMove;
+        }
+        else if(isLocking)
+        {
+            player.moveState = PlayerMoveState.NorMove;
         }
     }
 }
