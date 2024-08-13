@@ -27,7 +27,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  swordLightAtkDamage: 10
+  swordLightAtkDamage: 100
   actionMoveControl: {fileID: -8136468890733425179, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionRolling: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionChangeWeapon: {fileID: 1382547839320370927, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}

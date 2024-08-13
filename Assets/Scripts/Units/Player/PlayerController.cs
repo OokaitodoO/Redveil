@@ -187,7 +187,7 @@ public class PlayerController : PlayerStats
             //         AimMove(direction);
             //     }
             // }
-
+            
             if (canMove)
             {
                 switch (moveState)
@@ -225,7 +225,6 @@ public class PlayerController : PlayerStats
             }
             _animationController.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
         }
-
     }
     
     private void FixedUpdate()
@@ -401,7 +400,6 @@ public class PlayerController : PlayerStats
         {
             _canAttack = false;
             _currentSwordAtkState += 1;
-            moveState = PlayerMoveState.SwordAttacking;
         }
     }
 
@@ -415,7 +413,6 @@ public class PlayerController : PlayerStats
             {
                 _currentSwordAtkState = 0;
                 timer = 0;
-                moveState = PlayerMoveState.NorMove;
             }
 
             yield return null;

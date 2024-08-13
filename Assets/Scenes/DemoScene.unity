@@ -131,8 +131,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1162870}
-  m_Layer: 0
-  m_Name: GameObject
+  m_Layer: 12
+  m_Name: LockOnTarget
   m_TagString: LockTarget
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -816,8 +816,8 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 751674340}
-  m_Layer: 0
-  m_Name: GameObject
+  m_Layer: 12
+  m_Name: LockOnTarget
   m_TagString: LockTarget
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -993,7 +993,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2833809014627135765, guid: 544035e8c9b09404d836d50a2ee2e9e7, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4538345692955959644, guid: 544035e8c9b09404d836d50a2ee2e9e7, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2090,16 +2090,8 @@ PrefabInstance:
       objectReference: {fileID: 2079761938}
     - target: {fileID: 3750086216076648264, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_ChildCameras.Array.size
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4025847962641706839, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
-      propertyPath: player
-      value: 
-      objectReference: {fileID: 925668704}
-    - target: {fileID: 4025847962641706839, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
-      propertyPath: aimingPoint
-      value: 
-      objectReference: {fileID: 142370598}
     - target: {fileID: 6132402918080104327, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: UIcanvas
       value: 

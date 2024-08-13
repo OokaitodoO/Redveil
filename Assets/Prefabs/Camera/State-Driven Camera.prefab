@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 473410223509960810}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.000000014901161, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.6209784, y: 3.0405731, z: -13.453583}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -331,6 +331,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3995394212000855317, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
+      propertyPath: InputLook
+      value: 
+      objectReference: {fileID: -3049064241182075861, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
     - target: {fileID: 5283610696135754399, guid: d0a5183a1cf5b314da1a8ceb7afaae95, type: 3}
       propertyPath: m_Name
       value: Camera_3rdPerson_LockingTarget

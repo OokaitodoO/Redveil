@@ -681,6 +681,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 4523599351501782394}
   - {fileID: 1378460372166655110}
   - {fileID: 6476950010318262011}
   - {fileID: 3064857595446002067}
@@ -688,7 +689,6 @@ Transform:
   - {fileID: 9190860538741144193}
   - {fileID: 3117810018085543530}
   - {fileID: 3501874513690852460}
-  - {fileID: 4523599351501782394}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: -178.398, z: 0}
 --- !u!95 &7695364168614418021
@@ -750,6 +750,7 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: 7733b7cc4826cfe4bbd0b9475255b36a, type: 2}
   UI: {fileID: 7923411811323705724}
   hpBar: {fileID: 719486502758065103}
+  IsAlive: 0
   playerpos: {fileID: 0}
   navMeshAgent: {fileID: 4800602123594768623}
   Animator: {fileID: 7695364168614418021}
@@ -761,7 +762,6 @@ MonoBehaviour:
   _laserEye: {fileID: 1830963020129069854}
   _bossState: 0
   cooldown: 0
-  NorAttack: 20
 --- !u!195 &4800602123594768623
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1299,7 +1299,7 @@ Transform:
   m_GameObject: {fileID: 5415729524092107360}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -0, y: 2.55, z: 0.14}
+  m_LocalPosition: {x: 0, y: 2.55, z: 0.14}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
