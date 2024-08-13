@@ -17,7 +17,7 @@ public class CameraTargetLockingController : MonoBehaviour
     [SerializeField] 
     private GameObject playerObj;
     public bool isLocking;
-    public UnityEvent triggerPlayerEvent;
+    [HideInInspector] public UnityEvent triggerPlayerEvent;
    
     [Header("Lock On")] 
     [SerializeField] private CinemachineVirtualCamera secCamera;
