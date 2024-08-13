@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
+using Random = UnityEngine.Random;
 
 public class Boss : MonsterStats
 {
@@ -23,8 +24,17 @@ public class Boss : MonsterStats
     private int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
+    [Header("RandomSkill")]
+    [SerializeField] private int bossRandomskill;
+    private int bossskill = 3;
+    [Header("LaserEye")]
     public LaserEye _laserEye;
     private bool Isaction;
+    [Header("RockThrow")] 
+    public RockThrow _RockThrow;
+    [Header("Rotation")]
+    [SerializeField] private float rotatespd = 20f;
+    private Quaternion RotationTarget;
     
     
     
@@ -35,6 +45,7 @@ public class Boss : MonsterStats
         NormalAtk = 2,
         LaserEye = 3,
         Delay = 4,
+        RockThrow = 5,
     }
 
     public BossState _bossState;
@@ -67,6 +78,10 @@ public class Boss : MonsterStats
         {
             navMeshAgent.destination = playerpos.position;
             Collider[] Player = Physics.OverlapBox(Hitbox.position, CubeHalf,Quaternion.identity, _stats.playerLayer);
+            if (_bossState == BossState.Delay)
+            {
+                
+            }
             switch (_bossState)
             {
                 case BossState.Idle:
@@ -84,6 +99,10 @@ public class Boss : MonsterStats
                 case BossState.Delay:
                     StartCoroutine(DelayAtk(Player));
                     break;
+                case BossState.RockThrow:
+                    RockThrow();
+                    break;
+                    
             }    
         }
         else
@@ -109,6 +128,7 @@ public class Boss : MonsterStats
     {
         navMeshAgent.speed = 0;
         _bossState = BossState.Delay;
+        bossRandomskill = 0;
     }
     
     public void Chasing(Collider[]player)
@@ -124,7 +144,15 @@ public class Boss : MonsterStats
             Animator.SetBool("IsLaser",false);
             if (Firstnormal)
             {
-                _bossState = BossState.LaserEye;
+                bossRandomskill = Random.Range(2, bossskill);
+                if (bossRandomskill == 1)
+                {
+                    _bossState = BossState.LaserEye;
+                }
+                else if (bossRandomskill == 2)
+                {
+                    _bossState = BossState.RockThrow;
+                }
             }
         }
         else
@@ -148,10 +176,17 @@ public class Boss : MonsterStats
         Animator.SetBool("IsRunning",false);
         Animator.SetBool("IsLaser",true);
     }
+    public void RockThrow()
+    {
+        navMeshAgent.speed = 0;
+        _RockThrow.RockThrowState = true;
+    }
     
     private IEnumerator DelayAtk(Collider[]player)
     {
         Animator.SetBool("Delayatk",true);
+        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
+        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
         yield return new WaitForSeconds(delay);
         Isaction = false;
         if (player.Length == 0)
