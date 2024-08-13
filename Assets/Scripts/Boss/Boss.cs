@@ -17,7 +17,7 @@ public class Boss : MonsterStats
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;
     [SerializeField] private Transform Hitbox;
-    [SerializeField] private float radius;
+    [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     // [SerializeField] private LayerMask playerLayerMask;
     [SerializeField] private bool attack;
     [SerializeField] private float atkDelay = 0;
@@ -62,7 +62,7 @@ public class Boss : MonsterStats
         if (IsAlive)
         {
             navMeshAgent.destination = playerpos.position;
-            Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, _stats.playerLayer);
+            Collider[] Player = Physics.OverlapBox(Hitbox.position, CubeHalf,Quaternion.identity, _stats.playerLayer);
             switch (_bossState)
             {
                 case BossState.Idle:
@@ -91,7 +91,7 @@ public class Boss : MonsterStats
 
     private void OnDrawGizmos()
     {
-       Gizmos.DrawWireSphere(Hitbox.position,radius);
+       Gizmos.DrawCube(Hitbox.position,CubeHalf * 2);
     }
 
     public void Bosscooldown()
@@ -164,7 +164,7 @@ public class Boss : MonsterStats
 
     public void AttackAnimEvent()
     {
-        Collider[] Player = Physics.OverlapSphere(Hitbox.position, radius, _stats.playerLayer);
+        Collider[] Player = Physics.OverlapBox(Hitbox.position,CubeHalf,Quaternion.identity , _stats.playerLayer);
         foreach (Collider player in Player)
         {
             GameObject _player = player.gameObject;
