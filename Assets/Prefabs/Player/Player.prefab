@@ -6760,6 +6760,8 @@ GameObject:
   - component: {fileID: 997157249849725775}
   - component: {fileID: 2165406100852030912}
   - component: {fileID: 196461797181421061}
+  - component: {fileID: 1822689816036881526}
+  - component: {fileID: 2736873410071735370}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -6902,7 +6904,7 @@ MonoBehaviour:
   mainCam: {fileID: 0}
   lookAtTransform: {fileID: 7737736649260479512}
   rb: {fileID: 5461153069624391367}
-  _cameraLockOn: {fileID: 0}
+  _cameraTargetLocking: {fileID: 0}
   _cameraAim: {fileID: 0}
   _cameraAnimator: {fileID: 0}
   _radiusSphereOverlap: 15
@@ -6913,6 +6915,8 @@ MonoBehaviour:
   _isGrounded: 0
   _groundDrag: 4.5
   playerAnimator: {fileID: 9149326502804099158}
+  moveState: 0
+  _maxShootDistance: 500
 --- !u!136 &196461797181421061
 CapsuleCollider:
   m_ObjectHideFlags: 0
@@ -6936,6 +6940,116 @@ CapsuleCollider:
   m_Height: 2
   m_Direction: 1
   m_Center: {x: 0, y: 1, z: 0}
+--- !u!114 &1822689816036881526
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2600304966865213188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc2d15ce6d52ecd40a189203c12886da, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &2736873410071735370
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2600304966865213188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 180ecf9b41d478f468eb3e9083753217, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_ImpulseDefinition:
+    m_ImpulseChannel: 1
+    m_ImpulseShape: 1
+    m_CustomImpulseShape:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0
+        inSlope: 2.7055943
+        outSlope: 2.7055943
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0.33333334
+      - serializedVersion: 3
+        time: 0.0884789
+        value: 0.23938802
+        inSlope: 0.04150438
+        outSlope: 0.04150438
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.6763515
+      - serializedVersion: 3
+        time: 0.28978086
+        value: -0.17854935
+        inSlope: -0.014544716
+        outSlope: -0.014544716
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0.50982064
+      - serializedVersion: 3
+        time: 0.63812476
+        value: 0.1560556
+        inSlope: -0.58973414
+        outSlope: -0.58973414
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0.17993075
+        outWeight: 0.16120405
+      - serializedVersion: 3
+        time: 1
+        value: 0
+        inSlope: -0.43124145
+        outSlope: -0.43124145
+        tangentMode: 34
+        weightedMode: 0
+        inWeight: 0.33333334
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    m_ImpulseDuration: 1
+    m_ImpulseType: 0
+    m_DissipationRate: 0.25
+    m_RawSignal: {fileID: 11400000, guid: 796c3eeec48b9464bbcc68bd7aa0b81b, type: 2}
+    m_AmplitudeGain: 1
+    m_FrequencyGain: 1
+    m_RepeatMode: 0
+    m_Randomize: 1
+    m_TimeEnvelope:
+      m_AttackShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_DecayShape:
+        serializedVersion: 2
+        m_Curve: []
+        m_PreInfinity: 2
+        m_PostInfinity: 2
+        m_RotationOrder: 4
+      m_AttackTime: 0
+      m_SustainTime: 0.2
+      m_DecayTime: 0.7
+      m_ScaleWithImpact: 1
+      m_HoldForever: 0
+    m_ImpactRadius: 100
+    m_DirectionMode: 0
+    m_DissipationMode: 2
+    m_DissipationDistance: 1000
+    m_PropagationSpeed: 343
+  m_DefaultVelocity: {x: 0, y: 0, z: -1}
 --- !u!1 &2614670023262043118
 GameObject:
   m_ObjectHideFlags: 0
