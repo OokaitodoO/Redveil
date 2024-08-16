@@ -127,13 +127,16 @@ public class CameraTargetLockingController : MonoBehaviour
         if (hits.Length > 0 && isLocking)
         {
             Vector2 _lookDirection = InputLook.action.ReadValue<Vector2>();
-            if (_lookDirection.x < 0 && _changeTargetAble)
+            if (_lookDirection.x < 0 && _changeTargetAble) //left side
             {
                 //Change to left target
                 foreach (RaycastHit enemy in hits)
                 {
                     if (lockingTarget != enemy.transform.gameObject)
                     {
+                        // Vector3 cameraRelative = transform.InverseTransformPoint(Camera.main.transform.position);
+                        
+                        
                         lockingTarget = enemy.transform.gameObject;
                         CemeraTargetLocking.LookAt = lockingTarget.transform.GetChild(0);
                         targetLocator.target = lockingTarget.transform.GetChild(0);
