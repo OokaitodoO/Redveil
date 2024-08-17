@@ -126,31 +126,63 @@ public class CameraTargetLockingController : MonoBehaviour
         //Changes target in ray cast
         if (hits.Length > 0 && isLocking)
         {
+            // Vector3 direction = lockingTarget.transform.position - transform.position;
+            // float angle = Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg;
+            // Debug.DrawRay(transform.position, direction, Color.green);
+            // Debug.Log($"angle : {Vector3.Angle(direction, transform.forward)}");
+            
             Vector2 _lookDirection = InputLook.action.ReadValue<Vector2>();
+            RaycastHit _ray;
             if (_lookDirection.x < 0 && _changeTargetAble) //left side
             {
                 //Change to left target
                 foreach (RaycastHit enemy in hits)
                 {
-                    if (lockingTarget != enemy.transform.gameObject)
+                    //Same target
+                    if (enemy.transform.gameObject != lockingTarget)
                     {
-                        // Vector3 cameraRelative = transform.InverseTransformPoint(Camera.main.transform.position);
-                        
-                        
-                        lockingTarget = enemy.transform.gameObject;
-                        CemeraTargetLocking.LookAt = lockingTarget.transform.GetChild(0);
-                        targetLocator.target = lockingTarget.transform.GetChild(0);
-                        Debug.Log($"Change target");
-                        break;
+                        Vector3 _direction = enemy.transform.position - transform.position;
+                        //Enemy left side
+                        if (Vector3.SignedAngle(_direction, Vector3.up, player.transform.forward) < 0)
+                        {
+                            Debug.Log($"Left target : {enemy.transform.name}\nCurrent target : {lockingTarget.name}");
+                            lockingTarget = enemy.transform.gameObject;
+                            targetLocator.target = lockingTarget.transform.GetChild(0);
+                            CemeraTargetLocking.LookAt = lockingTarget.transform.GetChild(0);
+
+                            Debug.Log($"Changed left!!");
+                            break;
+                        }
                     }
                 }
+                
                 //If doesn't have target just return
                 _changeTargetAble = false;
             }
             else if(_lookDirection.x > 0 && _changeTargetAble)
             {
                 //Change to right target
+                foreach (RaycastHit enemy in hits)
+                {
+                    //Same target
+                    if (enemy.transform.gameObject != lockingTarget)
+                    {
+                        Vector3 _direction = enemy.transform.position - player.transform.position;
+                        //Enemy right side
+                        if (Vector3.SignedAngle(_direction, Vector3.up, transform.forward) > 0)
+                        {
+                            Debug.Log($"Right target : {enemy.transform.name}\nCurrent target : {lockingTarget.name}");
+                            lockingTarget = enemy.transform.gameObject;
+                            targetLocator.target = lockingTarget.transform.GetChild(0);
+                            CemeraTargetLocking.LookAt = lockingTarget.transform.GetChild(0);
+
+                            Debug.Log($"Changed right!!");
+                            break;
+                        }
+                    }
+                }
                 //If doesn't have target just return
+                _changeTargetAble = false;
             }
             else if(_lookDirection == Vector2.zero && !_changeTargetAble)
             {
@@ -181,19 +213,41 @@ public class CameraTargetLockingController : MonoBehaviour
         //     }
         // }
         
-        //check target die
+        
+        
         if (lockingTarget != null)
         {
+            //check target die
             if (lockingTarget.TryGetComponent(out MonsterStats monsterStats))
             {
                 if (!monsterStats.IsAlive)
                 {
                     ResetCam();
                 }
-            }    
+            }  
+            
+            //Check out of range
+            if (Vector3.Distance(player.transform.position, lockingTarget.transform.position) > maximumLockOnDistance)
+            {
+                ResetCam();
+            }
         }
     }
 
+    private GameObject FindNearestTarget(RaycastHit[] hits)
+    {
+        GameObject nearestEnemy = hits[0].transform.gameObject;
+        foreach (RaycastHit enemy in hits)
+        {
+            if (Vector3.Distance(enemy.transform.position, player.transform.position) <
+                Vector3.Distance(nearestEnemy.transform.position, player.transform.position))
+            {
+                nearestEnemy = enemy.transform.gameObject;
+            }
+        }
+        return nearestEnemy;
+    }
+    
     private GameObject GetTargetLocking(RaycastHit[] hits, Ray ray)
     {
         //ray cast to enemies
