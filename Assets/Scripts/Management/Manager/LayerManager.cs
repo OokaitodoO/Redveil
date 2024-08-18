@@ -3,9 +3,9 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
-public class LayerManage : MonoBehaviour
+public class LayerManager : MonoBehaviour
 {
-    public static LayerManage instance;
+    public static LayerManager instance;
     [SerializeField] private LayerMask enemyLayer;
     [SerializeField] private LayerMask environmentLayer;
     private void Awake()

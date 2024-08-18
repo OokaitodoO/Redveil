@@ -104,7 +104,7 @@ public class CameraTargetLockingController : MonoBehaviour
         //Check from ray cast
         RaycastHit[] hits;
         Ray ray = new Ray(Camera.main.transform.position + (Camera.main.transform.forward * 10), Camera.main.transform.forward);
-        hits = Physics.SphereCastAll(ray, 10f, maximumLockOnDistance, LayerManage.instance.GetEnemyLayer());
+        hits = Physics.SphereCastAll(ray, 10f, maximumLockOnDistance, LayerManager.instance.GetEnemyLayer());
         
         if (InputLockEnemy.action.triggered && !isLocking)
         {

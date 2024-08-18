@@ -435,13 +435,16 @@ public class PlayerController : PlayerStats
     
     public void AttackingAnimEvent()
     {
-        Collider[] enemies = Physics.OverlapSphere(_attackPoint.transform.position, _meleeRange, LayerManage.instance.GetEnemyLayer());
+        Collider[] enemies = Physics.OverlapSphere(_attackPoint.transform.position, _meleeRange, LayerManager.instance.GetEnemyLayer());
         foreach (Collider enemy in enemies)
         {
             GameObject _enemy = enemy.gameObject;
-            if (_enemy.CompareTag("Boss"))
+            if (_enemy.CompareTag("Boss") || _enemy.CompareTag("Monster"))
             {
-                _enemy.GetComponent<MonsterStats>().TakeDamage(_stats.swordLightAtkDamage);
+                if (_enemy.TryGetComponent(out MonsterStats monsterStats))
+                {
+                    monsterStats.TakeDamage(_stats.swordLightAtkDamage);
+                }
             }
         }
     }
@@ -452,10 +455,21 @@ public class PlayerController : PlayerStats
         if (_stats.actionShoot.action.triggered)
         {
             NotifyObservers(PlayerAction.Shooting);
-            if (Physics.Raycast(_cameraAim.transform.position, _cameraAim.transform.forward, out hit, _maxShootDistance, LayerManage.instance.GetEnemyLayer()))
+            if (Physics.Raycast(_cameraAim.transform.position, _cameraAim.transform.forward, out hit, _maxShootDistance, LayerManager.instance.GetEnemyLayer()))
             {
                 //Custom logic shooting here
                 Debug.Log($"Cast hit enemy");
+                if (hit.transform.CompareTag("Boss") || hit.transform.CompareTag("Monster"))
+                {
+                    if (hit.transform.TryGetComponent(out MonsterStats monsterStats))
+                    {
+                        monsterStats.TakeDamage(_stats.shootingDamage);
+                    }
+                }
+                else if (hit.transform.CompareTag("Environment"))
+                {
+                    //Create bullet holes
+                }
             }
             else
             {

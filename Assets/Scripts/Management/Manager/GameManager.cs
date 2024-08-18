@@ -7,11 +7,13 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
+
+
 public class GameManager : Singleton<GameManager>
 {
     public float CurrentLevelTime;
     public int CurrentLevel;
-
+    
     [Header("Scenes game")]
     [SerializeField] private SceneAsset gameplayScene;
     
@@ -28,5 +30,6 @@ public class GameManager : Singleton<GameManager>
     public void GoExit()
     {
         //exit game here
+        Application.Quit();
     }
 }

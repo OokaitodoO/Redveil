@@ -9,6 +9,8 @@ TagManager:
   - CamLock
   - CamFreelook
   - Boss
+  - Monster
+  - Environment
   layers:
   - Default
   - TransparentFX
