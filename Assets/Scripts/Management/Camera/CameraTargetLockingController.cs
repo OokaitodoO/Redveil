@@ -22,6 +22,7 @@ public class CameraTargetLockingController : MonoBehaviour
     [FormerlySerializedAs("secCamera")]
     [Header("Lock On")] 
     [SerializeField] private CinemachineVirtualCamera CemeraTargetLocking;
+    [SerializeField] private float rayCastRadius = 10f;
     [SerializeField] private float lockOnDistance = 20;
     [SerializeField] private float maximumLockOnDistance = 20;
     [SerializeField] private float minimumViewAngle = -50;
@@ -103,10 +104,13 @@ public class CameraTargetLockingController : MonoBehaviour
         
         //Check from ray cast
         RaycastHit[] hits;
-        Ray ray = new Ray(Camera.main.transform.position + (Camera.main.transform.forward * 10), Camera.main.transform.forward);
-        hits = Physics.SphereCastAll(ray, 10f, maximumLockOnDistance, LayerManager.instance.GetEnemyLayer());
+        Ray ray = new Ray(Camera.main.transform.position + (Camera.main.transform.forward * rayCastRadius), Camera.main.transform.forward);
+        hits = Physics.SphereCastAll(ray, rayCastRadius, maximumLockOnDistance, LayerManager.instance.GetEnemyLayer());
+
+        Debug.Log($"Hits : {hits.Length}");
         
-        if (InputLockEnemy.action.triggered && !isLocking)
+        
+        if (InputLockEnemy.action.triggered && !isLocking && hits.Length > 0)
         {
             lockingTarget = GetTargetLocking(hits, ray);
             Debug.Log($"{GetTargetLocking(hits, ray).transform.GetChild(0)}");
@@ -302,7 +306,7 @@ public class CameraTargetLockingController : MonoBehaviour
     
     private void OnDrawGizmos()
     {
-        Gizmos.DrawWireSphere(Camera.main.transform.position + (Camera.main.transform.forward * 10), 10);
+        Gizmos.DrawWireSphere(Camera.main.transform.position + (Camera.main.transform.forward * rayCastRadius), rayCastRadius);
     }
     
     public class EnemyDataFormat : IComparable<EnemyDataFormat>
