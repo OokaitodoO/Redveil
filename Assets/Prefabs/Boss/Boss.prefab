@@ -10,8 +10,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1747989935942341597}
   m_Layer: 0
-  m_Name: RightArm
-  m_TagString: Untagged
+  m_Name: LeftArm
+  m_TagString: Monster
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -853,8 +853,8 @@ GameObject:
   m_Component:
   - component: {fileID: 1639659122982217614}
   m_Layer: 0
-  m_Name: LeftArm
-  m_TagString: Untagged
+  m_Name: RightArm
+  m_TagString: Monster
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -3102,7 +3102,7 @@ GameObject:
   - component: {fileID: 1586274442525617826}
   - component: {fileID: 1061390575420498655}
   - component: {fileID: 6758308869147202361}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: Boss
   m_TagString: Boss
   m_Icon: {fileID: 0}

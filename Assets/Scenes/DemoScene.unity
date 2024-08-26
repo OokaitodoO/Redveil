@@ -1689,14 +1689,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 52829822351103474, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_TagString
-      value: Monster
-      objectReference: {fileID: 0}
-    - target: {fileID: 417559659890571567, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_TagString
-      value: LockTarget
-      objectReference: {fileID: 0}
     - target: {fileID: 1061390575420498655, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: PlayerPos
       value: 
@@ -1705,25 +1697,9 @@ PrefabInstance:
       propertyPath: playerpos
       value: 
       objectReference: {fileID: 925668701}
-    - target: {fileID: 1824449365789305436, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_TagString
-      value: Monster
-      objectReference: {fileID: 0}
-    - target: {fileID: 2365447330910144180, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_TagString
-      value: LockTarget
-      objectReference: {fileID: 0}
     - target: {fileID: 7700238562814205969, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: m_Name
       value: Boss
-      objectReference: {fileID: 0}
-    - target: {fileID: 7700238562814205969, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_Layer
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7700238562814205969, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_IsActive
-      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8438617345536016158, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: m_LocalPosition.x
