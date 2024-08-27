@@ -667,7 +667,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &4538345692955959644
 Transform:
   m_ObjectHideFlags: 0
@@ -750,18 +750,21 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: 7733b7cc4826cfe4bbd0b9475255b36a, type: 2}
   UI: {fileID: 7923411811323705724}
   hpBar: {fileID: 719486502758065103}
+  IsAlive: 0
   playerpos: {fileID: 0}
   navMeshAgent: {fileID: 4800602123594768623}
   Animator: {fileID: 7695364168614418021}
   Hitbox: {fileID: 3064857595446002067}
-  radius: 2
+  CubeHalf: {x: 2, y: 2, z: 2}
   attack: 0
   atkDelay: 0
   atkcount: 0
+  bossRandomskill: 0
   _laserEye: {fileID: 1830963020129069854}
+  _RockThrow: {fileID: 0}
+  rotatespd: 20
   _bossState: 0
   cooldown: 0
-  NorAttack: 20
 --- !u!195 &4800602123594768623
 NavMeshAgent:
   m_ObjectHideFlags: 0

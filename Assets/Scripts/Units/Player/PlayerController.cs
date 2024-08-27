@@ -61,7 +61,9 @@ public class PlayerController : PlayerStats
     
     [Header("Player shooting gun")] [Tooltip("Define attribute for player shooting gun")] 
     [SerializeField] private float _maxShootDistance = 100f;
-    
+    public int CurrentMagazine { get; private set; }
+    public bool IsReloading { get; private set; }
+
 
     public bool IsLocked
     {
@@ -76,6 +78,7 @@ public class PlayerController : PlayerStats
         //set attributes
         _canAttack = true;
         _moveSpeed = _stats.walkingSpeed;
+        CurrentMagazine = _stats.MAXMAGAZINE;
         // _moveSpeed = walkingSpeed;
 
         moveState = PlayerMoveState.NorMove;
@@ -441,9 +444,14 @@ public class PlayerController : PlayerStats
             GameObject _enemy = enemy.gameObject;
             if (_enemy.CompareTag("Boss") || _enemy.CompareTag("Monster"))
             {
-                if (_enemy.TryGetComponent(out MonsterStats monsterStats))
+                // if (_enemy.TryGetComponent(out MonsterStats monsterStats))
+                // {
+                //     monsterStats.TakeDamage(_stats.swordLightAtkDamage);
+                // }
+
+                if (_enemy.TryGetComponent(out BossPart bossPart))
                 {
-                    monsterStats.TakeDamage(_stats.swordLightAtkDamage);
+                    bossPart.TakeDamage(_stats.swordLightAtkDamage);
                 }
             }
         }
@@ -454,29 +462,50 @@ public class PlayerController : PlayerStats
         RaycastHit hit;
         if (_stats.actionShoot.action.triggered)
         {
-            NotifyObservers(PlayerAction.Shooting);
-            if (Physics.Raycast(_cameraAim.transform.position, _cameraAim.transform.forward, out hit, _maxShootDistance, LayerManager.instance.GetEnemyLayer()))
+            if (CurrentMagazine > 0)
             {
-                //Custom logic shooting here
-                Debug.Log($"Cast hit enemy");
-                if (hit.transform.CompareTag("Boss") || hit.transform.CompareTag("Monster"))
+                NotifyObservers(PlayerAction.Shooting);
+                if (Physics.Raycast(_cameraAim.transform.position, _cameraAim.transform.forward, out hit, _maxShootDistance, LayerManager.instance.GetEnemyLayer()))
                 {
-                    if (hit.transform.TryGetComponent(out MonsterStats monsterStats))
+                    //Custom logic shooting here
+                    Debug.Log($"Cast hit enemy");
+                    if (hit.transform.CompareTag("Boss") || hit.transform.CompareTag("Monster"))
                     {
-                        monsterStats.TakeDamage(_stats.shootingDamage);
+                        // if (hit.transform.TryGetComponent(out MonsterStats monsterStats))
+                        // {
+                        //     monsterStats.TakeDamage(_stats.shootingDamage);
+                        // }
+
+                        if (hit.transform.TryGetComponent(out BossPart bossPart))
+                        {
+                            bossPart.TakeDamage(_stats.shootingDamage);
+                        }
+                    }
+                    else if (hit.transform.CompareTag("Environment"))
+                    {
+                        //Create bullet holes
                     }
                 }
-                else if (hit.transform.CompareTag("Environment"))
+                else
                 {
-                    //Create bullet holes
+                    Debug.Log($"Ray cast but hit nothing");
                 }
+                CurrentMagazine -= 1;    
             }
             else
             {
-                Debug.Log($"Ray cast but hit nothing");
+                //Reloading
+                IsReloading = true;
+                Invoke(nameof(ReloadMagazine), 3f);
             }
         }
         
+    }
+
+    public void ReloadMagazine()
+    {
+        CurrentMagazine = _stats.MAXMAGAZINE;
+        IsReloading = false;
     }
     
     #endregion

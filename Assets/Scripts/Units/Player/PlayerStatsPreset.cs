@@ -29,6 +29,7 @@ public class PlayerStatsPreset : ScriptableObject
     [Header("Combat stats")] 
     public float swordLightAtkDamage = 10f;
     public float shootingDamage = 20f;
+    public int MAXMAGAZINE = 3;
     
     [Header("Input")] 
     public InputActionReference actionMoveControl;

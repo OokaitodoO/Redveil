@@ -229,6 +229,13 @@ public class CameraTargetLockingController : MonoBehaviour
                     ResetCam();
                 }
             }  
+            else if (lockingTarget.TryGetComponent(out BossPart bossPart))
+            {
+                if (!bossPart.Boss.IsAlive)
+                {
+                    ResetCam();
+                }
+            }
             
             //Check out of range
             if (Vector3.Distance(player.transform.position, lockingTarget.transform.position) > maximumLockOnDistance)

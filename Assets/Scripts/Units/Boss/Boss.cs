@@ -110,6 +110,7 @@ public class Boss : MonsterStats
         {
             Idle();
             Destroy(this.gameObject, 3);
+            Destroy(UI, 3);
         }
     }
     
