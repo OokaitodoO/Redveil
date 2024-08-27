@@ -26,14 +26,14 @@ public class Boss : MonsterStats
     private bool Firstnormal = false;
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
-    private int bossskill = 3;
+    private int bossskill = 2;
     [Header("LaserEye")]
     public LaserEye _laserEye;
     private bool Isaction;
     [Header("RockThrow")] 
     public RockThrow _RockThrow;
     [Header("Rotation")]
-    [SerializeField] private float rotatespd = 20f;
+    [SerializeField] private float rotatespd = 30f;
     private Quaternion RotationTarget;
     
     
@@ -76,6 +76,7 @@ public class Boss : MonsterStats
     {
         if (IsAlive)
         {
+            Debug.Log(Animator.GetBool("IsAttack"));
             navMeshAgent.destination = playerpos.position;
             Collider[] Player = Physics.OverlapBox(Hitbox.position, CubeHalf,Quaternion.identity, _stats.playerLayer);
             if (_bossState == BossState.Delay)
@@ -120,8 +121,8 @@ public class Boss : MonsterStats
 
     public void Bosscooldown()
     {
-        _bossState = BossState.Idle;
         Animator.SetBool("IsAttack", false);
+        _bossState = BossState.Idle;
     }
 
     public void Idle()
@@ -141,17 +142,17 @@ public class Boss : MonsterStats
         }
         if (player.Length == 0)
         {
-            Animator.SetBool("IsLaser",false);
             if (Firstnormal)
             {
-                bossRandomskill = Random.Range(2, bossskill);
+                bossRandomskill = Random.Range(1, bossskill);
                 if (bossRandomskill == 1)
                 {
+                    Animator.SetBool("IsLaser",true);
                     _bossState = BossState.LaserEye;
                 }
                 else if (bossRandomskill == 2)
                 {
-                    _bossState = BossState.RockThrow;
+                    //_bossState = BossState.RockThrow;
                 }
             }
         }
@@ -174,7 +175,6 @@ public class Boss : MonsterStats
         _laserEye.LaserState = true;
         Firstnormal = false;
         Animator.SetBool("IsRunning",false);
-        Animator.SetBool("IsLaser",true);
     }
     public void RockThrow()
     {
