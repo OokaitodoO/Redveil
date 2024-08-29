@@ -18,9 +18,10 @@ MonoBehaviour:
   aimingWalkSpeed: 10
   walkingSpeed: 20
   runningSpeed: 35
+  runningStaminaUsed: 10
   jumpingForce: 6
   jumpStaminaUsed: 10
-  rollingForce: 10
+  rollingForce: 16
   rollingStaminaUsed: 20
   turnSmoothTime: 0.25
   IsAlive: 1

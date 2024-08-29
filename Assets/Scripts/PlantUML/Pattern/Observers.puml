@@ -3,7 +3,7 @@
 !include IObserver.puml
 
 MonoBehaviour <|-- Observer
-Observer --> IObserver : Contain
+Observer --* IObserver : Contain
 
 abstract Observer{
     - List<IObserver> _observers

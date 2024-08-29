@@ -6756,10 +6756,10 @@ GameObject:
   - component: {fileID: 6262854143835599770}
   - component: {fileID: 9149326502804099158}
   - component: {fileID: 5461153069624391367}
+  - component: {fileID: 196461797181421061}
   - component: {fileID: 1668831367906324569}
   - component: {fileID: 997157249849725775}
   - component: {fileID: 2165406100852030912}
-  - component: {fileID: 196461797181421061}
   - component: {fileID: 1822689816036881526}
   - component: {fileID: 2736873410071735370}
   m_Layer: 6
@@ -6842,6 +6842,29 @@ Rigidbody:
   m_Interpolate: 0
   m_Constraints: 112
   m_CollisionDetection: 0
+--- !u!136 &196461797181421061
+CapsuleCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2600304966865213188}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 2
+  m_Radius: 0.35
+  m_Height: 2.1
+  m_Direction: 1
+  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &1668831367906324569
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6904,6 +6927,8 @@ MonoBehaviour:
   mainCam: {fileID: 0}
   lookAtTransform: {fileID: 7737736649260479512}
   rb: {fileID: 5461153069624391367}
+  _capsuleCollider: {fileID: 196461797181421061}
+  _moveSpeed: 0
   _cameraTargetLocking: {fileID: 0}
   _cameraAim: {fileID: 0}
   _cameraAnimator: {fileID: 0}
@@ -6917,29 +6942,6 @@ MonoBehaviour:
   playerAnimator: {fileID: 9149326502804099158}
   moveState: 0
   _maxShootDistance: 500
---- !u!136 &196461797181421061
-CapsuleCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2600304966865213188}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 2
-  m_Radius: 0.35
-  m_Height: 2
-  m_Direction: 1
-  m_Center: {x: 0, y: 1, z: 0}
 --- !u!114 &1822689816036881526
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10028,6 +10030,14 @@ PrefabInstance:
       propertyPath: m_Name
       value: PlayerUI
       objectReference: {fileID: 0}
+    - target: {fileID: 4551076326336650523, guid: 6c65d9dcfe8ccf3479eedf873fb3d07b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 300
+      objectReference: {fileID: 0}
+    - target: {fileID: 4551076326336650523, guid: 6c65d9dcfe8ccf3479eedf873fb3d07b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5781425793606066229, guid: 6c65d9dcfe8ccf3479eedf873fb3d07b, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -10107,6 +10117,14 @@ PrefabInstance:
     - target: {fileID: 5781425793606066229, guid: 6c65d9dcfe8ccf3479eedf873fb3d07b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5819337058949153048, guid: 6c65d9dcfe8ccf3479eedf873fb3d07b, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 250
+      objectReference: {fileID: 0}
+    - target: {fileID: 5819337058949153048, guid: 6c65d9dcfe8ccf3479eedf873fb3d07b, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -35
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

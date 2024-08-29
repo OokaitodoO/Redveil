@@ -884,6 +884,17 @@ MonoBehaviour:
   MAXHEALTH: 200
   CriticalScale: 2
   _state: 0
+  partRenderers:
+  - {fileID: 2305008452077867446}
+  - {fileID: 8467340926906751640}
+  - {fileID: 2280167977091307953}
+  - {fileID: 8100730353796460469}
+  partsOrginMat:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
 --- !u!1 &1673454994846444948
 GameObject:
   m_ObjectHideFlags: 0
@@ -1021,6 +1032,9 @@ MonoBehaviour:
   MAXHEALTH: 200
   CriticalScale: 2
   _state: 0
+  partRenderers: []
+  partsOrginMat: []
+  brokenPartMat: {fileID: 0}
 --- !u!1 &2066433309343965854
 GameObject:
   m_ObjectHideFlags: 0
@@ -1533,6 +1547,13 @@ MonoBehaviour:
   MAXHEALTH: 200
   CriticalScale: 2
   _state: 0
+  partRenderers:
+  - {fileID: 1880014183712152391}
+  - {fileID: 427441134212248298}
+  partsOrginMat:
+  - {fileID: 0}
+  - {fileID: 0}
+  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
 --- !u!1 &2876245369149245343
 GameObject:
   m_ObjectHideFlags: 0
@@ -2595,6 +2616,13 @@ MonoBehaviour:
   MAXHEALTH: 200
   CriticalScale: 2
   _state: 0
+  partRenderers:
+  - {fileID: 2213643371032749038}
+  - {fileID: 3320499023974770637}
+  partsOrginMat:
+  - {fileID: 0}
+  - {fileID: 0}
+  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
 --- !u!1 &4655932369854420234
 GameObject:
   m_ObjectHideFlags: 0
@@ -3034,7 +3062,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4427041093772888377}
-  - component: {fileID: 9135867235801016207}
   m_Layer: 0
   m_Name: mixamorig:LeftHand.001
   m_TagString: Untagged
@@ -3058,27 +3085,6 @@ Transform:
   - {fileID: 1752903341258405654}
   m_Father: {fileID: 1754067905605272778}
   m_LocalEulerAnglesHint: {x: 87.85881, y: -0.1237044, z: 90.002464}
---- !u!65 &9135867235801016207
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5766368518527144529}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &6110050060637332191
 GameObject:
   m_ObjectHideFlags: 0
@@ -3490,7 +3496,6 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2947276955753801230}
-  - component: {fileID: 8034361525967124879}
   m_Layer: 0
   m_Name: mixamorig:RightHand.001
   m_TagString: Untagged
@@ -3514,27 +3519,6 @@ Transform:
   - {fileID: 8994713148496946025}
   m_Father: {fileID: 1754067905605272778}
   m_LocalEulerAnglesHint: {x: 86.07005, y: -0.125943, z: -89.999725}
---- !u!65 &8034361525967124879
-BoxCollider:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7260664296558280414}
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_LayerOverridePriority: 0
-  m_IsTrigger: 0
-  m_ProvidesContacts: 0
-  m_Enabled: 1
-  serializedVersion: 3
-  m_Size: {x: 1, y: 1, z: 1}
-  m_Center: {x: 0, y: 0, z: 0}
 --- !u!1 &7613385653603441092
 GameObject:
   m_ObjectHideFlags: 0
@@ -3799,6 +3783,17 @@ MonoBehaviour:
   MAXHEALTH: 200
   CriticalScale: 2
   _state: 0
+  partRenderers:
+  - {fileID: 3288041344257079600}
+  - {fileID: 1111823317025401520}
+  - {fileID: 598841180858253384}
+  - {fileID: 1583367626098356457}
+  partsOrginMat:
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  - {fileID: 0}
+  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
 --- !u!1 &8059649929457885408
 GameObject:
   m_ObjectHideFlags: 0
@@ -3997,6 +3992,18 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 8438617345536016158}
     m_Modifications:
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 20
+      objectReference: {fileID: 0}
     - target: {fileID: 2236689842352090759, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -4080,6 +4087,10 @@ PrefabInstance:
     - target: {fileID: 4784763241861671831, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Name
       value: BossUI
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
