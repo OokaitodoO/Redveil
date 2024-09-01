@@ -148,7 +148,10 @@ public class PlayerController : PlayerStats
             {
                 if (context.interaction is SlowTapInteraction)
                 {
-                    Jump();
+                    if (!playerAnimator.GetBool("isDashing"))
+                    {
+                        Jump();
+                    }
                 }
             };
             _stats.actionTapAndHold.action.performed += context =>
@@ -162,6 +165,7 @@ public class PlayerController : PlayerStats
                 if (context.interaction is HoldInteraction)
                 {
                     _moveSpeed = _stats.walkingSpeed;
+                    playerAnimator.SetBool("isRunning", false);
                 }
             };
             
@@ -219,8 +223,11 @@ public class PlayerController : PlayerStats
             //update attacking
             if (_stats.actionLightAtk.action.triggered)
             {
-                SwordAttacking();
-                rb.velocity = Vector3.zero;
+                if (_isGrounded)
+                {
+                    SwordAttacking();
+                    rb.velocity = Vector3.zero;
+                }
             }
             if (_currentSwordAtkState == 0)
             {
@@ -238,10 +245,12 @@ public class PlayerController : PlayerStats
     {
         //isGround check
         _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.25f, 0.5f), Quaternion.identity, _stats.groundLayer);
+        playerAnimator.SetBool("isGrounded", _isGrounded);
         //When player falling
         if (rb.velocity.y < 0 && !_isGrounded)
         {
             // playerAnimator.SetBool(animation_Falling, true); old animation
+            _animationController.Falling();
         }
     }
 
@@ -273,7 +282,7 @@ public class PlayerController : PlayerStats
     {
         if (CurrentStamina > _stats.rollingStaminaUsed && !playerAnimator.GetBool("isDashing"))
         {
-            rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
+            // rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
             canDash = false;
             CurrentStamina -= _stats.rollingStaminaUsed;
             _animationController.Dash(playerAnimator, _capsuleCollider);
@@ -287,7 +296,9 @@ public class PlayerController : PlayerStats
         {
             if (controller == Vector2.zero)
             {
-                rb.AddForce(-transform.forward * _stats.rollingForce, ForceMode.Impulse);
+                //Add rotate player to move direction
+                
+                // rb.AddForce(-transform.forward * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
                 CurrentStamina -= _stats.rollingStaminaUsed;
                 // StartCoroutine(DashCooldown(1f));
@@ -295,14 +306,18 @@ public class PlayerController : PlayerStats
             }
             else
             {
-                rb.AddForce(direction * _stats.rollingForce, ForceMode.Impulse);
+                // rb.AddForce(direction * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
                 CurrentStamina -= _stats.rollingStaminaUsed;
                 // StartCoroutine(DashCooldown(1f));
                 _animationController.Dash(playerAnimator, _capsuleCollider);
             }
         }
-        
+    }
+
+    public void DashAnimEvent()
+    {
+        rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
     }
     
 
@@ -366,8 +381,9 @@ public class PlayerController : PlayerStats
             rb.drag = _groundDrag;
             
             //Dashing
-            if (_stats.actionRolling.action.triggered && canDash)
+            if (_stats.actionRolling.action.triggered)
             {
+                Debug.Log($"Focus dash");
                 FocusDashing(dashDir, _stats.actionMoveControl.action.ReadValue<Vector2>());
             }
         }
@@ -405,6 +421,7 @@ public class PlayerController : PlayerStats
     public void Sprint()
     {
         _moveSpeed = _stats.runningSpeed;
+        playerAnimator.SetBool("isRunning", true);
     }
 
     //player jump
@@ -412,13 +429,19 @@ public class PlayerController : PlayerStats
     {
         if (_isGrounded && canMove)
         {
-            if (CurrentStamina >= _stats.jumpStaminaUsed)
+            if (CurrentStamina >= _stats.jumpStaminaUsed &&
+                !playerAnimator.GetBool("isJumping"))
             {
-                rb.AddForce(Vector3.up * _stats.jumpingForce, ForceMode.Impulse);
+                _animationController.Jump();
                 CurrentStamina -= _stats.jumpStaminaUsed;
             }
-            
         }
+    }
+
+    public void JumpAnimEvent()
+    {
+        //Add force at jump frame (Jump animation)
+        rb.AddForce(Vector3.up * _stats.jumpingForce, ForceMode.Impulse);
     }
 
     #endregion
