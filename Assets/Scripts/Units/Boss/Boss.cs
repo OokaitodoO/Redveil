@@ -76,7 +76,6 @@ public class Boss : MonsterStats
     {
         if (IsAlive)
         {
-            Debug.Log(Animator.GetBool("IsAttack"));
             navMeshAgent.destination = playerpos.position;
             Collider[] Player = Physics.OverlapBox(Hitbox.position, CubeHalf,Quaternion.identity, _stats.playerLayer);
             if (_bossState == BossState.Delay)
