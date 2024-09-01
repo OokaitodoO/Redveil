@@ -56,10 +56,11 @@ public class LaserEye : MonoBehaviour
                 laser.SetPosition(0,ResetlaserPos);
                 laser.SetPosition(1,ResetlaserPos);
                 FirstPos.localPosition = OriginFirstPos;
-                boss._bossState = Boss.BossState.Idle;
                 LaserState = false;
             }
         }
         
     }
+
+    
 }
