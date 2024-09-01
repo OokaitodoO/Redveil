@@ -16,6 +16,8 @@ public class PlayerUpdateAnimation : MonoBehaviour
         //     playerCapsule = GetComponent<CapsuleCollider>();
     }
 
+    #region Movement
+
     public void Run()
     {
         
@@ -25,7 +27,7 @@ public class PlayerUpdateAnimation : MonoBehaviour
     {
         
     }
-
+    
     //need to blend animation
     private float _norWalkY = 0;
     private float _norWalkX = 0;
@@ -84,6 +86,7 @@ public class PlayerUpdateAnimation : MonoBehaviour
     public void FocusDash(Animator animator, CapsuleCollider capsuleCollider)
     {
         animator.SetBool(isDashing, true);
+        Physics.IgnoreLayerCollision(6, 8, true);
     }
     public void ResetDash()
     {
@@ -99,8 +102,23 @@ public class PlayerUpdateAnimation : MonoBehaviour
 
     public void Jump()
     {
+        playerAnimator.SetBool("isJumping", true);
+    }
+    
+    public void Landed()
+    {
+        playerAnimator.SetBool("isJumping", false);
+    }
+
+    public void Falling()
+    {
+        //play animation
         
     }
+
+    #endregion
+
+    #region Action
 
     private readonly string isHealing = "isHealing";
     public void Healing()
@@ -110,7 +128,6 @@ public class PlayerUpdateAnimation : MonoBehaviour
     public void ResetHealing()
     {
         playerAnimator.SetBool(isHealing, false);
-        
     }
 
     private readonly string changingWaepon = "ChangingWeapon";
@@ -132,4 +149,8 @@ public class PlayerUpdateAnimation : MonoBehaviour
     {
         playerAnimator.SetBool(HoldGun,false);
     }
+
+    #endregion
+    
+    
 }
