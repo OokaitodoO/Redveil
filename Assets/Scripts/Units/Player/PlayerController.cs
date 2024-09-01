@@ -19,9 +19,10 @@ public class PlayerController : PlayerStats
     
     [Header("Physics")]
     [SerializeField] private Rigidbody rb;
+    [SerializeField] private CapsuleCollider _capsuleCollider;
     private float turnSmoothVelocity;
     private bool canMove;
-    private float _moveSpeed;
+    [SerializeField]private float _moveSpeed;
 
     [FormerlySerializedAs("_cameraLockOn")]
     [Header("LockOn")] 
@@ -61,7 +62,9 @@ public class PlayerController : PlayerStats
     
     [Header("Player shooting gun")] [Tooltip("Define attribute for player shooting gun")] 
     [SerializeField] private float _maxShootDistance = 100f;
-    
+    public int CurrentMagazine { get; private set; }
+    public bool IsReloading { get; private set; }
+
 
     public bool IsLocked
     {
@@ -76,6 +79,7 @@ public class PlayerController : PlayerStats
         //set attributes
         _canAttack = true;
         _moveSpeed = _stats.walkingSpeed;
+        CurrentMagazine = _stats.MAXMAGAZINE;
         // _moveSpeed = walkingSpeed;
 
         moveState = PlayerMoveState.NorMove;
@@ -193,10 +197,12 @@ public class PlayerController : PlayerStats
                 switch (moveState)
                 {
                     case PlayerMoveState.NorMove:
+                        ChangeWeapon();
                         NorMove(direction);
                         _animationController.NorWalk(playerAnimator, rb, direction);
                         break;
                     case PlayerMoveState.FocusMove:
+                        ChangeWeapon();
                         FocusMove(direction);
                         _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
                         break;
@@ -207,8 +213,9 @@ public class PlayerController : PlayerStats
                     default:
                         break;
                 }
+                UseHeal();
             }
-        
+            
             //update attacking
             if (_stats.actionLightAtk.action.triggered)
             {
@@ -230,7 +237,7 @@ public class PlayerController : PlayerStats
     private void FixedUpdate()
     {
         //isGround check
-        _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.125f, 0.5f), Quaternion.identity, _stats.groundLayer);
+        _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.25f, 0.5f), Quaternion.identity, _stats.groundLayer);
         //When player falling
         if (rb.velocity.y < 0 && !_isGrounded)
         {
@@ -238,8 +245,24 @@ public class PlayerController : PlayerStats
         }
     }
 
+    private void UseHeal()
+    {
+        if (_stats.actionHealing.action.triggered)
+        {
+            _animationController.Healing();
+        }
+    }
+
+    private void ChangeWeapon()
+    {
+        if (_stats.actionChangeWeapon.action.triggered)
+        {
+            _animationController.ChangeWeapon();
+        }
+    }
+    
+
     #region Rolling
-    //Use for test (will change base on stamina)
     IEnumerator DashCooldown(float timeToCooldown)
     {
         yield return new WaitForSeconds(timeToCooldown);
@@ -248,32 +271,35 @@ public class PlayerController : PlayerStats
 
     private void NorDashing()
     {
-        if (CurrentStamina > _stats.rollingStaminaUsed)
+        if (CurrentStamina > _stats.rollingStaminaUsed && !playerAnimator.GetBool("isDashing"))
         {
             rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
             canDash = false;
             CurrentStamina -= _stats.rollingStaminaUsed;
-            StartCoroutine(DashCooldown(1f));
+            _animationController.Dash(playerAnimator, _capsuleCollider);
+            // StartCoroutine(DashCooldown(1f));
         }
     }
 
     private void FocusDashing(Vector3 direction, Vector2 controller)
     {
-        if (CurrentStamina > _stats.rollingStaminaUsed)
+        if (CurrentStamina > _stats.rollingStaminaUsed && !playerAnimator.GetBool("isDashing"))
         {
             if (controller == Vector2.zero)
             {
                 rb.AddForce(-transform.forward * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
                 CurrentStamina -= _stats.rollingStaminaUsed;
-                StartCoroutine(DashCooldown(1f));
+                // StartCoroutine(DashCooldown(1f));
+                _animationController.Dash(playerAnimator, _capsuleCollider);
             }
             else
             {
                 rb.AddForce(direction * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
                 CurrentStamina -= _stats.rollingStaminaUsed;
-                StartCoroutine(DashCooldown(1f));
+                // StartCoroutine(DashCooldown(1f));
+                _animationController.Dash(playerAnimator, _capsuleCollider);
             }
         }
         
@@ -283,6 +309,7 @@ public class PlayerController : PlayerStats
     #endregion
     
     #region Moving
+    private Vector3 dashDir;
     //Moving character
     public void NorMove(Vector3 direction)
     {
@@ -306,7 +333,7 @@ public class PlayerController : PlayerStats
             rb.drag = _groundDrag;
             
             //Dashing
-            if (_stats.actionRolling.action.triggered && canDash)
+            if (_stats.actionRolling.action.triggered)
             {
                 NorDashing();
             }
@@ -317,7 +344,6 @@ public class PlayerController : PlayerStats
         }
     }
     
-    private Vector3 dashDir;
     public void FocusMove(Vector3 direction)
     {
         //IsGrounded walking
@@ -386,7 +412,12 @@ public class PlayerController : PlayerStats
     {
         if (_isGrounded && canMove)
         {
-            rb.AddForce(Vector3.up * _stats.jumpingForce, ForceMode.Impulse);
+            if (CurrentStamina >= _stats.jumpStaminaUsed)
+            {
+                rb.AddForce(Vector3.up * _stats.jumpingForce, ForceMode.Impulse);
+                CurrentStamina -= _stats.jumpStaminaUsed;
+            }
+            
         }
     }
 
@@ -441,9 +472,14 @@ public class PlayerController : PlayerStats
             GameObject _enemy = enemy.gameObject;
             if (_enemy.CompareTag("Boss") || _enemy.CompareTag("Monster"))
             {
-                if (_enemy.TryGetComponent(out MonsterStats monsterStats))
+                // if (_enemy.TryGetComponent(out MonsterStats monsterStats))
+                // {
+                //     monsterStats.TakeDamage(_stats.swordLightAtkDamage);
+                // }
+
+                if (_enemy.TryGetComponent(out BossPart bossPart))
                 {
-                    monsterStats.TakeDamage(_stats.swordLightAtkDamage);
+                    bossPart.TakeDamage(_stats.swordLightAtkDamage);
                 }
             }
         }
@@ -454,32 +490,48 @@ public class PlayerController : PlayerStats
         RaycastHit hit;
         if (_stats.actionShoot.action.triggered)
         {
-            NotifyObservers(PlayerAction.Shooting);
-            if (Physics.Raycast(_cameraAim.transform.position, _cameraAim.transform.forward, out hit, _maxShootDistance, LayerManager.instance.GetEnemyLayer()))
+            if (CurrentMagazine > 0)
             {
-                //Custom logic shooting here
-                Debug.Log($"Cast hit enemy");
-                if (hit.transform.CompareTag("Boss") || hit.transform.CompareTag("Monster"))
+                NotifyObservers(PlayerAction.Shooting);
+                if (Physics.Raycast(_cameraAim.transform.position, _cameraAim.transform.forward, 
+                        out hit, _maxShootDistance, LayerManager.instance.GetEnemyLayer()))
                 {
-                    if (hit.transform.TryGetComponent(out MonsterStats monsterStats))
+                    //Custom logic shooting here
+                    Debug.Log($"Cast hit enemy");
+                    if (hit.transform.CompareTag("Boss") || hit.transform.CompareTag("Monster"))
                     {
-                        monsterStats.TakeDamage(_stats.shootingDamage);
+                        // if (hit.transform.TryGetComponent(out MonsterStats monsterStats))
+                        // {
+                        //     monsterStats.TakeDamage(_stats.shootingDamage);
+                        // }
+
+                        if (hit.transform.TryGetComponent(out BossPart bossPart))
+                        {
+                            bossPart.TakeDamage(_stats.shootingDamage);
+                        }
                     }
                 }
-                else if (hit.transform.CompareTag("Environment"))
-                {
-                    //Create bullet holes
-                }
+                //Decrease ammo
+                CurrentMagazine -= 1;    
             }
             else
             {
-                Debug.Log($"Ray cast but hit nothing");
+                //Reloading
+                IsReloading = true;
+                Invoke(nameof(ReloadMagazine), 3f);
             }
         }
         
     }
+
+    public void ReloadMagazine()
+    {
+        CurrentMagazine = _stats.MAXMAGAZINE;
+        IsReloading = false;
+    }
     
     #endregion
+    
     public void TriggerCamState()
     {
         if (_cameraAnimator.GetBool(cameraAnimator_LockOn))
@@ -491,9 +543,6 @@ public class PlayerController : PlayerStats
             _cameraAnimator.SetBool(cameraAnimator_LockOn,true);
         }
     }
-
-
-    
 
     private void OnDrawGizmos()
     {

@@ -1,0 +1,19 @@
+﻿@startuml PlayerNarration
+
+!include PlayerAction.puml
+!include C:\Users\User\Documents\3rd_year\gameDev3\Jetkae\jetkae\Assets\Scripts\PlantUML\Pattern\Observers.puml
+
+class PlayerNarration{
+    +Observer : PlayerObserver
+    +CinemachineVirtualCamera : AimCamera
+    +CinemachineImpulseSource : ImpulseSource
+    --
+    -void OnEnable()
+    -void OnDisable()  
+    -void PlayerShooting()  
+}
+
+MonoBehaviour <|----- PlayerNarration
+IObserver <|-- PlayerNarration
+
+@enduml

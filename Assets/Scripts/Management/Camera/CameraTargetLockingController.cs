@@ -106,9 +106,6 @@ public class CameraTargetLockingController : MonoBehaviour
         RaycastHit[] hits;
         Ray ray = new Ray(Camera.main.transform.position + (Camera.main.transform.forward * rayCastRadius), Camera.main.transform.forward);
         hits = Physics.SphereCastAll(ray, rayCastRadius, maximumLockOnDistance, LayerManager.instance.GetEnemyLayer());
-
-        Debug.Log($"Hits : {hits.Length}");
-        
         
         if (InputLockEnemy.action.triggered && !isLocking && hits.Length > 0)
         {
@@ -229,6 +226,13 @@ public class CameraTargetLockingController : MonoBehaviour
                     ResetCam();
                 }
             }  
+            else if (lockingTarget.TryGetComponent(out BossPart bossPart))
+            {
+                if (!bossPart.Boss.IsAlive)
+                {
+                    ResetCam();
+                }
+            }
             
             //Check out of range
             if (Vector3.Distance(player.transform.position, lockingTarget.transform.position) > maximumLockOnDistance)

@@ -1,0 +1,15 @@
+﻿@startuml
+
+!include IObserver.puml
+
+MonoBehaviour <|-- Observer
+Observer --* IObserver : Contain
+
+abstract Observer{
+    - List<IObserver> _observers
+    
+    + void AddObserver(IObserver observer)
+    +void RemoveObserver(IObserver observer)
+    +void NotifyObservers(PlayerAction action)
+}
+@enduml

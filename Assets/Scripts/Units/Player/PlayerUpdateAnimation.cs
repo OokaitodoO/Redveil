@@ -1,9 +1,21 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class PlayerUpdateAnimation : MonoBehaviour
 {
+    private Animator playerAnimator;
+    // private CapsuleCollider playerCapsule;
+
+    private void Start()
+    {
+        if (!playerAnimator)
+            playerAnimator = GetComponent<Animator>();
+        // if (!playerCapsule)
+        //     playerCapsule = GetComponent<CapsuleCollider>();
+    }
+
     public void Run()
     {
         
@@ -62,10 +74,23 @@ public class PlayerUpdateAnimation : MonoBehaviour
         animator.SetFloat("y", y);
     }
 
-    public void Roll()
+
+    private readonly string isDashing = "isDashing";
+    public void Dash(Animator animator, CapsuleCollider capsuleCollider)
     {
-        
+        animator.SetBool(isDashing, true);
+        Physics.IgnoreLayerCollision(6, 8, true);
     }
+    public void FocusDash(Animator animator, CapsuleCollider capsuleCollider)
+    {
+        animator.SetBool(isDashing, true);
+    }
+    public void ResetDash()
+    {
+        playerAnimator.SetBool(isDashing, false);
+        Physics.IgnoreLayerCollision(6, 8, false);
+    }
+    
 
     public void Attack(Animator animator, string animName,int state)
     {
@@ -75,5 +100,36 @@ public class PlayerUpdateAnimation : MonoBehaviour
     public void Jump()
     {
         
+    }
+
+    private readonly string isHealing = "isHealing";
+    public void Healing()
+    {
+        playerAnimator.SetBool(isHealing, true);
+    }
+    public void ResetHealing()
+    {
+        playerAnimator.SetBool(isHealing, false);
+        
+    }
+
+    private readonly string changingWaepon = "ChangingWeapon";
+    public void ChangeWeapon()
+    {
+        playerAnimator.SetBool(changingWaepon, true);
+    }
+    public void ResetChangingWeapon()
+    {
+        playerAnimator.SetBool(changingWaepon, false);
+    }
+
+    private readonly string HoldGun = "HoldGun";
+    public void HoldingGun()
+    {
+        playerAnimator.SetBool(HoldGun, true);
+    }
+    public void CancelHoldGun()
+    {
+        playerAnimator.SetBool(HoldGun,false);
     }
 }

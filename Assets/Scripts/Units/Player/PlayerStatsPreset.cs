@@ -16,6 +16,7 @@ public class PlayerStatsPreset : ScriptableObject
     public float aimingWalkSpeed = 10f;
     public float walkingSpeed = 20f;
     public float runningSpeed = 35f;
+    public float runningStaminaUsed = 1.3f;
     public float jumpingForce = 12f;
     public float jumpStaminaUsed = 10f;
     public float rollingForce = 10f;
@@ -29,6 +30,7 @@ public class PlayerStatsPreset : ScriptableObject
     [Header("Combat stats")] 
     public float swordLightAtkDamage = 10f;
     public float shootingDamage = 20f;
+    public int MAXMAGAZINE = 3;
     
     [Header("Input")] 
     public InputActionReference actionMoveControl;

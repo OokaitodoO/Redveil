@@ -1,0 +1,23 @@
+﻿@startuml PlayerStats
+!include C:\Users\User\Documents\3rd_year\gameDev3\Jetkae\jetkae\Assets\Scripts\PlantUML\Interface\IApplyDamage.puml
+!include C:\Users\User\Documents\3rd_year\gameDev3\Jetkae\jetkae\Assets\Scripts\PlantUML\Interface\IStatusUI.puml
+!include C:\Users\User\Documents\3rd_year\gameDev3\Jetkae\jetkae\Assets\Scripts\PlantUML\Pattern\Observers.puml
+!include C:\Users\User\Documents\3rd_year\gameDev3\Jetkae\jetkae\Assets\Scripts\PlantUML\Units\Player\PlayerStatsPreset.puml
+
+IApplyDamage <|-- PlayerStats
+IStatusUI <|-- PlayerStats 
+Observer <|-- PlayerStats 
+PlayerStats --> PlayerStatsPreset : Contain 
+
+class PlayerStats{
+    # PlayerStatsPreset Stats
+    # float CurrentHealth
+    # float CurrentStamina
+    # bool IsAlive
+    # GameObject UI   
+    --
+    # virtual void Update()
+    # virtual void Start()                
+}
+
+@enduml
