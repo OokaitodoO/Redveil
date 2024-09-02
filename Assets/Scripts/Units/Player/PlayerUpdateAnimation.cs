@@ -150,6 +150,21 @@ public class PlayerUpdateAnimation : MonoBehaviour
         playerAnimator.SetBool(HoldGun,false);
     }
 
+    public void ChangeToSword()
+    {
+        
+    }
+
+    public void ChangeToGun()
+    {
+        
+    }
+
+    public void ChangeToAxe()
+    {
+        
+    }
+    
     #endregion
     
     

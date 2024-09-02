@@ -18,7 +18,7 @@ public class BossBreakPart : MonoBehaviour
     {
         foreach (BossPart part in BossParts)
         {
-            if (part._state == BossPart.PartState.Brake)
+            if (part._state == BossPart.PartState.Broken)
             {
                 
             }

@@ -1,6 +1,7 @@
 ﻿using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class BossPart : MonoBehaviour, IApplyDamage
 {
@@ -9,8 +10,10 @@ public class BossPart : MonoBehaviour, IApplyDamage
     public enum PartState
     {
         Normal,
-        Brake,
+        Broken,
     }
+
+    public bool isAbleBreak = true;
     
     [SerializeField] 
     private float MAXHEALTH = 200f;
@@ -18,7 +21,14 @@ public class BossPart : MonoBehaviour, IApplyDamage
     [Tooltip("Use for times damage just simple logic \nEx. get 10 damages, so crit damages equal 10 * 2 = 20 damages")] 
     private float CriticalScale = 2f;
     public PartState _state;
-    public float CurrentHP { get; private set; }
+
+    [SerializeField] private float _currentHP;
+    //encapsulation
+    public float CurrentHP
+    {
+        get { return _currentHP;}
+        private set { _currentHP = value; }
+    }
 
     public SkinnedMeshRenderer[] partRenderers;
     [SerializeField]
@@ -41,24 +51,27 @@ public class BossPart : MonoBehaviour, IApplyDamage
     
     private void Update()
     {
-        //Transition
-        switch (_state)
+        if (isAbleBreak)
         {
-            case PartState.Brake:
-                break;
-            case PartState.Normal:
-                if (CurrentHP <= 0)
-                {
-                    CurrentHP = 0;
-                    StartCoroutine(Recovering());
-                    //set material to broken skin
-                    foreach (var part in partRenderers)
+            //Transition
+            switch (_state)
+            {
+                case PartState.Broken:
+                    break;
+                case PartState.Normal:
+                    if (CurrentHP <= 0)
                     {
-                        part.material = brokenPartMat;
+                        CurrentHP = 0;
+                        StartCoroutine(Recovering());
+                        //set material to broken skin
+                        foreach (var part in partRenderers)
+                        {
+                            part.material = brokenPartMat;
+                        }
+                        _state = PartState.Broken;
                     }
-                    _state = PartState.Brake;
-                }
-                break;
+                    break;
+            }    
         }
     }
 
@@ -80,17 +93,25 @@ public class BossPart : MonoBehaviour, IApplyDamage
 
     public void TakeDamage(float damage)
     {
-        switch (_state)
+        if (isAbleBreak)
         {
-            case PartState.Brake:
-                //Crit damage sent damage to main boss's hp
-                Boss.TakeDamage(damage * CriticalScale);
-                break;
-            case PartState.Normal:
-                //normal damage sent damage to main boss's hp
-                CurrentHP -= damage;
-                Boss.TakeDamage(damage);
-                break;
+            switch (_state)
+            {
+                case PartState.Broken:
+                    //Crit damage sent damage to main boss's hp
+                    Boss.TakeDamage(damage * CriticalScale);
+                    break;
+                case PartState.Normal:
+                    //normal damage sent damage to main boss's hp
+                    CurrentHP -= damage;
+                    Boss.TakeDamage(damage);
+                    break;
+            }    
         }
+        else
+        {
+            Boss.TakeDamage(damage);
+        }
+        
     }
 }

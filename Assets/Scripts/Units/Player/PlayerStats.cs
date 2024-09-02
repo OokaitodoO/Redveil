@@ -22,8 +22,12 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
             CurrentHealth = value;
         }
     }
+    [SerializeField]protected int healingPotion;
     protected float CurrentStamina;
     protected bool IsAlive;
+    
+    //Weapon
+    [SerializeField] protected PlayerWeapons currentWeapon;
     
     //UI 
     [SerializeField] protected GameObject UI;
@@ -35,6 +39,8 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
         CurrentHealth = _stats.MAXHEALTH;
         CurrentStamina = _stats.MAXSTAMINA;
         IsAlive = true;
+        healingPotion = _stats.healingPotion;
+        currentWeapon = PlayerWeapons.Sword;
         
         //Create UI
         CreateUI(GameObject.Find("HUD").transform);
@@ -63,6 +69,10 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
         else if(CurrentHealth > 0)
         {
             IsAlive = true;
+            if (CurrentHealth >= _stats.MAXHEALTH)
+            {
+                CurrentHealth = _stats.MAXHEALTH;
+            }
         }
 
         if (CurrentStamina >= 100)

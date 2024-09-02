@@ -40,6 +40,7 @@ public class PlayerController : PlayerStats
     [SerializeField] private GameObject _attackPoint;
     private bool _canAttack;
     private int _currentSwordAtkState;
+    private int _currentAxeAtkState;
     [SerializeField] private float _meleeRange;
     [FormerlySerializedAs("_isGround")] [SerializeField] private bool _isGrounded;
     [SerializeField] private float _groundDrag;
@@ -196,6 +197,7 @@ public class PlayerController : PlayerStats
             //     }
             // }
             
+            //move
             if (canMove)
             {
                 switch (moveState)
@@ -217,27 +219,74 @@ public class PlayerController : PlayerStats
                     default:
                         break;
                 }
+                
                 UseHeal();
+                if (playerAnimator.GetBool("isHealing"))
+                {
+                    SlowMoveSpeed();
+                }
+                else
+                {
+                    CancelSlowMoveSpeed();
+                }
             }
             
             //update attacking
             if (_stats.actionLightAtk.action.triggered)
             {
-                if (_isGrounded)
+                if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing"))
                 {
-                    SwordAttacking();
+                    switch (currentWeapon)
+                    {
+                        case PlayerWeapons.Sword:
+                            SwordAttacking();
+                            break;
+                        case PlayerWeapons.Axe:
+                            AxeAttacking();
+                            break;
+                        default:
+                            break;
+                    }
                     rb.velocity = Vector3.zero;
                 }
             }
-            if (_currentSwordAtkState == 0)
+            
+            //Update potion status
+            if (healingPotion > 0)
             {
-                canMove = true;
+                playerAnimator.SetBool("emptyPotion", false);
             }
-            else if(_currentSwordAtkState > 0)
+            else if(healingPotion <= 0)
             {
-                canMove = false;
+                playerAnimator.SetBool("emptyPotion", true);
+            }
+            
+            //cant move while attacking
+            switch (currentWeapon)
+            {
+                case PlayerWeapons.Sword:
+                    if (_currentSwordAtkState == 0)
+                    {
+                        canMove = true;
+                    }
+                    else if(_currentSwordAtkState > 0)
+                    {
+                        canMove = false;
+                    }
+                    break;
+                case PlayerWeapons.Axe:
+                    if (_currentAxeAtkState == 0)
+                    {
+                        canMove = true;
+                    }
+                    else if (_currentAxeAtkState > 0)
+                    {
+                        canMove = false;
+                    }
+                    break;
             }
             _animationController.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
+            _animationController.Attack(playerAnimator, axeAttackState, _currentAxeAtkState);
         }
     }
     
@@ -256,17 +305,34 @@ public class PlayerController : PlayerStats
 
     private void UseHeal()
     {
-        if (_stats.actionHealing.action.triggered)
+        if (_stats.actionHealing.action.triggered &&
+            _stats.healingPotion > 0)
         {
-            _animationController.Healing();
+            if(!playerAnimator.GetBool("isHealing"))
+                _animationController.Healing();
         }
+    }
+
+    public void HealAnimEvent()
+    {
+        healingPotion -= 1;
+        CurrentHealth += _stats.MAXHEALTH / 2;
     }
 
     private void ChangeWeapon()
     {
         if (_stats.actionChangeWeapon.action.triggered)
         {
+            //player animation and switch player's weapon
             _animationController.ChangeWeapon();
+            if (currentWeapon == PlayerWeapons.Sword)
+            {
+                currentWeapon = PlayerWeapons.Axe;
+            }
+            else if (currentWeapon == PlayerWeapons.Axe)
+            {
+                currentWeapon = PlayerWeapons.Sword;                
+            }
         }
     }
     
@@ -443,10 +509,23 @@ public class PlayerController : PlayerStats
         //Add force at jump frame (Jump animation)
         rb.AddForce(Vector3.up * _stats.jumpingForce, ForceMode.Impulse);
     }
+    
+    //slow player move speed
+    public void SlowMoveSpeed()
+    {
+        _moveSpeed = _stats.aimingWalkSpeed;
+    }
+
+    public void CancelSlowMoveSpeed()
+    {
+        _moveSpeed = _stats.walkingSpeed;
+    }
 
     #endregion
 
     #region Attacking
+
+    #region SwordAttacking
     private string swordAttackState = "swordAttackState";
     public void SwordAttacking()
     {
@@ -456,16 +535,54 @@ public class PlayerController : PlayerStats
             _currentSwordAtkState += 1;
         }
     }
+    public void EndSwordCombo()
+    {
+        timer = 0;
+        _currentSwordAtkState = 0;
+        _canAttack = true;
+    }
+    #endregion
+    
+    #region AxeAttacking
 
+    private string axeAttackState = "axeAttackState";
+    public void AxeAttacking()
+    {
+        if (_canAttack)
+        {
+            _canAttack = false;
+            _currentAxeAtkState += 1;
+        }   
+    }
+
+    public void EndAxeCombo()
+    {
+        timer = 0;
+        _currentAxeAtkState = 0;
+        _canAttack = true;
+    }
+    #endregion
+    
     private float timer = 0;
     IEnumerator CountAtkTime(float delayTime)
     {
-        while (_canAttack == true && _currentSwordAtkState != 0)
+        while ((_canAttack == true && _currentSwordAtkState != 0) ||
+               (_canAttack == true && _currentAxeAtkState != 0))
         {
             timer += Time.deltaTime;
             if (timer > delayTime) //reset attack state
             {
-                _currentSwordAtkState = 0;
+                switch (currentWeapon)
+                {
+                    case PlayerWeapons.Sword:
+                        _currentSwordAtkState = 0;
+                        break;
+                    case PlayerWeapons.Axe:
+                        _currentAxeAtkState = 0;
+                        break;
+                    default:
+                        break;
+                }
                 timer = 0;
             }
 
@@ -479,13 +596,6 @@ public class PlayerController : PlayerStats
         StartCoroutine(CountAtkTime(0.250f));
         timer = 0;
     }
-
-    public void EndSwordCombo()
-    {
-        timer = 0;
-        _currentSwordAtkState = 0;
-        _canAttack = true;
-    }
     
     public void AttackingAnimEvent()
     {
@@ -495,14 +605,19 @@ public class PlayerController : PlayerStats
             GameObject _enemy = enemy.gameObject;
             if (_enemy.CompareTag("Boss") || _enemy.CompareTag("Monster"))
             {
-                // if (_enemy.TryGetComponent(out MonsterStats monsterStats))
-                // {
-                //     monsterStats.TakeDamage(_stats.swordLightAtkDamage);
-                // }
-
                 if (_enemy.TryGetComponent(out BossPart bossPart))
                 {
-                    bossPart.TakeDamage(_stats.swordLightAtkDamage);
+                    switch (currentWeapon)
+                    {
+                        case PlayerWeapons.Sword:
+                            bossPart.TakeDamage(_stats.swordLightAtkDamage);
+                            break;
+                        case PlayerWeapons.Axe:
+                            bossPart.TakeDamage(_stats.axeLightAtkDamage);
+                            break;
+                        default:
+                            break;
+                    }
                 }
             }
         }
@@ -523,11 +638,6 @@ public class PlayerController : PlayerStats
                     Debug.Log($"Cast hit enemy");
                     if (hit.transform.CompareTag("Boss") || hit.transform.CompareTag("Monster"))
                     {
-                        // if (hit.transform.TryGetComponent(out MonsterStats monsterStats))
-                        // {
-                        //     monsterStats.TakeDamage(_stats.shootingDamage);
-                        // }
-
                         if (hit.transform.TryGetComponent(out BossPart bossPart))
                         {
                             bossPart.TakeDamage(_stats.shootingDamage);

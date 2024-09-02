@@ -22,6 +22,7 @@ public class PlayerStatsPreset : ScriptableObject
     public float rollingForce = 10f;
     public float rollingStaminaUsed = 20f;
     public float turnSmoothTime = 0.25f;
+    public int healingPotion = 3;
     public bool IsAlive = true;
 
     [Header("Check collision layer")] 
@@ -29,6 +30,7 @@ public class PlayerStatsPreset : ScriptableObject
     
     [Header("Combat stats")] 
     public float swordLightAtkDamage = 10f;
+    public float axeLightAtkDamage = 35f;
     public float shootingDamage = 20f;
     public int MAXMAGAZINE = 3;
     
