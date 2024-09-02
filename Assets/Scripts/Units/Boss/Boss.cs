@@ -199,6 +199,7 @@ public class Boss : MonsterStats
         Animator.SetBool("Phase1Active",true);
         Animator.SetFloat("Phase1",3);
         _JumpAttack.Jumpattack = true;
+        Firstnormal = false;
     }
     
     private IEnumerator DelayAtk(Collider[]player)

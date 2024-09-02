@@ -3721,7 +3721,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7700238562814205969}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa3c0c9880033e843b6e4b1b9b98a019, type: 3}
   m_Name: 
@@ -3729,9 +3729,12 @@ MonoBehaviour:
   Jumpattack: 0
   PlayerPos: {fileID: 0}
   BossPos: {fileID: 8438617345536016158}
+  JumpPos: {x: 0, y: 0, z: 0}
   timer: 0
-  JumpSpeed: 0
+  JumpTimer: 0
   heightIncrease: 15
+  JumpSpeed: 2
+  Boss: {fileID: 1422380396491619233}
 --- !u!1 &7790545800551336847
 GameObject:
   m_ObjectHideFlags: 0
