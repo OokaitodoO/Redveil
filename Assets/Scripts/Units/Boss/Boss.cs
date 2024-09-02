@@ -24,18 +24,18 @@ public class Boss : MonsterStats
     private int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
+    [SerializeField] private bool Isaction;
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
     private int bossskill = 3;
     [Header("LaserEye")]
     public LaserEye _laserEye;
-    [SerializeField] private bool Isaction;
     [Header("RockThrow")] 
     public RockThrow _RockThrow;
     [Header("JumpAttack")] 
     public JumpAttack _JumpAttack;
     [Header("Rotation")]
-    [SerializeField] private float rotatespd = 200f;
+    public float rotatespd = 200f;
     private Quaternion RotationTarget;
     
     
@@ -143,7 +143,7 @@ public class Boss : MonsterStats
         {
             if (Firstnormal)
             {
-                bossRandomskill = Random.Range(2, bossskill);
+                bossRandomskill = Random.Range(1, bossskill);
                 if (bossRandomskill == 1)
                 {
                     Isaction = true;
@@ -152,6 +152,9 @@ public class Boss : MonsterStats
                 else if (bossRandomskill == 2)
                 {
                     _bossState = BossState.JumpAttack;
+                }
+                else if (bossRandomskill == 3)
+                {
                     //_bossState = BossState.RockThrow;
                 }
             }
@@ -185,7 +188,6 @@ public class Boss : MonsterStats
         Animator.SetFloat("Phase1",2);
         navMeshAgent.speed = 0;
         _laserEye.LaserState = true;
-        Firstnormal = false;
     }
     public void RockThrow()
     {
@@ -199,7 +201,6 @@ public class Boss : MonsterStats
         Animator.SetBool("Phase1Active",true);
         Animator.SetFloat("Phase1",3);
         _JumpAttack.Jumpattack = true;
-        Firstnormal = false;
     }
     
     private IEnumerator DelayAtk(Collider[]player)

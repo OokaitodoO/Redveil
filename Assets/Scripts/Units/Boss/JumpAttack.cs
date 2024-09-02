@@ -7,22 +7,19 @@ public class JumpAttack : MonoBehaviour
     public bool Jumpattack = false;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private Transform BossPos;
-    [SerializeField] private Vector3 JumpPos;
     private Vector3 LastPlayerPos;
     [SerializeField] private float timer;
     [SerializeField] private float JumpTimer;
     private bool GetPos = false;
-    [SerializeField] private float heightIncrease = 5f;
     private bool inair;
-    private float TimeWaitanim = 0.25f;
-    private float TimerWait;
     [SerializeField] private float JumpSpeed = 2f;
     public Boss Boss;
+    private bool Jumpanim;
+    private Quaternion RotationTarget;
     // Start is called before the first frame update
     void Start()
     {
         timer = 0;
-        TimerWait = 0;
     }
 
     // Update is called once per frame
@@ -30,20 +27,15 @@ public class JumpAttack : MonoBehaviour
     {
         if (Jumpattack)
         {
-            if (TimerWait <= TimeWaitanim)
-            {
-                TimerWait += Time.deltaTime;
-            }
-            else if (TimerWait > TimeWaitanim)
-            {
-                TimerWait = 1;
                 //Get player pos
-                if (timer < 1 && !GetPos)
+                if (timer < 0.1f && !GetPos && Jumpanim)
                 {
                     LastPlayerPos = PlayerPos.position;
                     timer += Time.deltaTime;
+                    RotationTarget = Quaternion.LookRotation(PlayerPos.position - this.transform.position);
+                    this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, Boss.rotatespd * Time.deltaTime);
                 }
-                else if (timer >= 1 && !GetPos)
+                else if (timer >= 0.1f && !GetPos)
                 {
                     GetPos = true;
                     timer = 0;
@@ -51,19 +43,13 @@ public class JumpAttack : MonoBehaviour
 
                 if (GetPos)
                 {
-                    if (timer <= 1)
+                    if (timer <= 0.7f && Jumpanim)
                     {
                         timer += Time.deltaTime;
-                        JumpPos = new Vector3(BossPos.position.x, BossPos.position.y + heightIncrease);
-                    }
-                    else if (timer > 1 && timer <= 1.15f)
-                    {
-                        timer += Time.deltaTime;
-                        JumpTimer += Time.deltaTime * JumpSpeed;
-                        BossPos.position = Vector3.Lerp(BossPos.position, JumpPos, JumpTimer);
+                        BossPos.localPosition = Vector3.Lerp(BossPos.localPosition,new Vector3(BossPos.localPosition.x,BossPos.localPosition.y + 20f,BossPos.localPosition.z),timer * 2f);
                         inair = true;
                     }
-                    else if (timer > 1.15f)
+                    else if (timer > 0.7f)
                     {
                         if (inair)
                         {
@@ -72,15 +58,14 @@ public class JumpAttack : MonoBehaviour
                         }
 
                         JumpTimer += Time.deltaTime * JumpSpeed;
-                        BossPos.position = Vector3.Lerp(JumpPos, LastPlayerPos, JumpTimer);
+                        BossPos.localPosition = Vector3.Lerp(BossPos.localPosition, LastPlayerPos, JumpTimer);
                     }
-                    else if (JumpTimer > 5)
+                    if (JumpTimer > 5)
                     {
                         ResetJumpattack();
                     }
 
                 }
-            }
             
         }
 
@@ -90,7 +75,14 @@ public class JumpAttack : MonoBehaviour
     {
         Jumpattack = false;
         JumpTimer = 0;
-        TimerWait = 0;
         timer = 0;
+        GetPos = false;
+        Jumpanim = false;
+        Boss.Bosscooldown();
+    }
+
+    public void JumpAtkAnim()
+    {
+        Jumpanim = true;
     }
 }

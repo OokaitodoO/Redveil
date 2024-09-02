@@ -17,6 +17,7 @@ public class LaserEye : MonoBehaviour
     private bool GetPos;
     private float counttime = 2;
     public bool LaserState = false;
+    private bool LaserAnimReady;
     public Boss boss;
     void Awake()
     {
@@ -30,14 +31,14 @@ public class LaserEye : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        if (LaserState)
+        if (LaserState && LaserAnimReady)
         {
             if (timer < 1 && !GetPos)
             {
                 LastPlayerPos = PlayerPos;
                 timer += Time.deltaTime;
             }
-            else if (timer < counttime && GetPos)
+            else if (timer < counttime && GetPos && LaserAnimReady)
             {
                 timer += Time.deltaTime;
                 laser.SetPosition(0,BossEye.position);
@@ -49,17 +50,24 @@ public class LaserEye : MonoBehaviour
                 GetPos = true;
                 timer = 0;
             }
-            else if (timer >= counttime && GetPos)
+            else if (timer >= counttime && GetPos && LaserAnimReady)
             {
-                GetPos = false;
-                timer = 0;
+                Debug.Log("Kuy");
                 laser.SetPosition(0,ResetlaserPos);
                 laser.SetPosition(1,ResetlaserPos);
                 FirstPos.localPosition = OriginFirstPos;
                 LaserState = false;
+                LaserAnimReady = false;
+                GetPos = false;
+                timer = 0;
             }
         }
         
+    }
+
+    public void LaserAnimready()
+    {
+        LaserAnimReady = true;
     }
 
     
