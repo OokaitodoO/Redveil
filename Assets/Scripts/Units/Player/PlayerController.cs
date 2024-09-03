@@ -362,8 +362,6 @@ public class PlayerController : PlayerStats
         {
             if (controller == Vector2.zero)
             {
-                //Add rotate player to move direction
-                
                 // rb.AddForce(-transform.forward * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
                 CurrentStamina -= _stats.rollingStaminaUsed;
