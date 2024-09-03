@@ -24,16 +24,18 @@ public class Boss : MonsterStats
     private int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
+    [SerializeField] private bool Isaction;
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
-    private int bossskill = 2;
+    private int bossskill = 3;
     [Header("LaserEye")]
     public LaserEye _laserEye;
-    private bool Isaction;
     [Header("RockThrow")] 
     public RockThrow _RockThrow;
+    [Header("JumpAttack")] 
+    public JumpAttack _JumpAttack;
     [Header("Rotation")]
-    [SerializeField] private float rotatespd = 30f;
+    public float rotatespd = 200f;
     private Quaternion RotationTarget;
     
     
@@ -46,6 +48,7 @@ public class Boss : MonsterStats
         LaserEye = 3,
         Delay = 4,
         RockThrow = 5,
+        JumpAttack = 6,
     }
 
     public BossState _bossState;
@@ -76,13 +79,8 @@ public class Boss : MonsterStats
     {
         if (IsAlive)
         {
-            Debug.Log(Animator.GetBool("IsAttack"));
             navMeshAgent.destination = playerpos.position;
             Collider[] Player = Physics.OverlapBox(Hitbox.position, CubeHalf,Quaternion.identity, _stats.playerLayer);
-            if (_bossState == BossState.Delay)
-            {
-                
-            }
             switch (_bossState)
             {
                 case BossState.Idle:
@@ -103,6 +101,9 @@ public class Boss : MonsterStats
                 case BossState.RockThrow:
                     RockThrow();
                     break;
+                case BossState.JumpAttack:
+                    JumpAttack();
+                    break;
                     
             }    
         }
@@ -122,25 +123,22 @@ public class Boss : MonsterStats
 
     public void Bosscooldown()
     {
-        Animator.SetBool("IsAttack", false);
+        Animator.SetBool("Phase1Active",false);
+        _laserEye.LaserState = false;
         _bossState = BossState.Idle;
     }
 
     public void Idle()
     {
-        navMeshAgent.speed = 0;
+        Animator.SetBool("Phase1Active",true);
+        Animator.SetFloat("Phase1",0);
         _bossState = BossState.Delay;
         bossRandomskill = 0;
     }
     
     public void Chasing(Collider[]player)
     {
-        Animator.SetBool("IsRunning",true);
-        Animator.SetBool("Delayatk",false);
-        if (!Isaction)
-        {
-            navMeshAgent.speed = bossMaxspeed;
-        }
+        Animator.SetBool("Phase1Active",false);
         if (player.Length == 0)
         {
             if (Firstnormal)
@@ -148,10 +146,14 @@ public class Boss : MonsterStats
                 bossRandomskill = Random.Range(1, bossskill);
                 if (bossRandomskill == 1)
                 {
-                    Animator.SetBool("IsLaser",true);
+                    Isaction = true;
                     _bossState = BossState.LaserEye;
                 }
                 else if (bossRandomskill == 2)
+                {
+                    _bossState = BossState.JumpAttack;
+                }
+                else if (bossRandomskill == 3)
                 {
                     //_bossState = BossState.RockThrow;
                 }
@@ -159,45 +161,62 @@ public class Boss : MonsterStats
         }
         else
         {
-                _bossState = BossState.NormalAtk;
+            Isaction = true;
+            _bossState = BossState.NormalAtk;
+        }
+        if (Isaction)
+        {
+            navMeshAgent.speed = 0;
+        }
+        else if (!Isaction)
+        {
+            navMeshAgent.speed = bossMaxspeed;
         }
     }
     public void Normalatk()
     {
-        Animator.SetBool("IsAttack",true);
-        Animator.SetBool("IsRunning",false);
+        Animator.SetBool("Phase1Active",true);
+        Animator.SetFloat("Phase1",1);
+        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
+        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
         navMeshAgent.speed = 0;
         Firstnormal = true;
     }
     public void LaserEye()
     {
-        Isaction = true;
+        Animator.SetBool("Phase1Active",true);
+        Animator.SetFloat("Phase1",2);
         navMeshAgent.speed = 0;
         _laserEye.LaserState = true;
-        Firstnormal = false;
-        Animator.SetBool("IsRunning",false);
     }
     public void RockThrow()
     {
         navMeshAgent.speed = 0;
         _RockThrow.RockThrowState = true;
     }
+
+    public void JumpAttack()
+    {
+        navMeshAgent.speed = 0;
+        Animator.SetBool("Phase1Active",true);
+        Animator.SetFloat("Phase1",3);
+        _JumpAttack.Jumpattack = true;
+    }
     
     private IEnumerator DelayAtk(Collider[]player)
     {
-        Animator.SetBool("Delayatk",true);
+        Isaction = false;
+        yield return new WaitForSeconds(delay);
         RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
         this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
-        yield return new WaitForSeconds(delay);
-        Isaction = false;
         if (player.Length == 0)
         {
             _bossState = BossState.Chasing;
         }
         else
         {
-            Animator.SetBool("IsAttack",true);
-            Animator.SetBool("Delayatk",false);
+            Animator.SetBool("Phase1Active",true);
+            Animator.SetFloat("Phase1",1);
             _bossState = BossState.NormalAtk;
         }
     }

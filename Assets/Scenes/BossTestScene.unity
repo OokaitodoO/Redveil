@@ -542,6 +542,8 @@ MonoBehaviour:
   mainCam: {fileID: 963194227}
   lookAtTransform: {fileID: 0}
   rb: {fileID: 421490703}
+  _capsuleCollider: {fileID: 0}
+  _moveSpeed: 0
   _cameraTargetLocking: {fileID: 0}
   _cameraAim: {fileID: 0}
   _cameraAnimator: {fileID: 0}
@@ -882,7 +884,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -3.282402, y: -3.445632, z: 2.8615005}
-  m_LocalScale: {x: 71.416, y: 0.125, z: 109.196}
+  m_LocalScale: {x: 196.00836, y: 0.125, z: 402.5729}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1322560818}
@@ -6358,7 +6360,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8438617345536016158, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.0625
+      value: 1.15
       objectReference: {fileID: 0}
     - target: {fileID: 8438617345536016158, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6392,6 +6394,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8667751720144924079, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0.52
+      objectReference: {fileID: 0}
+    - target: {fileID: 8848920914962727646, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
+      propertyPath: PlayerPos
+      value: 
+      objectReference: {fileID: 1587713149}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
