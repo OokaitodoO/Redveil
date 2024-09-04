@@ -1,35 +1,36 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 
 public class AudioController : MonoBehaviour
 {
+    public static AudioController Instance;
+    
     [SerializeField] private AudioObject audioStorage;
     [SerializeField] private AudioSource audioSource;
 
-    private Dictionary<string, AudioClip> audioDict;
+    public Dictionary<string, AudioClip> audioDict = new Dictionary<string, AudioClip>();
 
 
-    private void AddSounds()
+    private void Awake()
     {
-        foreach (var data in audioStorage.AudioList)
-        {
-            audioDict.TryAdd(data._name, data._audio);
-        }
+        Instance = this;
     }
     
     void Start()
     {
-        if (audioStorage.AudioList.Count > 0)
+        //AddSounds to dictionary
+        foreach (var data in audioStorage.AudioList)
         {
-            AddSounds();
+            audioDict.TryAdd(data._name, data._audio);
         }
+        
+        audioSource.clip = audioDict["Ost1"];
+        audioSource.Play();
     }
-
-    public void PlaySound(string soundName)
-    {
-        audioSource.clip = audioDict[soundName];
-    }
+    
 
 }
