@@ -24,12 +24,14 @@ MonoBehaviour:
   rollingForce: 16
   rollingStaminaUsed: 20
   turnSmoothTime: 0.25
+  healingPotion: 3
   IsAlive: 1
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  swordLightAtkDamage: 100
-  shootingDamage: 20
+  swordLightAtkDamage: 20
+  axeLightAtkDamage: 50
+  shootingDamage: 35
   MAXMAGAZINE: 3
   actionMoveControl: {fileID: -8136468890733425179, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionRolling: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
