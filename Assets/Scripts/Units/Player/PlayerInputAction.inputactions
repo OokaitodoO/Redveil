@@ -203,17 +203,6 @@
                 },
                 {
                     "name": "",
-                    "id": "b1a1aaef-7446-408b-a16e-98a30fb9ac89",
-                    "path": "<Mouse>/delta",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Look",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "787c0bca-e861-408c-8dc7-b40f4601aca8",
                     "path": "<Gamepad>/buttonSouth",
                     "interactions": "",

@@ -25,6 +25,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
     [SerializeField]protected int healingPotion;
     protected float CurrentStamina;
     protected bool IsAlive;
+    protected bool ableTakeDamage;
     
     //Weapon
     [SerializeField] protected PlayerWeapons currentWeapon;
@@ -50,6 +51,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
         IsAlive = true;
         healingPotion = _stats.healingPotion;
         currentWeapon = PlayerWeapons.Sword;
+        ableTakeDamage = true;
         
         //Create UI
         CreateUI(GameObject.Find("HUD").transform);
@@ -110,7 +112,8 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
 
     public void TakeDamage(float damage)
     {
-        CurrentHealth -= damage;
+        if(ableTakeDamage)
+            CurrentHealth -= damage;
     }
 
     public void UpdateUI()

@@ -215,6 +215,7 @@ public class PlayerController : PlayerStats
                     case PlayerMoveState.AimMove:
                         AimMove(direction);
                         GunShooting();
+                        _animationController.NorWalk(playerAnimator, rb, direction);
                         break;
                     default:
                         break;
@@ -234,7 +235,8 @@ public class PlayerController : PlayerStats
             //update attacking
             if (_stats.actionLightAtk.action.triggered)
             {
-                if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing"))
+                if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing") &&
+                    !playerAnimator.GetBool("HoldGun"))
                 {
                     switch (currentWeapon)
                     {
@@ -350,6 +352,7 @@ public class PlayerController : PlayerStats
         {
             // rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
             canDash = false;
+            ableTakeDamage = false;
             CurrentStamina -= _stats.rollingStaminaUsed;
             _animationController.Dash(playerAnimator, _capsuleCollider);
             // StartCoroutine(DashCooldown(1f));
@@ -364,6 +367,7 @@ public class PlayerController : PlayerStats
             {
                 // rb.AddForce(-transform.forward * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
+                ableTakeDamage = false;
                 CurrentStamina -= _stats.rollingStaminaUsed;
                 // StartCoroutine(DashCooldown(1f));
                 _animationController.Dash(playerAnimator, _capsuleCollider);
@@ -372,6 +376,7 @@ public class PlayerController : PlayerStats
             {
                 // rb.AddForce(direction * _stats.rollingForce, ForceMode.Impulse);
                 canDash = false;
+                ableTakeDamage = false;
                 CurrentStamina -= _stats.rollingStaminaUsed;
                 // StartCoroutine(DashCooldown(1f));
                 _animationController.Dash(playerAnimator, _capsuleCollider);
@@ -382,6 +387,11 @@ public class PlayerController : PlayerStats
     public void DashAnimEvent()
     {
         rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
+    }
+
+    public void EnableTakeDamage()
+    {
+        ableTakeDamage = true;
     }
     
 
@@ -621,6 +631,8 @@ public class PlayerController : PlayerStats
         }
     }
 
+    #region GunAttacking
+
     public void GunShooting()
     {
         RaycastHit hit;
@@ -661,6 +673,8 @@ public class PlayerController : PlayerStats
         IsReloading = false;
     }
     
+
+    #endregion
     #endregion
     
     public void TriggerCamState()

@@ -149,6 +149,11 @@ public class PlayerUpdateAnimation : MonoBehaviour
     {
         playerAnimator.SetBool(HoldGun,false);
     }
+    
+    public void Aim()
+    {
+        
+    }
 
     public void ChangeToSword()
     {
