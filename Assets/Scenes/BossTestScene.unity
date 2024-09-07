@@ -536,6 +536,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _stats: {fileID: 0}
+  healingPotion: 0
+  currentWeapon: 0
   UI: {fileID: 0}
   HpBar: {fileID: 0}
   StaminaBar: {fileID: 0}
@@ -1447,7 +1449,7 @@ PrefabInstance:
       objectReference: {fileID: 1894925781}
     - target: {fileID: 3750086216076648264, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_ChildCameras.Array.size
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6132402918080104327, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: UIcanvas
@@ -1500,6 +1502,10 @@ PrefabInstance:
     - target: {fileID: 8325579496910184835, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.6091316
+      objectReference: {fileID: 0}
+    - target: {fileID: 8325579496910184835, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.378073
       objectReference: {fileID: 0}
     - target: {fileID: 8325579496910184835, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6393,10 +6399,6 @@ PrefabInstance:
     - target: {fileID: 8438617345536016158, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8667751720144924079, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.52
       objectReference: {fileID: 0}
     - target: {fileID: 8848920914962727646, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: PlayerPos

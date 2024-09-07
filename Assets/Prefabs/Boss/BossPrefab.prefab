@@ -3384,7 +3384,7 @@ Transform:
   m_GameObject: {fileID: 6723659211713397599}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.569, y: 7.16, z: 2.323}
+  m_LocalPosition: {x: 0.52, y: 7.16, z: 2.323}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3712,9 +3712,13 @@ MonoBehaviour:
   atkcount: 0
   Isaction: 0
   bossRandomskill: 0
+  skillCount: 0
   _laserEye: {fileID: 1061390575420498655}
   _RockThrow: {fileID: 7545743864776311734}
   _JumpAttack: {fileID: 8848920914962727646}
+  NormalAtkSkillAnim:
+  - 1
+  - 4
   rotatespd: 200
   _bossState: 0
   cooldown: 0
