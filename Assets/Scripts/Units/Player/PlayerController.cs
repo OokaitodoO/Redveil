@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Numerics;
 using Cinemachine;
 using TMPro;
 using Unity.VisualScripting;
@@ -9,6 +10,9 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.Serialization;
+using Quaternion = UnityEngine.Quaternion;
+using Vector2 = UnityEngine.Vector2;
+using Vector3 = UnityEngine.Vector3;
 
 [RequireComponent(typeof(PlayerUpdateAnimation))]
 public class PlayerController : PlayerStats
@@ -209,7 +213,8 @@ public class PlayerController : PlayerStats
                         break;
                     case PlayerMoveState.FocusMove:
                         ChangeWeapon();
-                        FocusMove(direction);
+                        NorMove(direction);
+                        // FocusMove(direction);
                         _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
                         break;
                     case PlayerMoveState.AimMove:
@@ -238,18 +243,23 @@ public class PlayerController : PlayerStats
                 if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing") &&
                     !playerAnimator.GetBool("HoldGun"))
                 {
+                    rb.velocity = Vector3.zero;
                     switch (currentWeapon)
                     {
                         case PlayerWeapons.Sword:
+                            if(moveState == PlayerMoveState.FocusMove)
+                                RotatePlayerAttacking();
                             SwordAttacking();
                             break;
                         case PlayerWeapons.Axe:
+                            if(moveState == PlayerMoveState.FocusMove)
+                                RotatePlayerAttacking();
                             AxeAttacking();
                             break;
                         default:
                             break;
                     }
-                    rb.velocity = Vector3.zero;
+                    
                 }
             }
             
@@ -411,7 +421,6 @@ public class PlayerController : PlayerStats
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             
-            //Update movement new naimation
             rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
         }
        
@@ -629,6 +638,15 @@ public class PlayerController : PlayerStats
                 }
             }
         }
+        rb.AddForce(transform.forward * 2.5f, ForceMode.Impulse);
+    }
+    
+    public void RotatePlayerAttacking()
+    {
+        Vector3 from = transform.position.normalized;
+        Vector3 to = transform.position - _cameraTargetLocking.LookAt.position;
+        // transform.rotation = Quaternion.Euler(0, Vector3.Angle(from, to), 0);
+        transform.LookAt(_cameraTargetLocking.LookAt, Vector3.up);
     }
 
     #region GunAttacking

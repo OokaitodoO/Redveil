@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using MalbersAnimations;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -10,26 +11,36 @@ using UnityEngine.Serialization;
 
 
 public class GameManager : Singleton<GameManager>
-{
-    public float CurrentLevelTime;
-    public int CurrentLevel;
-    
-    [Header("Scenes game")]
-    [SerializeField] private SceneAsset gameplayScene;
-    
-    private void Update()
+{ 
+    public float time;
+    public int deathCount;
+
+    private HUDManager _hudManager;
+
+    private void Start()
     {
-        //check if start boss fight, also start timer 
+        if (!_hudManager)
+            _hudManager = FindObjectOfType<HUDManager>();
     }
 
-    public void GoGameplayScene()
+    public void Update()
     {
-        SceneManager.LoadScene(gameplayScene.name);
+        if (!_hudManager) return;
+        
+        time = _hudManager.time;
     }
 
-    public void GoExit()
+    
+    public void RevicePlayer()
     {
-        //exit game here
-        Application.Quit();
+        var player = (PlayerController)FindObjectOfType<PlayerController>();
+        player.SetCurrentHealth = player.stats.MAXHEALTH;
+        //set default position
+    }
+
+    public void ResetGameplay()
+    {
+        time = 0;
+        deathCount = 0;
     }
 }

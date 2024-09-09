@@ -4,6 +4,10 @@
 TagManager:
   serializedVersion: 2
   tags:
+  - Stair
+  - WallRun
+  - Climb
+  - Fly
   - LockTarget
   - CamState
   - CamLock
@@ -11,6 +15,9 @@ TagManager:
   - Boss
   - Monster
   - Environment
+  - Animal
+  - Water
+  - Transition
   layers:
   - Default
   - TransparentFX
@@ -27,6 +34,12 @@ TagManager:
   - LockAble
   - 
   - 
+  - BodyPart
+  - 
+  - 
+  - 
+  - 
+  - Animal
   - 
   - 
   - 
@@ -36,13 +49,7 @@ TagManager:
   - 
   - 
   - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Item
   - 
   m_SortingLayers:
   - name: Default
