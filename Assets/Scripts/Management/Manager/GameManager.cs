@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using MalbersAnimations;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;

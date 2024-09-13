@@ -38,6 +38,14 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
     //Weapon
     [SerializeField] protected PlayerWeapons currentWeapon;
 
+    public PlayerWeapons CurrentWeapon
+    {
+        get
+        {
+            return currentWeapon;
+        }
+    }
+
     [HideInInspector]
     public PlayerWeapons Weapon
     {

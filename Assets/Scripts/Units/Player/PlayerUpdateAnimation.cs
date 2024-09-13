@@ -5,13 +5,21 @@ using UnityEngine;
 
 public class PlayerUpdateAnimation : MonoBehaviour
 {
-    private Animator playerAnimator;
+    private Animator _playerAnimator;
+
+    public Animator PlayerAnimator
+    {
+        get
+        {
+            return _playerAnimator;
+        }
+    }
     // private CapsuleCollider playerCapsule;
 
     private void Start()
     {
-        if (!playerAnimator)
-            playerAnimator = GetComponent<Animator>();
+        if (!_playerAnimator)
+            _playerAnimator = GetComponent<Animator>();
         // if (!playerCapsule)
         //     playerCapsule = GetComponent<CapsuleCollider>();
     }
@@ -90,7 +98,7 @@ public class PlayerUpdateAnimation : MonoBehaviour
     }
     public void ResetDash()
     {
-        playerAnimator.SetBool(isDashing, false);
+        _playerAnimator.SetBool(isDashing, false);
         Physics.IgnoreLayerCollision(6, 8, false);
     }
     
@@ -102,18 +110,32 @@ public class PlayerUpdateAnimation : MonoBehaviour
 
     public void Jump()
     {
-        playerAnimator.SetBool("isJumping", true);
+        _playerAnimator.SetBool("isJumping", true);
     }
     
     public void Landed()
     {
-        playerAnimator.SetBool("isJumping", false);
+        _playerAnimator.SetBool("isJumping", false);
     }
 
     public void Falling()
     {
         //play animation
-        
+    }
+
+    public void Knocking()
+    {
+        var player = GetComponent<PlayerController>();
+        _playerAnimator.SetBool("isKnock", true);
+        _playerAnimator.SetTrigger("Knock");
+        player.DisableMoving();
+    }
+
+    public void KnockRecovery()
+    {
+        var player = GetComponent<PlayerController>();
+        player.AbleMoving();
+        _playerAnimator.SetBool("isKnock", false);
     }
 
     #endregion
@@ -123,31 +145,33 @@ public class PlayerUpdateAnimation : MonoBehaviour
     private readonly string isHealing = "isHealing";
     public void Healing()
     {
-        playerAnimator.SetBool(isHealing, true);
+        _playerAnimator.SetBool(isHealing, true);
     }
     public void ResetHealing()
     {
-        playerAnimator.SetBool(isHealing, false);
+        _playerAnimator.SetBool(isHealing, false);
+        var player = GetComponent<PlayerController>();
+        player.CancelSlowMoveSpeed();
     }
 
     private readonly string changingWaepon = "ChangingWeapon";
     public void ChangeWeapon()
     {
-        playerAnimator.SetBool(changingWaepon, true);
+        _playerAnimator.SetBool(changingWaepon, true);
     }
     public void ResetChangingWeapon()
     {
-        playerAnimator.SetBool(changingWaepon, false);
+        _playerAnimator.SetBool(changingWaepon, false);
     }
 
     private readonly string HoldGun = "HoldGun";
     public void HoldingGun()
     {
-        playerAnimator.SetBool(HoldGun, true);
+        _playerAnimator.SetBool(HoldGun, true);
     }
     public void CancelHoldGun()
     {
-        playerAnimator.SetBool(HoldGun,false);
+        _playerAnimator.SetBool(HoldGun,false);
     }
     
     public void Aim()

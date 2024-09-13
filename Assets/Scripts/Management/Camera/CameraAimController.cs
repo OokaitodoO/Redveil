@@ -50,16 +50,28 @@ public class CameraAimController : MonoBehaviour
         {
             if (player.moveState == PlayerMoveState.NorMove || player.moveState == PlayerMoveState.AimMove)
             {
-                if (aimingInput.action.IsInProgress())
+                if (player.IsAbleMove)
                 {
-                    IsAiming = true;
-                    cameraState.SetBool(_aimingStateName, true);
-                    aimingPoint.SetActive(true);
-                    playerRig.weight = 1;
-                    player.moveState = PlayerMoveState.AimMove;
-                    _playerAnimator.HoldingGun();
+                    if (aimingInput.action.IsInProgress())
+                    {
+                        IsAiming = true;
+                        cameraState.SetBool(_aimingStateName, true);
+                        aimingPoint.SetActive(true);
+                        playerRig.weight = 1;
+                        player.moveState = PlayerMoveState.AimMove;
+                        _playerAnimator.HoldingGun();
+                    }
+                    else if(!aimingInput.action.IsInProgress())
+                    {
+                        IsAiming = false;
+                        cameraState.SetBool(_aimingStateName, false);
+                        aimingPoint.SetActive(false);
+                        playerRig.weight = 0;
+                        player.moveState = PlayerMoveState.NorMove;
+                        _playerAnimator.CancelHoldGun();
+                    }    
                 }
-                else if(!aimingInput.action.IsInProgress())
+                else
                 {
                     IsAiming = false;
                     cameraState.SetBool(_aimingStateName, false);
@@ -67,7 +79,7 @@ public class CameraAimController : MonoBehaviour
                     playerRig.weight = 0;
                     player.moveState = PlayerMoveState.NorMove;
                     _playerAnimator.CancelHoldGun();
-                }    
+                }
             }
             else
             {

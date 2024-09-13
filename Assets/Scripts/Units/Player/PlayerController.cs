@@ -25,8 +25,22 @@ public class PlayerController : PlayerStats
     [SerializeField] private Rigidbody rb;
     [SerializeField] private CapsuleCollider _capsuleCollider;
     private float turnSmoothVelocity;
-    private bool canMove;
+    [SerializeField]private bool canMove;
+    public bool IsAbleMove
+    {
+        get
+        {
+            return canMove;
+        }
+    }
     [SerializeField]private float _moveSpeed;
+    public bool IsAbleDamage
+    {
+        get
+        {
+            return ableTakeDamage;
+        }
+    } 
 
     [FormerlySerializedAs("_cameraLockOn")]
     [Header("LockOn")] 
@@ -231,10 +245,10 @@ public class PlayerController : PlayerStats
                 {
                     SlowMoveSpeed();
                 }
-                else
-                {
-                    CancelSlowMoveSpeed();
-                }
+                // else
+                // {
+                //     CancelSlowMoveSpeed();
+                // }
             }
             
             //update attacking
@@ -247,13 +261,9 @@ public class PlayerController : PlayerStats
                     switch (currentWeapon)
                     {
                         case PlayerWeapons.Sword:
-                            if(moveState == PlayerMoveState.FocusMove)
-                                RotatePlayerAttacking();
                             SwordAttacking();
                             break;
                         case PlayerWeapons.Axe:
-                            if(moveState == PlayerMoveState.FocusMove)
-                                RotatePlayerAttacking();
                             AxeAttacking();
                             break;
                         default:
@@ -264,38 +274,44 @@ public class PlayerController : PlayerStats
             }
             
             //Update potion status
-            if (healingPotion > 0)
+            if (canMove)
             {
-                playerAnimator.SetBool("emptyPotion", false);
-            }
-            else if(healingPotion <= 0)
-            {
-                playerAnimator.SetBool("emptyPotion", true);
+                if (healingPotion > 0)
+                {
+                    playerAnimator.SetBool("emptyPotion", false);
+                }
+                else if(healingPotion <= 0)
+                {
+                    playerAnimator.SetBool("emptyPotion", true);
+                }    
             }
             
             //cant move while attacking
-            switch (currentWeapon)
+            if (!playerAnimator.GetBool("isKnock"))
             {
-                case PlayerWeapons.Sword:
-                    if (_currentSwordAtkState == 0)
-                    {
-                        canMove = true;
-                    }
-                    else if(_currentSwordAtkState > 0)
-                    {
-                        canMove = false;
-                    }
-                    break;
-                case PlayerWeapons.Axe:
-                    if (_currentAxeAtkState == 0)
-                    {
-                        canMove = true;
-                    }
-                    else if (_currentAxeAtkState > 0)
-                    {
-                        canMove = false;
-                    }
-                    break;
+                switch (currentWeapon)
+                {
+                    case PlayerWeapons.Sword:
+                        if (_currentSwordAtkState == 0)
+                        {
+                            canMove = true;
+                        }
+                        else if(_currentSwordAtkState > 0)
+                        {
+                            canMove = false;
+                        }
+                        break;
+                    case PlayerWeapons.Axe:
+                        if (_currentAxeAtkState == 0)
+                        {
+                            canMove = true;
+                        }
+                        else if (_currentAxeAtkState > 0)
+                        {
+                            canMove = false;
+                        }
+                        break;
+                }
             }
             _animationController.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
             _animationController.Attack(playerAnimator, axeAttackState, _currentAxeAtkState);
@@ -347,6 +363,18 @@ public class PlayerController : PlayerStats
             }
         }
     }
+
+    public void AbleMoving()
+    {
+        canMove = true;
+        canDash = true;
+    }
+
+    public void DisableMoving()
+    {
+        canMove = false;
+        canDash = false;
+    }
     
 
     #region Rolling
@@ -358,7 +386,8 @@ public class PlayerController : PlayerStats
 
     private void NorDashing()
     {
-        if (CurrentStamina > _stats.rollingStaminaUsed && !playerAnimator.GetBool("isDashing"))
+        if (CurrentStamina > _stats.rollingStaminaUsed && !playerAnimator.GetBool("isDashing") &&
+            !playerAnimator.GetBool("isHealing"))
         {
             // rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
             canDash = false;
@@ -548,6 +577,8 @@ public class PlayerController : PlayerStats
     {
         if (_canAttack)
         {
+            if(moveState == PlayerMoveState.FocusMove)
+                RotatePlayerAttacking();
             _canAttack = false;
             _currentSwordAtkState += 1;
         }
@@ -567,6 +598,8 @@ public class PlayerController : PlayerStats
     {
         if (_canAttack)
         {
+            if(moveState == PlayerMoveState.FocusMove)
+                RotatePlayerAttacking();
             _canAttack = false;
             _currentAxeAtkState += 1;
         }   
@@ -643,10 +676,16 @@ public class PlayerController : PlayerStats
     
     public void RotatePlayerAttacking()
     {
-        Vector3 from = transform.position.normalized;
-        Vector3 to = transform.position - _cameraTargetLocking.LookAt.position;
-        // transform.rotation = Quaternion.Euler(0, Vector3.Angle(from, to), 0);
-        transform.LookAt(_cameraTargetLocking.LookAt, Vector3.up);
+        Vector3 direction = _cameraTargetLocking.LookAt.position - transform.position;
+        // float angle = Vector3.Angle(direction, transform.forward) * Mathf.Rad2Deg;
+        // transform.rotation = Quaternion.Euler(0, angle, 0);
+
+        
+        
+        var newDirection = Vector3.RotateTowards(transform.forward, direction, 360, 0);
+        transform.rotation = Quaternion.LookRotation(newDirection);
+        transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y, 0);
+
     }
 
     #region GunAttacking
