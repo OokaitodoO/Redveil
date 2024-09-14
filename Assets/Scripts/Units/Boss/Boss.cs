@@ -27,8 +27,9 @@ public class Boss : MonsterStats
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
     [SerializeField] private float skillCount;
+    private bool Randomskilldone;
     private bool SkillPlus;
-    private int bossskill = 3;
+    private int bossskill = 4;
     [Header("LaserEye")]
     public LaserEye _laserEye;
     [Header("RockThrow")] 
@@ -132,6 +133,7 @@ public class Boss : MonsterStats
         _laserEye.LaserState = false;
         RandomNormalAtk = false;
         SkillPlus = false;
+        Randomskilldone = false;
         _bossState = BossState.Idle;
     }
 
@@ -157,12 +159,11 @@ public class Boss : MonsterStats
             }
             if (Firstnormal)
             {
-                bossRandomskill = Random.Range(1, bossskill);
+                RandomSkill();
                 if (bossRandomskill == 1)
                 {
                     SkillCount();
                     _bossState = BossState.LaserEye;
-                    Debug.Log("Happy Birth Day ThePlashhhhhhhh");
                 }
                 else if (bossRandomskill == 2)
                 {
@@ -171,7 +172,8 @@ public class Boss : MonsterStats
                 }
                 else if (bossRandomskill == 3)
                 {
-                    //_bossState = BossState.RockThrow;
+                    SkillCount();
+                    _bossState = BossState.RockThrow;
                 }
             }
         }
@@ -215,6 +217,8 @@ public class Boss : MonsterStats
     }
     public void RockThrow()
     {
+        Animator.SetBool("Phase1Active",true);
+        Animator.SetFloat("Phase1",0);
         navMeshAgent.speed = 0;
         _RockThrow.RockThrowState = true;
     }
@@ -264,6 +268,15 @@ public class Boss : MonsterStats
         {
             skillCount += 1;
             SkillPlus = true;
+        }
+    }
+
+    public void RandomSkill()
+    {
+        if (!Randomskilldone)
+        {
+            bossRandomskill = Random.Range(1, bossskill);
+            Randomskilldone = true;
         }
     }
     
