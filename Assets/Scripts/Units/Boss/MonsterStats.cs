@@ -9,6 +9,14 @@ public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI
     [Header("Setting")]
     [SerializeField] protected BossSettingPreset _stats;
 
+    public BossSettingPreset Stats
+    {
+        get
+        {
+            return _stats;
+        }
+    }
+
     [Header("UI")] 
     [SerializeField] protected GameObject UI;
     [SerializeField] protected Image hpBar;

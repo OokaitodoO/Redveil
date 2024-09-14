@@ -10,7 +10,6 @@ using Random = UnityEngine.Random;
 public class Boss : MonsterStats
 {
     [Header("Attributes")]
-    // Start is called before the first frame update
     [SerializeField] private Transform playerpos;
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;

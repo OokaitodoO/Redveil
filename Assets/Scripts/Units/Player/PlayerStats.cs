@@ -8,6 +8,14 @@ using UnityEngine.UI;
 public class PlayerStats : Observers, IApplyDamage, IStatusUI
 {
     [SerializeField] protected PlayerStatsPreset _stats;
+
+    public PlayerStatsPreset stats
+    {
+        get
+        {
+            return _stats;
+        }
+    }
     
     //Attributes
     protected float CurrentHealth;
@@ -29,6 +37,14 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
     
     //Weapon
     [SerializeField] protected PlayerWeapons currentWeapon;
+
+    public PlayerWeapons CurrentWeapon
+    {
+        get
+        {
+            return currentWeapon;
+        }
+    }
 
     [HideInInspector]
     public PlayerWeapons Weapon
@@ -76,6 +92,9 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
         if (CurrentHealth <= 0)
         {
             IsAlive = false;
+            //Death count
+            GameManager.Instance.deathCount++;
+            //Reset player here
         }
         else if(CurrentHealth > 0)
         {

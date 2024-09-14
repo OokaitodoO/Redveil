@@ -1,0 +1,158 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using UnityEditor;
+using UnityEngine;
+
+public class AttackingAnimEvent : MonoBehaviour
+{
+    [SerializeField][Tooltip("Attach all attack point transform")]
+    private Transform[] attackPoints;
+    [SerializeField][Tooltip("Select opponents layer")]
+    private LayerMask opponentLayer;
+    [SerializeField][Tooltip("size of hit box to damaging")][Range(1f, 50f)]
+    private float hitBoxSize;
+    
+    private enum objectType
+    {
+        Player,
+        Boss
+    }
+    [SerializeField] private objectType type;
+
+    public void Attacking()
+    {
+        switch (type)
+        {
+            case objectType.Player:
+                PlayerAttackingAnimEvent();
+                break;
+            case objectType.Boss:
+                BossAttackingAnimEvent();
+                break;
+            default:
+                break;
+        }
+    }
+    
+    private void PlayerAttackingAnimEvent()
+    {
+        for (int i = 0; i < attackPoints.Length; i++)
+        {
+            var enemies = Physics.OverlapSphere(attackPoints[i].position, hitBoxSize, opponentLayer);
+            foreach (var enemy in enemies)
+            {
+                GameObject enemyGameObject = enemy.gameObject;
+                if (enemyGameObject.CompareTag("Boss") || enemyGameObject.CompareTag("Monster"))
+                {
+                    if (enemyGameObject.TryGetComponent(out IApplyDamage bossPart))
+                    {
+                        var player = GetComponent<PlayerController>();
+                        //apply damage here
+                        switch (player.CurrentWeapon)
+                        {
+                            case PlayerWeapons.Sword:
+                                bossPart.TakeDamage(player.stats.swordLightAtkDamage);
+                                break;
+                            case PlayerWeapons.Axe:
+                                bossPart.TakeDamage(player.stats.axeLightAtkDamage);
+                                break;
+                        }
+                    }
+                }
+            }
+        }
+        var rb = GetComponent<Rigidbody>();
+        if(rb)
+            rb.AddForce(transform.forward * 2.5f, ForceMode.Impulse);
+    }
+
+    private void BossAttackingAnimEvent()
+    {
+        for (int i = 0; i < attackPoints.Length; i++)
+        { 
+            var players = Physics.OverlapSphere(attackPoints[i].position, hitBoxSize, opponentLayer);
+            foreach (var player in players)
+            {
+                var playerObject = player.gameObject;
+                if (playerObject.CompareTag("Player"))
+                {
+                    var bossStats = GetComponent<Boss>().Stats;
+                    if (playerObject.TryGetComponent(out PlayerController playerCtrl))
+                    {
+                        playerCtrl.TakeDamage(bossStats.normalAttackDamage);
+                    }
+                }
+            }
+        }
+    }
+
+    public void HandExplosion(int index)
+    {
+        var players = Physics.OverlapSphere(attackPoints[index].position, hitBoxSize, opponentLayer);
+        foreach (var player in players)
+        {
+            var playerObj = player.gameObject;
+            var direction =  playerObj.transform.position - transform.position;
+            if (playerObj.TryGetComponent(out PlayerController playerCtrl))
+            {
+                if (playerCtrl.IsAbleDamage)
+                {
+                    if (playerObj.TryGetComponent(out Rigidbody rb))
+                    {
+                        rb.AddForce(direction * 5, ForceMode.Impulse);
+                        if (playerObj.TryGetComponent(out PlayerUpdateAnimation playerAnimation))
+                        {
+                            playerAnimation.Knocking();
+                        }
+                    }
+                }    
+            }
+            
+        }
+    }
+
+    public void BossJumpATK(float size)
+    {
+        var boss = FindObjectOfType<Boss>().gameObject.transform;
+        var hits = Physics.OverlapSphere(boss.position, size, opponentLayer);
+            
+        foreach (var hit in hits)
+        {
+            var player = hit.gameObject;
+            var direction = player.transform.position - transform.position;
+            if (hit.TryGetComponent(out PlayerController playerCtrl))
+            {
+                if (playerCtrl.IsAbleDamage)
+                {
+                    var bossStats = (Boss)FindObjectOfType(typeof(Boss));
+                    playerCtrl.TakeDamage(bossStats.Stats.jumpAttackDamage);
+                    if (player.TryGetComponent(out Rigidbody rb))
+                    {
+                        rb.AddForce(direction * 5, ForceMode.Impulse);
+                        if (player.TryGetComponent(out PlayerUpdateAnimation playerAnimation))
+                        {
+                            playerAnimation.Knocking();
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        for (int a = 0; a < attackPoints.Length; a++)
+        {
+            if(attackPoints[a])
+                Gizmos.DrawWireSphere(attackPoints[a].position, hitBoxSize);
+        }
+
+        if (type == objectType.Boss)
+        {
+            var boss = FindObjectOfType<Boss>().gameObject.transform;
+            Gizmos.DrawWireSphere(boss.position, 8);
+        }
+            
+    }
+}

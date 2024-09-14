@@ -5,21 +5,12 @@ using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class AudioController : MonoBehaviour
+public class AudioManager : Singleton<AudioManager>
 {
-    public static AudioController Instance;
-    
     [SerializeField] private AudioObject audioStorage;
-    [SerializeField] private AudioSource audioSource;
-
-    public Dictionary<string, AudioClip> audioDict = new Dictionary<string, AudioClip>();
-
-
-    private void Awake()
-    {
-        Instance = this;
-    }
+    public Dictionary<string, AudioClip> audioDict;
     
+    private AudioSource _audioSource;
     void Start()
     {
         //AddSounds to dictionary
@@ -27,10 +18,11 @@ public class AudioController : MonoBehaviour
         {
             audioDict.TryAdd(data._name, data._audio);
         }
-        
-        audioSource.clip = audioDict["Ost1"];
-        audioSource.Play();
-    }
-    
 
+        if (!_audioSource)
+        {
+            _audioSource = gameObject.AddComponent<AudioSource>();
+            _audioSource.clip = audioDict["Ost1"];
+        }
+    }
 }

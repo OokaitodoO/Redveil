@@ -12,4 +12,5 @@ public class BossSettingPreset : ScriptableObject
     public LayerMask playerLayer;
     public int bossMaxSpeed = 6;
     public float normalAttackDamage = 20;
+    public float jumpAttackDamage = 35;
 }

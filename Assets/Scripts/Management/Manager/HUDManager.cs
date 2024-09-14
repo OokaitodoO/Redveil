@@ -13,6 +13,13 @@ public class HUDManager : MonoBehaviour
     private int _minutes;
     private int _hours;
     private int _timeIndex;
+    public int time
+    {
+        get
+        {
+            return _timeIndex;
+        }
+    }
 
     [Header("Player magazine")] 
     public TMP_Text _textMagazine;
