@@ -279,5 +279,21 @@ public class Boss : MonsterStats
             Randomskilldone = true;
         }
     }
-    
+
+    public override void Reset()
+    {
+        //Reset transform
+        transform.position = _originTransform.position;
+        transform.rotation = _originTransform.rotation;
+        
+        //Reset status
+        var parts = GameObject.FindGameObjectsWithTag("Boss");
+        foreach (var part in parts)
+        {
+            if (part.TryGetComponent(out BossPart bossPart))
+            {
+                bossPart.Reset();
+            }
+        }
+    }
 }
