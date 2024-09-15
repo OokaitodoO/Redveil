@@ -1,0 +1,779 @@
+using System;
+using System.Collections;
+using System.Collections.Generic;
+using System.Numerics;
+using Cinemachine;
+using TMPro;
+using Unity.VisualScripting;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
+using UnityEngine.Serialization;
+using Quaternion = UnityEngine.Quaternion;
+using Vector2 = UnityEngine.Vector2;
+using Vector3 = UnityEngine.Vector3;
+
+[RequireComponent(typeof(PlayerUpdateAnimation))]
+public class PlayerController : PlayerStats
+{
+    [Header("CameraRef")]
+    [SerializeField] private Camera mainCam;
+    [SerializeField] private Transform lookAtTransform;
+    
+    [Header("Physics")]
+    [SerializeField] private Rigidbody rb;
+    [SerializeField] private CapsuleCollider _capsuleCollider;
+    private float turnSmoothVelocity;
+    [SerializeField]private bool canMove;
+    public bool IsAbleMove
+    {
+        get
+        {
+            return canMove;
+        }
+    }
+    [SerializeField]private float _moveSpeed;
+    public bool IsAbleDamage
+    {
+        get
+        {
+            return ableTakeDamage;
+        }
+    } 
+
+    [FormerlySerializedAs("_cameraLockOn")]
+    [Header("LockOn")] 
+    [SerializeField] private CinemachineVirtualCamera _cameraTargetLocking;
+    [SerializeField] private CameraAimController _cameraAim;
+    // [SerializeField] private CinemachineFreeLook _cameraFreeLook;
+    [SerializeField] private Animator _cameraAnimator;
+    [SerializeField] private float _radiusSphereOverlap;
+    private string cameraAnimator_LockOn = "LockOn";
+    [SerializeField] private bool _isLocked;
+    private Collider[] _enemies;
+    
+    [Header("Collider")] 
+    [SerializeField] private GameObject _groundCheck;
+    [SerializeField] private GameObject _attackPoint;
+    private bool _canAttack;
+    public bool canAttack
+    {
+        set
+        {
+            _canAttack = value;
+        }
+    }
+    private int _currentSwordAtkState;
+    public int CurrentSwordAtkState
+    {
+        get { return _currentSwordAtkState; }
+        set { _currentSwordAtkState = value; }
+    }
+    private int _currentAxeAtkState;
+    public int CurrentAxeAtkState
+    {
+        get
+        {
+            return _currentAxeAtkState;
+        }
+
+        set
+        {
+            _currentAxeAtkState = value;
+        }
+    }
+    [SerializeField] private float _meleeRange;
+    [FormerlySerializedAs("_isGround")] [SerializeField] private bool _isGrounded;
+    [SerializeField] private float _groundDrag;
+
+    [Header("Animation")] 
+    // [SerializeField] private GameObject tail;
+    public Animator playerAnimator;
+    private PlayerUpdateAnimation _animationController;
+    private bool canDash = true;
+    private string animation_directionMagnitude = "directionMagnitude";
+    private string animation_Roll = "Roll";
+    private string animation_IsRunning = "IsRunning";
+    private string animation_Falling = "Falling";
+    private string animation_IsGrounded = "IsGrounded";
+    private string animation_Jumping = "Jumping";
+    // UpdateAnimation _updateAnimation = new UpdateAnimation();
+
+    // [Header("Player state")] 
+    // public PlayerMoveState moveState;
+    
+    [Header("Player shooting gun")] [Tooltip("Define attribute for player shooting gun")] 
+    [SerializeField] private float _maxShootDistance = 100f;
+    // public int CurrentMagazine { get; private set; }
+    public bool IsReloading { get; private set; }
+
+
+    public bool IsLocked
+    {
+        get => _isLocked;
+        set => _isLocked = value;
+    }
+
+    protected override void Start()
+    {
+        base.Start();
+        
+        //set attributes
+        _canAttack = true;
+        _moveSpeed = _stats.walkingSpeed;
+        CurrentMagazine = _stats.MAXMAGAZINE;
+        // _moveSpeed = walkingSpeed;
+
+        moveState = PlayerMoveState.NorMove;
+
+        if (!(_stats.actionTapAndHold.action.interactions.Contains("Hold") && _stats.actionTapAndHold.action.interactions.Contains("SlowTap")))
+        {
+            Debug.Log("exiting contain");
+            return;
+        }
+
+        #region TakeMissingComponent
+        
+        //check missing component
+        if(mainCam == null)
+        {
+            mainCam = GameObject.FindWithTag("MainCamera").GetComponent<Camera>();
+        }
+        if (_cameraTargetLocking == null)
+        {
+            _cameraTargetLocking = GameObject.FindWithTag("CamLock").GetComponent<CinemachineVirtualCamera>();
+        }
+        if (_cameraAnimator == null)
+        {
+            _cameraAnimator = GameObject.FindWithTag("CamState").GetComponent<Animator>();
+        }
+        
+        
+        //Move to camera script
+        if (_cameraTargetLocking.LookAt == null)
+        {
+            _cameraTargetLocking.LookAt = GetComponent<LockOnTransform>().lockOn;
+        }
+        if (_cameraTargetLocking.Follow == null)
+        {
+            _cameraTargetLocking.Follow = transform;
+        }
+        
+        //update animation script
+        if (!GetComponent<PlayerUpdateAnimation>())
+        {
+            _animationController = gameObject.AddComponent<PlayerUpdateAnimation>();
+        }
+        else
+        {
+            _animationController = GetComponent<PlayerUpdateAnimation>();
+        }
+
+        #endregion
+        
+        NotifyObservers(PlayerAction.Test);
+    }
+
+    // Update is called once per frame
+    protected override void Update()
+    {
+        base.Update();
+        if (isAlive)
+        {
+            //move
+            Vector2 movement = _stats.actionMoveControl.action.ReadValue<Vector2>();
+            //normalize vector move
+            Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
+        
+            //multi-interaction
+            _stats.actionTapAndHold.action.started += context =>
+            {
+                if (context.interaction is SlowTapInteraction)
+                {
+                    if (!playerAnimator.GetBool("isDashing"))
+                    {
+                        Jump();
+                    }
+                }
+            };
+            _stats.actionTapAndHold.action.performed += context =>
+            {
+                if (context.interaction is HoldInteraction)
+                {
+                    Sprint();
+                }
+            };
+            _stats.actionTapAndHold.action.canceled += context => {
+                if (context.interaction is HoldInteraction)
+                {
+                    _moveSpeed = _stats.walkingSpeed;
+                    playerAnimator.SetBool("isRunning", false);
+                }
+            };
+            
+            //define player move set
+            // if (!_isLocked && !_cameraAim.IsAiming)
+            // {
+            //     if (canMove)
+            //     {
+            //         NorMove(direction);
+            //     }
+            //     _animationController.NorWalk(playerAnimator, rb, direction);
+            //     
+            // }
+            // else if(_isLocked && !_cameraAim.IsAiming)
+            // {
+            //     if (canMove)
+            //     {
+            //         FocusMove(direction);
+            //     }
+            //     _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
+            //     
+            // }
+            // else if (!_isLocked && _cameraAim.IsAiming)
+            // {
+            //     if (canMove)
+            //     {
+            //         AimMove(direction);
+            //     }
+            // }
+            
+            //move
+            if (canMove)
+            {
+                switch (moveState)
+                {
+                    case PlayerMoveState.NorMove:
+                        ChangeWeapon();
+                        NorMove(direction);
+                        _animationController.NorWalk(playerAnimator, rb, direction);
+                        break;
+                    case PlayerMoveState.FocusMove:
+                        ChangeWeapon();
+                        NorMove(direction);
+                        // FocusMove(direction);
+                        _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
+                        break;
+                    case PlayerMoveState.AimMove:
+                        AimMove(direction);
+                        GunShooting();
+                        _animationController.NorWalk(playerAnimator, rb, direction);
+                        break;
+                    default:
+                        break;
+                }
+                
+                UseHeal();
+                if (playerAnimator.GetBool("isHealing"))
+                {
+                    SlowMoveSpeed();
+                }
+                // else
+                // {
+                //     CancelSlowMoveSpeed();
+                // }
+            }
+            
+            //update attacking
+            if (_stats.actionLightAtk.action.triggered)
+            {
+                if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing") &&
+                    !playerAnimator.GetBool("HoldGun"))
+                {
+                    rb.velocity = Vector3.zero;
+                    switch (currentWeapon)
+                    {
+                        case PlayerWeapons.Sword:
+                            SwordAttacking();
+                            break;
+                        case PlayerWeapons.Axe:
+                            AxeAttacking();
+                            break;
+                        default:
+                            break;
+                    }
+                    
+                }
+            }
+            
+            //Update potion status
+            if (canMove)
+            {
+                if (healingPotion > 0)
+                {
+                    playerAnimator.SetBool("emptyPotion", false);
+                }
+                else if(healingPotion <= 0)
+                {
+                    playerAnimator.SetBool("emptyPotion", true);
+                }    
+            }
+            
+            //cant move while attacking
+            if (!playerAnimator.GetBool("isKnock"))
+            {
+                switch (currentWeapon)
+                {
+                    case PlayerWeapons.Sword:
+                        if (_currentSwordAtkState == 0)
+                        {
+                            canMove = true;
+                        }
+                        else if(_currentSwordAtkState > 0)
+                        {
+                            canMove = false;
+                        }
+                        break;
+                    case PlayerWeapons.Axe:
+                        if (_currentAxeAtkState == 0)
+                        {
+                            canMove = true;
+                        }
+                        else if (_currentAxeAtkState > 0)
+                        {
+                            canMove = false;
+                        }
+                        break;
+                }
+            }
+            _animationController.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
+            _animationController.Attack(playerAnimator, axeAttackState, _currentAxeAtkState);
+        }
+    }
+    
+    private void FixedUpdate()
+    {
+        //isGround check
+        _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.25f, 0.5f), Quaternion.identity, _stats.groundLayer);
+        playerAnimator.SetBool("isGrounded", _isGrounded);
+        //When player falling
+        if (rb.velocity.y < 0 && !_isGrounded)
+        {
+            // playerAnimator.SetBool(animation_Falling, true); old animation
+            _animationController.Falling();
+        }
+    }
+
+    private void UseHeal()
+    {
+        if (_stats.actionHealing.action.triggered &&
+            _stats.healingPotion > 0)
+        {
+            if(!playerAnimator.GetBool("isHealing"))
+                _animationController.Healing();
+        }
+    }
+
+    public void HealAnimEvent()
+    {
+        healingPotion -= 1;
+        CurrentHealth += _stats.MAXHEALTH / 2;
+    }
+
+    private void ChangeWeapon()
+    {
+        if (_stats.actionChangeWeapon.action.triggered)
+        {
+            //player animation and switch player's weapon
+            _animationController.ChangeWeapon();
+            if (currentWeapon == PlayerWeapons.Sword)
+            {
+                currentWeapon = PlayerWeapons.Axe;
+            }
+            else if (currentWeapon == PlayerWeapons.Axe)
+            {
+                currentWeapon = PlayerWeapons.Sword;                
+            }
+        }
+    }
+
+    public void AbleMoving()
+    {
+        canMove = true;
+        canDash = true;
+    }
+
+    public void DisableMoving()
+    {
+        canMove = false;
+        canDash = false;
+    }
+    
+
+    #region Rolling
+    IEnumerator DashCooldown(float timeToCooldown)
+    {
+        yield return new WaitForSeconds(timeToCooldown);
+        canDash = true;
+    }
+
+    private void NorDashing()
+    {
+        if (CurrentStamina > _stats.rollingStaminaUsed && !playerAnimator.GetBool("isDashing") &&
+            !playerAnimator.GetBool("isHealing"))
+        {
+            // rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
+            canDash = false;
+            ableTakeDamage = false;
+            CurrentStamina -= _stats.rollingStaminaUsed;
+            _animationController.Dash(playerAnimator, _capsuleCollider);
+            // StartCoroutine(DashCooldown(1f));
+        }
+    }
+
+    private void FocusDashing(Vector3 direction, Vector2 controller)
+    {
+        if (CurrentStamina > _stats.rollingStaminaUsed && !playerAnimator.GetBool("isDashing"))
+        {
+            if (controller == Vector2.zero)
+            {
+                // rb.AddForce(-transform.forward * _stats.rollingForce, ForceMode.Impulse);
+                canDash = false;
+                ableTakeDamage = false;
+                CurrentStamina -= _stats.rollingStaminaUsed;
+                // StartCoroutine(DashCooldown(1f));
+                _animationController.Dash(playerAnimator, _capsuleCollider);
+            }
+            else
+            {
+                // rb.AddForce(direction * _stats.rollingForce, ForceMode.Impulse);
+                canDash = false;
+                ableTakeDamage = false;
+                CurrentStamina -= _stats.rollingStaminaUsed;
+                // StartCoroutine(DashCooldown(1f));
+                _animationController.Dash(playerAnimator, _capsuleCollider);
+            }
+        }
+    }
+
+    public void DashAnimEvent()
+    {
+        rb.AddForce(transform.forward * _stats.rollingForce, ForceMode.Impulse);
+    }
+
+    public void EnableTakeDamage()
+    {
+        ableTakeDamage = true;
+    }
+    
+
+    #endregion
+    
+    #region Moving
+    private Vector3 dashDir;
+    //Moving character
+    public void NorMove(Vector3 direction)
+    {
+        //IsGrounded walking
+        if (direction.magnitude >= 0.1f && _isGrounded)
+        {
+            float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, _stats.turnSmoothTime);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
+
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            
+            rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+        }
+       
+
+        //Add ground friction
+        if (_isGrounded)
+        {
+            rb.drag = _groundDrag;
+            
+            //Dashing
+            if (_stats.actionRolling.action.triggered)
+            {
+                NorDashing();
+            }
+        }
+        else
+        {
+            rb.drag = 0f;
+        }
+    }
+    
+    public void FocusMove(Vector3 direction)
+    {
+        //IsGrounded walking
+        if (direction.magnitude >= 0.1f && _isGrounded)
+        {
+            float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
+            float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, _stats.turnSmoothTime);
+            transform.rotation = Quaternion.Euler(0f, angle, 0f);
+
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            dashDir = moveDir;
+            rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            
+        }
+       
+
+        //Add ground friction
+        if (_isGrounded)
+        {
+            rb.drag = _groundDrag;
+            
+            //Dashing
+            if (_stats.actionRolling.action.triggered)
+            {
+                Debug.Log($"Focus dash");
+                FocusDashing(dashDir, _stats.actionMoveControl.action.ReadValue<Vector2>());
+            }
+        }
+        else
+        {
+            rb.drag = 0f;
+        }
+        
+        Vector3 _direction = _cameraTargetLocking.GetComponent<CameraTargetLockingController>().Target.position - this.transform.position;
+        transform.rotation = Quaternion.LookRotation(new Vector3(_direction.x, 0, _direction.z));
+    }
+
+    public void AimMove(Vector3 direction)
+    {
+        float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
+        float angle = Mathf.SmoothDampAngle(transform.eulerAngles.y, targetAngle, ref turnSmoothVelocity, _stats.turnSmoothTime);
+        // transform.rotation = Quaternion.Euler(0f, angle, 0f);
+        
+        if (direction.magnitude >= 0.1f && _isGrounded)
+        {
+            Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
+            rb.velocity += moveDir.normalized * (_moveSpeed/2 * Time.deltaTime);
+            Quaternion rotation = Quaternion.Euler(0, mainCam.transform.eulerAngles.y, 0);
+            transform.rotation = Quaternion.Lerp(transform.rotation, rotation, _stats.turnSmoothTime);
+        }
+        else if(direction.magnitude < 0.1f && _isGrounded)
+        {
+            Quaternion rotation = Quaternion.Euler(0, mainCam.transform.eulerAngles.y, 0);
+            transform.rotation = Quaternion.Lerp(transform.rotation, rotation, _stats.turnSmoothTime);
+        }
+    }
+    
+    
+    //player sprint
+    public void Sprint()
+    {
+        _moveSpeed = _stats.runningSpeed;
+        playerAnimator.SetBool("isRunning", true);
+    }
+
+    //player jump
+    public void Jump()
+    {
+        if (_isGrounded && canMove)
+        {
+            if (CurrentStamina >= _stats.jumpStaminaUsed &&
+                !playerAnimator.GetBool("isJumping"))
+            {
+                _animationController.Jump();
+                CurrentStamina -= _stats.jumpStaminaUsed;
+            }
+        }
+    }
+
+    public void JumpAnimEvent()
+    {
+        //Add force at jump frame (Jump animation)
+        rb.AddForce(Vector3.up * _stats.jumpingForce, ForceMode.Impulse);
+    }
+    
+    //slow player move speed
+    public void SlowMoveSpeed()
+    {
+        _moveSpeed = _stats.aimingWalkSpeed;
+    }
+
+    public void CancelSlowMoveSpeed()
+    {
+        _moveSpeed = _stats.walkingSpeed;
+    }
+
+    #endregion
+
+    #region Attacking
+
+    #region SwordAttacking
+    private string swordAttackState = "swordAttackState";
+    public void SwordAttacking()
+    {
+        if (_canAttack)
+        {
+            if(moveState == PlayerMoveState.FocusMove)
+                RotatePlayerAttacking();
+            _canAttack = false;
+            CurrentStamina -= _stats.swordAtkStaminaUsed;
+            _currentSwordAtkState += 1;
+        }
+    }
+    public void EndSwordCombo()
+    {
+        timer = 0;
+        _currentSwordAtkState = 0;
+        _canAttack = true;
+    }
+    #endregion
+    
+    #region AxeAttacking
+
+    private string axeAttackState = "axeAttackState";
+    public void AxeAttacking()
+    {
+        if (_canAttack)
+        {
+            if(moveState == PlayerMoveState.FocusMove)
+                RotatePlayerAttacking();
+            CurrentStamina -= _stats.axeAtkStaminaUsed;
+            _canAttack = false;
+            _currentAxeAtkState += 1;
+        }   
+    }
+
+    public void EndAxeCombo()
+    {
+        timer = 0;
+        _currentAxeAtkState = 0;
+        _canAttack = true;
+    }
+    #endregion
+    
+    private float timer = 0;
+    IEnumerator CountAtkTime(float delayTime)
+    {
+        while ((_canAttack == true && _currentSwordAtkState != 0) ||
+               (_canAttack == true && _currentAxeAtkState != 0))
+        {
+            timer += Time.deltaTime;
+            if (timer > delayTime) //reset attack state
+            {
+                switch (currentWeapon)
+                {
+                    case PlayerWeapons.Sword:
+                        _currentSwordAtkState = 0;
+                        break;
+                    case PlayerWeapons.Axe:
+                        _currentAxeAtkState = 0;
+                        break;
+                    default:
+                        break;
+                }
+                timer = 0;
+            }
+
+            yield return null;
+        }
+    }
+    
+    public void EndAttackAnimEvent()
+    {
+        _canAttack = true;
+        StartCoroutine(CountAtkTime(0.250f));
+        timer = 0;
+    }
+    
+    public void AttackingAnimEvent()
+    {
+        Collider[] enemies = Physics.OverlapSphere(_attackPoint.transform.position, _meleeRange, LayerManager.instance.GetEnemyLayer());
+        foreach (Collider enemy in enemies)
+        {
+            GameObject _enemy = enemy.gameObject;
+            if (_enemy.CompareTag("Boss") || _enemy.CompareTag("Monster"))
+            {
+                if (_enemy.TryGetComponent(out BossPart bossPart))
+                {
+                    switch (currentWeapon)
+                    {
+                        case PlayerWeapons.Sword:
+                            bossPart.TakeDamage(_stats.swordLightAtkDamage);
+                            break;
+                        case PlayerWeapons.Axe:
+                            bossPart.TakeDamage(_stats.axeLightAtkDamage);
+                            break;
+                        default:
+                            break;
+                    }
+                }
+            }
+        }
+        rb.AddForce(transform.forward * 2.5f, ForceMode.Impulse);
+    }
+    
+    public void RotatePlayerAttacking()
+    {
+        Vector3 direction = _cameraTargetLocking.LookAt.position - transform.position;
+        // float angle = Vector3.Angle(direction, transform.forward) * Mathf.Rad2Deg;
+        // transform.rotation = Quaternion.Euler(0, angle, 0);
+
+        
+        
+        var newDirection = Vector3.RotateTowards(transform.forward, direction, 360, 0);
+        transform.rotation = Quaternion.LookRotation(newDirection);
+        transform.rotation = Quaternion.Euler(0, transform.rotation.eulerAngles.y, 0);
+
+    }
+
+    #region GunAttacking
+
+    public void GunShooting()
+    {
+        RaycastHit hit;
+        if (_stats.actionShoot.action.triggered)
+        {
+            if (CurrentMagazine > 0)
+            {
+                NotifyObservers(PlayerAction.Shooting);
+                if (Physics.Raycast(_cameraAim.transform.position, _cameraAim.transform.forward, 
+                        out hit, _maxShootDistance, LayerManager.instance.GetEnemyLayer()))
+                {
+                    //Custom logic shooting here
+                    Debug.Log($"Cast hit enemy");
+                    if (hit.transform.CompareTag("Boss") || hit.transform.CompareTag("Monster"))
+                    {
+                        if (hit.transform.TryGetComponent(out BossPart bossPart))
+                        {
+                            bossPart.TakeDamage(_stats.shootingDamage);
+                        }
+                    }
+                }
+                //Decrease ammo
+                CurrentMagazine -= 1;    
+            }
+            else
+            {
+                //Reloading
+                IsReloading = true;
+                Invoke(nameof(ReloadMagazine), 3f);
+            }
+        }
+        
+    }
+
+    public void ReloadMagazine()
+    {
+        CurrentMagazine = _stats.MAXMAGAZINE;
+        IsReloading = false;
+    }
+    
+
+    #endregion
+    #endregion
+    
+    public void TriggerCamState()
+    {
+        if (_cameraAnimator.GetBool(cameraAnimator_LockOn))
+        {
+            _cameraAnimator.SetBool(cameraAnimator_LockOn,false);
+        }
+        else
+        {
+            _cameraAnimator.SetBool(cameraAnimator_LockOn,true);
+        }
+    }
+
+    private void OnDrawGizmos()
+    {
+        Gizmos.DrawWireSphere(_attackPoint.transform.position, _meleeRange);
+    }
+}

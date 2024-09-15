@@ -1,0 +1,5 @@
+﻿@startuml
+Interface IObserver{
+    + void OnNotify(PlayerAction action)
+}
+@enduml

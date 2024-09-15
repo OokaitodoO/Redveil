@@ -1,0 +1,7 @@
+﻿@startuml PlayerAction
+
+enum PlayerAction{
+    +Shooting
+}
+
+@enduml

@@ -1,0 +1,36 @@
+﻿@startuml PlayerStatsPreset
+
+class PlayerStatsPreset{
+    --Properties--
+    +float MAXHEALTH
+    +float MAXSTAMINA
+    +float StaminaRegenRate
+    +float AnimingWalkSpeed
+    +float WalkingSpeed
+    +float RunningSpeed
+    +float JumpingForce
+    +float JumpStaminaUsed
+    +float RollingForce
+    +float RollingStaminaUsed
+    +float TurnSmoothTime
+    +float IsAlive
+    --Layer Collision--
+    +LayerMask GroundLayer
+    --Combat Stats--
+    +float SwordLightAtkDamage
+    +float ShootingDamage
+    --Input--
+    +InputActionReference MoveControl
+    +InputActionReference Rolling
+    +InputActionReference ChangeWeapon
+    +InputActionReference LightAtk
+    +InputActionReference HeavyAtk
+    +InputActionReference Healing
+    +InputActionReference RunAndJump
+    +InputActionReference Shoot
+    
+}
+
+ScriptableObject <|-- PlayerStatsPreset
+
+@enduml

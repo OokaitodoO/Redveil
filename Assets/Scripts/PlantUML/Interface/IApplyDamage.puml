@@ -1,0 +1,5 @@
+﻿@startuml IApplyDamage
+Interface IApplyDamage{
+    +void TakeDamage(float damage)
+}
+@enduml
