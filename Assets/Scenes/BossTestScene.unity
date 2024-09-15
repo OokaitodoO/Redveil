@@ -182,9 +182,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04dbbf90e6b0eb844bab99e79f38bb61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CurrentLevelTime: 0
-  CurrentLevel: 0
-  gameplayScene: {fileID: 0}
+  time: 0
+  deathCount: 0
 --- !u!4 &92066428
 Transform:
   m_ObjectHideFlags: 0
@@ -536,6 +535,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   _stats: {fileID: 0}
+  healingPotion: 0
+  currentWeapon: 0
   UI: {fileID: 0}
   HpBar: {fileID: 0}
   StaminaBar: {fileID: 0}
@@ -543,6 +544,7 @@ MonoBehaviour:
   lookAtTransform: {fileID: 0}
   rb: {fileID: 421490703}
   _capsuleCollider: {fileID: 0}
+  canMove: 0
   _moveSpeed: 0
   _cameraTargetLocking: {fileID: 0}
   _cameraAim: {fileID: 0}
@@ -1447,7 +1449,7 @@ PrefabInstance:
       objectReference: {fileID: 1894925781}
     - target: {fileID: 3750086216076648264, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_ChildCameras.Array.size
-      value: 3
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 6132402918080104327, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: UIcanvas
@@ -1463,15 +1465,31 @@ PrefabInstance:
       objectReference: {fileID: 163323042}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 3.3591316
+      value: 2.6091306
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.47807303
+      value: 2.0814652
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 10.007043
+      value: 13.519279
+      objectReference: {fileID: 0}
+    - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 0.000001537247
+      objectReference: {fileID: 0}
+    - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0.0000012704716
+      objectReference: {fileID: 0}
+    - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0.7660395
+      objectReference: {fileID: 0}
+    - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: -0.6427936
       objectReference: {fileID: 0}
     - target: {fileID: 7618967556253787309, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1500,6 +1518,10 @@ PrefabInstance:
     - target: {fileID: 8325579496910184835, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.6091316
+      objectReference: {fileID: 0}
+    - target: {fileID: 8325579496910184835, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -1.378073
       objectReference: {fileID: 0}
     - target: {fileID: 8325579496910184835, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.z
@@ -6350,6 +6372,10 @@ PrefabInstance:
       propertyPath: playerpos
       value: 
       objectReference: {fileID: 1587713149}
+    - target: {fileID: 7545743864776311734, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
+      propertyPath: PlayerPos
+      value: 
+      objectReference: {fileID: 1587713149}
     - target: {fileID: 7700238562814205969, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: m_Name
       value: Boss (1)
@@ -6393,10 +6419,6 @@ PrefabInstance:
     - target: {fileID: 8438617345536016158, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8667751720144924079, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.52
       objectReference: {fileID: 0}
     - target: {fileID: 8848920914962727646, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: PlayerPos
