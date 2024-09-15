@@ -5,6 +5,7 @@ using Unity.VisualScripting;
 using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
+using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
 public class Boss : MonsterStats
@@ -234,5 +235,21 @@ public class Boss : MonsterStats
             }
         }
     }
-    
+
+    public override void Reset()
+    {
+        //Reset transform
+        transform.position = _originTransform.position;
+        transform.rotation = _originTransform.rotation;
+        
+        //Reset status
+        var parts = GameObject.FindGameObjectsWithTag("Boss");
+        foreach (var part in parts)
+        {
+            if (part.TryGetComponent(out BossPart bossPart))
+            {
+                bossPart.Reset();
+            }
+        }
+    }
 }

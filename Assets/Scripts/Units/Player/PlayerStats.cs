@@ -1,11 +1,12 @@
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditor;
 using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
 
-public class PlayerStats : Observers, IApplyDamage, IStatusUI
+public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
 {
     [SerializeField] protected PlayerStatsPreset _stats;
 
@@ -32,11 +33,27 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
     }
     [SerializeField]protected int healingPotion;
     protected float CurrentStamina;
-    protected bool IsAlive;
+    protected bool isAlive;
+
+    public bool IsAlive
+    {
+        get
+        {
+            return isAlive;
+        }
+    }
     protected bool ableTakeDamage;
+
+    private Transform _originTransform;
     
     //Weapon
     [SerializeField] protected PlayerWeapons currentWeapon;
+
+    public int CurrentMagazine
+    {
+        get;
+        protected set;
+    }
 
     public PlayerWeapons CurrentWeapon
     {
@@ -45,6 +62,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
             return currentWeapon;
         }
     }
+    [Header("Player state")] public PlayerMoveState moveState;
 
     [HideInInspector]
     public PlayerWeapons Weapon
@@ -64,10 +82,13 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
     {
         CurrentHealth = _stats.MAXHEALTH;
         CurrentStamina = _stats.MAXSTAMINA;
-        IsAlive = true;
+        isAlive = true;
         healingPotion = _stats.healingPotion;
         currentWeapon = PlayerWeapons.Sword;
+        CurrentMagazine = _stats.MAXMAGAZINE;
         ableTakeDamage = true;
+
+        _originTransform = this.transform;
         
         //Create UI
         CreateUI(GameObject.Find("HUD").transform);
@@ -91,14 +112,14 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
     {
         if (CurrentHealth <= 0)
         {
-            IsAlive = false;
+            isAlive = false;
             //Death count
             GameManager.Instance.deathCount++;
             //Reset player here
         }
         else if(CurrentHealth > 0)
         {
-            IsAlive = true;
+            isAlive = true;
             if (CurrentHealth >= _stats.MAXHEALTH)
             {
                 CurrentHealth = _stats.MAXHEALTH;
@@ -147,5 +168,21 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI
         RectTransform rect = UI.GetComponent<RectTransform>();
         rect.offsetMax = Vector2.zero;
         rect.offsetMin = Vector2.zero;
+    }
+
+    public void Reset()
+    {
+        //Reset transform
+        transform.position = _originTransform.position;
+        transform.rotation = _originTransform.rotation;
+
+        //Reset status
+        CurrentHealth = _stats.MAXHEALTH;
+        CurrentStamina = _stats.MAXSTAMINA;
+        healingPotion = _stats.healingPotion;
+        CurrentMagazine = _stats.MAXMAGAZINE;
+        
+        //Reset state
+        moveState = PlayerMoveState.NorMove;
     }
 }

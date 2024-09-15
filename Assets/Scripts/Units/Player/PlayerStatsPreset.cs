@@ -14,6 +14,8 @@ public class PlayerStatsPreset : ScriptableObject
     public float MAXSTAMINA;
     public float StaminaRegenRate = 0.5f;
     public float aimingWalkSpeed = 10f;
+    public float swordAtkStaminaUsed = 10f;
+    public float axeAtkStaminaUsed = 20f;
     public float walkingSpeed = 20f;
     public float runningSpeed = 35f;
     public float runningStaminaUsed = 1.3f;

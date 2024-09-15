@@ -57,8 +57,32 @@ public class PlayerController : PlayerStats
     [SerializeField] private GameObject _groundCheck;
     [SerializeField] private GameObject _attackPoint;
     private bool _canAttack;
+    public bool canAttack
+    {
+        set
+        {
+            _canAttack = value;
+        }
+    }
     private int _currentSwordAtkState;
+    public int CurrentSwordAtkState
+    {
+        get { return _currentSwordAtkState; }
+        set { _currentSwordAtkState = value; }
+    }
     private int _currentAxeAtkState;
+    public int CurrentAxeAtkState
+    {
+        get
+        {
+            return _currentAxeAtkState;
+        }
+
+        set
+        {
+            _currentAxeAtkState = value;
+        }
+    }
     [SerializeField] private float _meleeRange;
     [FormerlySerializedAs("_isGround")] [SerializeField] private bool _isGrounded;
     [SerializeField] private float _groundDrag;
@@ -76,12 +100,12 @@ public class PlayerController : PlayerStats
     private string animation_Jumping = "Jumping";
     // UpdateAnimation _updateAnimation = new UpdateAnimation();
 
-    [Header("Player state")] 
-    public PlayerMoveState moveState;
+    // [Header("Player state")] 
+    // public PlayerMoveState moveState;
     
     [Header("Player shooting gun")] [Tooltip("Define attribute for player shooting gun")] 
     [SerializeField] private float _maxShootDistance = 100f;
-    public int CurrentMagazine { get; private set; }
+    // public int CurrentMagazine { get; private set; }
     public bool IsReloading { get; private set; }
 
 
@@ -155,7 +179,7 @@ public class PlayerController : PlayerStats
     protected override void Update()
     {
         base.Update();
-        if (IsAlive)
+        if (isAlive)
         {
             //move
             Vector2 movement = _stats.actionMoveControl.action.ReadValue<Vector2>();
@@ -580,6 +604,7 @@ public class PlayerController : PlayerStats
             if(moveState == PlayerMoveState.FocusMove)
                 RotatePlayerAttacking();
             _canAttack = false;
+            CurrentStamina -= _stats.swordAtkStaminaUsed;
             _currentSwordAtkState += 1;
         }
     }
@@ -600,6 +625,7 @@ public class PlayerController : PlayerStats
         {
             if(moveState == PlayerMoveState.FocusMove)
                 RotatePlayerAttacking();
+            CurrentStamina -= _stats.axeAtkStaminaUsed;
             _canAttack = false;
             _currentAxeAtkState += 1;
         }   

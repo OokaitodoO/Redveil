@@ -3,7 +3,7 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class BossPart : MonoBehaviour, IApplyDamage
+public class BossPart : MonoBehaviour, IApplyDamage, IReset
 {
     public Boss Boss { get; private set; }
 
@@ -113,5 +113,11 @@ public class BossPart : MonoBehaviour, IApplyDamage
             Boss.TakeDamage(damage);
         }
         
+    }
+
+    public void Reset()
+    {
+        _state = PartState.Normal;
+        _currentHP = MAXHEALTH;
     }
 }

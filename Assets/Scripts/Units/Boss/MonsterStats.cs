@@ -4,11 +4,12 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI
+public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI, IReset
 {
     [Header("Setting")]
     [SerializeField] protected BossSettingPreset _stats;
-
+    protected Transform _originTransform;
+    
     public BossSettingPreset Stats
     {
         get
@@ -30,6 +31,8 @@ public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI
     {
         CurrentHealth = _stats.maxHealth;
         IsAlive = true;
+
+        _originTransform = gameObject.transform;
     }
 
     protected virtual void Update()
@@ -67,4 +70,6 @@ public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI
         rect.rotation = Quaternion.identity;
         // hpBar.transform.parent.position = new Vector3(0, 80, 0);
     }
+
+    public virtual void Reset() { }
 }
