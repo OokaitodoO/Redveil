@@ -1,14 +1,20 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 
 public class RockThrow : MonoBehaviour
 {
-    [SerializeField] private GameObject Rock;
+    [SerializeField] public List<GameObject> Rock;
     [SerializeField] private List<Transform> RockPos;
-    private List<GameObject> instantiatedRocks = new List<GameObject>();
+    [SerializeField] private Transform PlayerPos;
+    public Transform LastPlayerPos;
     public bool RockThrowState = false;
-    private bool CreateFinish = false;
+    private float timer;
+    public bool GetPos;
+    private bool Create;
+    public Boss boss;
+    public RockLifeSpan LastRock;
     void Start()
     {
        
@@ -19,32 +25,44 @@ public class RockThrow : MonoBehaviour
     {
         if (RockThrowState)
         {
-            for (int i = 0; i < instantiatedRocks.Count; i++)
+            if (timer < 1 && !GetPos)
             {
-                if (RockPos[i] != null && instantiatedRocks[i] != null)
-                {
-                    instantiatedRocks[i].transform.position = RockPos[i].position;
-                }
+                LastPlayerPos = PlayerPos;
+                timer += Time.deltaTime;
+            }
+            else if(timer >= 1 && !GetPos)
+            {
+                GetPos = true;
+                timer = 0;
             }
 
-            if (!CreateFinish)
+            if (!Create)
             {
-                CreateRock();
+                foreach (var rock in Rock)
+                {
+                    rock.SetActive(true);
+                }
+
+                Create = true;
+            } 
+            if (LastRock.DoneRock)
+            {
+                ResetRockThrow();
             }
         }
     }
+    
 
-    public void CreateRock()
+    public void ResetRockThrow()
     {
-        foreach (var rockPos in RockPos)
+        GetPos = false;
+        RockThrowState = false;
+        timer = 0;
+        for (int i = 0; i < Rock.Count; i++)
         {
-            if (rockPos != null)
-            {
-                GameObject instantiatedRock = Instantiate(Rock, rockPos.position, Quaternion.identity);
-                instantiatedRocks.Add(instantiatedRock);
-            }
-        }
-
-        CreateFinish = true;
+            Rock[i].transform.position = RockPos[i].transform.position;
+        } 
+        Create = false;
+        boss.Bosscooldown();
     }
 }

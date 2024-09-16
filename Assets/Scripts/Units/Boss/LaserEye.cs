@@ -52,7 +52,6 @@ public class LaserEye : MonoBehaviour
             }
             else if (timer >= counttime && GetPos && LaserAnimReady)
             {
-                Debug.Log("Kuy");
                 laser.SetPosition(0,ResetlaserPos);
                 laser.SetPosition(1,ResetlaserPos);
                 FirstPos.localPosition = OriginFirstPos;

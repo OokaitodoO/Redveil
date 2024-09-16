@@ -5,7 +5,6 @@ using Unity.VisualScripting;
 using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
-using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
 public class Boss : MonsterStats
@@ -27,13 +26,20 @@ public class Boss : MonsterStats
     [SerializeField] private bool Isaction;
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
-    private int bossskill = 3;
+    [SerializeField] private float skillCount;
+    private bool Randomskilldone;
+    private bool SkillPlus;
+    private int bossskill = 4;
     [Header("LaserEye")]
     public LaserEye _laserEye;
     [Header("RockThrow")] 
     public RockThrow _RockThrow;
     [Header("JumpAttack")] 
     public JumpAttack _JumpAttack;
+    [Header("Spin")] 
+    [SerializeField] private List<float> NormalAtkSkillAnim;
+    private bool RandomNormalAtk = false;
+    private float randomValueNA;
     [Header("Rotation")]
     public float rotatespd = 200f;
     private Quaternion RotationTarget;
@@ -125,6 +131,9 @@ public class Boss : MonsterStats
     {
         Animator.SetBool("Phase1Active",false);
         _laserEye.LaserState = false;
+        RandomNormalAtk = false;
+        SkillPlus = false;
+        Randomskilldone = false;
         _bossState = BossState.Idle;
     }
 
@@ -141,21 +150,30 @@ public class Boss : MonsterStats
         Animator.SetBool("Phase1Active",false);
         if (player.Length == 0)
         {
+            if (skillCount > 3)
+            {
+                Firstnormal = false;
+                navMeshAgent.speed = bossMaxspeed;
+                skillCount = 0;
+                Isaction = false;
+            }
             if (Firstnormal)
             {
-                bossRandomskill = Random.Range(1, bossskill);
+                RandomSkill();
                 if (bossRandomskill == 1)
                 {
-                    Isaction = true;
+                    SkillCount();
                     _bossState = BossState.LaserEye;
                 }
                 else if (bossRandomskill == 2)
                 {
+                    SkillCount();
                     _bossState = BossState.JumpAttack;
                 }
                 else if (bossRandomskill == 3)
                 {
-                    //_bossState = BossState.RockThrow;
+                    SkillCount();
+                    _bossState = BossState.RockThrow;
                 }
             }
         }
@@ -176,7 +194,15 @@ public class Boss : MonsterStats
     public void Normalatk()
     {
         Animator.SetBool("Phase1Active",true);
-        Animator.SetFloat("Phase1",1);
+        if (!RandomNormalAtk)
+        {
+            randomValueNA = NormalAtkSkillAnim[Random.Range(0, NormalAtkSkillAnim.Count)];
+            RandomNormalAtk = true;
+        }
+        else
+        {
+            Animator.SetFloat("Phase1",randomValueNA);
+        }
         RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
         this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
         navMeshAgent.speed = 0;
@@ -191,6 +217,8 @@ public class Boss : MonsterStats
     }
     public void RockThrow()
     {
+        Animator.SetBool("Phase1Active",true);
+        Animator.SetFloat("Phase1",0);
         navMeshAgent.speed = 0;
         _RockThrow.RockThrowState = true;
     }
@@ -215,8 +243,6 @@ public class Boss : MonsterStats
         }
         else
         {
-            Animator.SetBool("Phase1Active",true);
-            Animator.SetFloat("Phase1",1);
             _bossState = BossState.NormalAtk;
         }
     }
@@ -233,6 +259,24 @@ public class Boss : MonsterStats
                 // _player.GetComponent<PlayerStats>().TakeDamage(_stats.normalAttackDamage);
                 _player.GetComponent<PlayerStats>().TakeDamage(0);
             }
+        }
+    }
+
+    public void SkillCount()
+    {
+        if (!SkillPlus)
+        {
+            skillCount += 1;
+            SkillPlus = true;
+        }
+    }
+
+    public void RandomSkill()
+    {
+        if (!Randomskilldone)
+        {
+            bossRandomskill = Random.Range(1, bossskill);
+            Randomskilldone = true;
         }
     }
 
