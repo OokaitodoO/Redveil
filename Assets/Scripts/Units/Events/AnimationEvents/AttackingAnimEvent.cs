@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
 
@@ -12,6 +13,10 @@ public class AttackingAnimEvent : MonoBehaviour
     private LayerMask opponentLayer;
     [SerializeField][Tooltip("size of hit box to damaging")][Range(1f, 50f)]
     private float hitBoxSize;
+    public float HitBoxSize
+    {
+        get { return hitBoxSize; }
+    }
     
     private enum objectType
     {
@@ -19,6 +24,48 @@ public class AttackingAnimEvent : MonoBehaviour
         Boss
     }
     [SerializeField] private objectType type;
+
+
+    [Header("Damage checker")]
+    private bool _damaged;
+    private bool _damageResetting;
+
+    private void Update()
+    {
+        switch (type)
+        {
+            case  objectType.Boss:
+                var boss = GetComponent<Boss>();
+                if (boss._bossState == Boss.BossState.NormalAtk)
+                {
+                    var animator = GetComponent<Animator>();
+                    if (animator.GetFloat("Phase1") == 4)
+                    {
+                        if (!_damaged)
+                        {
+                            Attacking();
+                        }
+                    }
+                }
+
+                if (_damaged && !_damageResetting)
+                {
+                    StartCoroutine(ResetDamage());
+                }
+                
+                break;
+            default:
+                break;
+        }
+    }
+
+    private IEnumerator ResetDamage()
+    {
+        _damageResetting = true;
+        yield return new WaitForSeconds(0.5f);
+        _damaged = false;
+        _damageResetting = false;
+    }
 
     public void Attacking()
     {
@@ -81,15 +128,42 @@ public class AttackingAnimEvent : MonoBehaviour
                     if (playerObject.TryGetComponent(out PlayerController playerCtrl))
                     {
                         playerCtrl.TakeDamage(bossStats.normalAttackDamage);
+                        _damaged = true;
                     }
                 }
             }
+            HandExplosion(i);
         }
     }
 
     public void HandExplosion(int index)
     {
         var players = Physics.OverlapSphere(attackPoints[index].position, hitBoxSize, opponentLayer);
+        foreach (var player in players)
+        {
+            var playerObj = player.gameObject;
+            var direction =  playerObj.transform.position - transform.position;
+            if (playerObj.TryGetComponent(out PlayerController playerCtrl))
+            {
+                if (playerCtrl.IsAbleDamage)
+                {
+                    if (playerObj.TryGetComponent(out Rigidbody rb))
+                    {
+                        rb.AddForce(direction * 5, ForceMode.Impulse);
+                        if (playerObj.TryGetComponent(out PlayerUpdateAnimation playerAnimation))
+                        {
+                            playerAnimation.Knocking();
+                        }
+                    }
+                }    
+            }
+            
+        }
+    }
+    
+    public void HandExplosion(Transform point)
+    {
+        var players = Physics.OverlapSphere(point.position, hitBoxSize, opponentLayer);
         foreach (var player in players)
         {
             var playerObj = player.gameObject;
@@ -137,6 +211,27 @@ public class AttackingAnimEvent : MonoBehaviour
                     }
                 }
             }
+        }
+    }
+
+    public void BossLaser()
+    {
+        for (int i = 0; i < attackPoints.Length; i++)
+        { 
+            var players = Physics.OverlapSphere(attackPoints[i].position, hitBoxSize, opponentLayer);
+            foreach (var player in players)
+            {
+                var playerObject = player.gameObject;
+                if (playerObject.CompareTag("Player"))
+                {
+                    var bossStats = GetComponent<Boss>().Stats;
+                    if (playerObject.TryGetComponent(out PlayerController playerCtrl))
+                    {
+                        playerCtrl.TakeDamage(bossStats.laserDamage);
+                    }
+                }
+            }
+            HandExplosion(i);
         }
     }
 

@@ -12,9 +12,13 @@ public class RockLifeSpan : MonoBehaviour
     private float Skilltimer;
     public RockThrow RockThrow;
     public bool DoneRock;
+
+    private Boss _boss;
     void Start()
     {
         Self = GetComponent<Transform>();
+        if (!_boss)
+            _boss = FindObjectOfType<Boss>();
     }
 
     // Update is called once per frame
@@ -45,6 +49,17 @@ public class RockLifeSpan : MonoBehaviour
 
     public void OnTriggerEnter(Collider other)
     {
-        DoneRock = true;
+        if (other.CompareTag("Player"))
+        {
+            if(other.gameObject.TryGetComponent(out PlayerController player))
+                player.TakeDamage(_boss.Stats.rockDamage);
+            var boss = _boss.gameObject.GetComponent<AttackingAnimEvent>();
+            boss.HandExplosion(this.transform);
+            DoneRock = true;
+        }
+        else
+        {
+            DoneRock = true;
+        }
     }
 }

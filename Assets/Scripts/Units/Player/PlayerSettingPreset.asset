@@ -16,6 +16,8 @@ MonoBehaviour:
   MAXSTAMINA: 100
   StaminaRegenRate: 10
   aimingWalkSpeed: 10
+  swordAtkStaminaUsed: 10
+  axeAtkStaminaUsed: 20
   walkingSpeed: 20
   runningSpeed: 35
   runningStaminaUsed: 10
@@ -31,7 +33,7 @@ MonoBehaviour:
     m_Bits: 128
   swordLightAtkDamage: 20
   axeLightAtkDamage: 50
-  shootingDamage: 35
+  shootingDamage: 30
   MAXMAGAZINE: 3
   actionMoveControl: {fileID: -8136468890733425179, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionRolling: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}

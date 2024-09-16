@@ -1,3 +1,4 @@
+
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -62,12 +63,20 @@ public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI, IReset
 
     public virtual void CreateUI(Transform parent)
     {
-        Debug.Log($"Boss UI created");
         UI.transform.parent = parent;
         RectTransform rect = UI.GetComponent<RectTransform>();
-        rect.offsetMax = Vector2.zero;
+        // rect.offsetMax = Vector2.zero;
+        rect.offsetMax = new Vector2(1920f, 175f);
         rect.offsetMin = Vector2.zero;
+        
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        
         rect.rotation = Quaternion.identity;
+        rect.localScale = Vector3.one;
+        
+        rect.localPosition = new Vector3(0, -400f, 0f);
         // hpBar.transform.parent.position = new Vector3(0, 80, 0);
     }
 

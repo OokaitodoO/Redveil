@@ -1,9 +1,13 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using System.Diagnostics;
+using TMPro;
+using Unity.AI.Navigation;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.Serialization;
 
@@ -30,9 +34,29 @@ public class GameManager : Singleton<GameManager>
 
     private void SceneManagerOnsceneLoaded(Scene scene, LoadSceneMode mode)
     {
+        //Do when scene changed
         if (scene.name == "DemoScene")
         {
-            
+            if (!_hudManager)
+            {
+                _hudManager = FindObjectOfType<HUDManager>();
+            }
+            if (!_player)
+            {
+                _player = (PlayerController)FindObjectOfType(typeof(PlayerController));
+                if (!_player)
+                {
+                    return;
+                }
+            }
+            var navMesh = FindObjectOfType<NavMeshSurface>().gameObject;
+            navMesh.SetActive(false);
+        }
+
+        if (scene.name == "OverScene")
+        {
+            TextMeshProUGUI timeText = GameObject.FindWithTag("TimeText").GetComponent<TextMeshProUGUI>();
+            timeText.SetText($"Time : {(int)(time / 3600)} : {(int)((time % 3600) / 60)} : {(int)((time % 3600) % 60)}");
         }
     }
 
@@ -49,12 +73,18 @@ public class GameManager : Singleton<GameManager>
                 return;
             }
         }
-            
+        
+        var navMesh = FindObjectOfType<NavMeshSurface>().gameObject;
+        navMesh.SetActive(false);
+
+        var boss = FindObjectOfType<Boss>().gameObject;
+        boss.GetComponent<Boss>().enabled = false;
+
     }
 
     public void Update()
     {
-        //trigger all IReset object to reset.
+        /*//trigger all IReset object to reset.
         if (!_player.IsAlive)
         {
             //Reset objects
@@ -64,7 +94,7 @@ public class GameManager : Singleton<GameManager>
                 var gameObject = reseter.GameObject();
                 if(gameObject.TryGetComponent(out IReset reset))
                     reset.Reset();
-            }    */
+            }    #1#
             var boss = FindObjectOfType<Boss>(); boss.Reset();
             var bossParts = FindObjectsByType<BossPart>(FindObjectsSortMode.None);
             foreach (var part in bossParts)
@@ -78,11 +108,38 @@ public class GameManager : Singleton<GameManager>
             transition.SetTrigger("Start");
         
             StartCoroutine(EndTransition());
+        }*/
+        
+        //Reset key
+        if (Input.GetKeyDown(KeyCode.F5))
+        {
+            ResetPlay();
         }
         
         //Get hud manager (time recorded)
         if (!_hudManager) return;
         time = _hudManager.time;
+    }
+
+    public void ResetPlay()
+    {
+        var resetObj = FindObjectsByType<Reset>(FindObjectsSortMode.None);
+        foreach (var obj in resetObj)
+        {
+            obj.ResetStats();
+        }
+
+        var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
+        transition.SetTrigger("End");
+
+        var navMesh = FindObjectOfType<NavMeshSurface>().gameObject;
+        navMesh.SetActive(false);
+
+        var door = GameObject.FindWithTag("InvisibleWall");
+        door.SetActive(false);
+
+        var starterTrigger = GameObject.FindWithTag("DoorTrigger");
+        starterTrigger.GetComponent<BoxCollider>().enabled = true;
     }
 
     public void ResetGameplay()

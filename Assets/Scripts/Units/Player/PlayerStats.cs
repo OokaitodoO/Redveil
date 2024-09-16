@@ -1,7 +1,7 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEditor;
-using UnityEditor.TerrainTools;
 using UnityEngine;
 using UnityEngine.Serialization;
 using UnityEngine.UI;
@@ -43,7 +43,9 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         }
     }
     protected bool ableTakeDamage;
-
+    private bool _isResetting;
+    
+    
     private Transform _originTransform;
     
     //Weapon
@@ -107,6 +109,11 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         // }
     }
 
+    private void InvokerReset()
+    {
+        GameManager.Instance.ResetPlay();
+    }
+
     // Update is called once per frame
     protected virtual void Update()
     {
@@ -115,11 +122,22 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
             isAlive = false;
             //Death count
             GameManager.Instance.deathCount++;
-            //Reset player here
+            //Reset player and boss
+            
+            if (!_isResetting)
+            {
+                Invoke(nameof(InvokerReset), 2);
+                var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
+                transition.SetTrigger("Start");
+                _isResetting = true;
+                Debug.Log($"Reset count");
+            }
+                
         }
         else if(CurrentHealth > 0)
         {
             isAlive = true;
+            _isResetting = false;
             if (CurrentHealth >= _stats.MAXHEALTH)
             {
                 CurrentHealth = _stats.MAXHEALTH;
@@ -166,15 +184,30 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
     {
         UI.transform.parent = parent;
         RectTransform rect = UI.GetComponent<RectTransform>();
-        rect.offsetMax = Vector2.zero;
+        rect.offsetMax = new Vector2(1920f, 150f);
         rect.offsetMin = Vector2.zero;
+        
+        rect.pivot = new Vector2(0.5f, 0.5f);
+        rect.anchorMax = new Vector2(0.5f, 0.5f);
+        rect.anchorMin = new Vector2(0.5f, 0.5f);
+        
+        rect.rotation = Quaternion.identity;
+        rect.localScale = Vector3.one;
+        
+        rect.localPosition = new Vector3(150f, 380f, 0f);
     }
 
     public void Reset()
     {
+        Debug.Log($"Player Reset!!");
+        
+        //Reset physics
+        var rb = GetComponent<Rigidbody>();
+        rb.velocity = Vector3.zero;
+        
         //Reset transform
-        transform.position = _originTransform.position;
-        transform.rotation = _originTransform.rotation;
+        // transform.position = _originTransform.position;
+        // transform.rotation = _originTransform.rotation;
 
         //Reset status
         CurrentHealth = _stats.MAXHEALTH;
@@ -184,5 +217,28 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         
         //Reset state
         moveState = PlayerMoveState.NorMove;
+        
+        //Reset animation
+        var animator = GetComponent<Animator>();
+        animator.Play("isGrounded?");
+        animator.SetBool("isKnock", false);
     }
+
+    private void Kill()
+    {
+        CurrentHealth -= stats.MAXHEALTH;
+    }
+
+#if UNITY_EDITOR
+    private void OnGUI()
+    {
+        GUI.BeginGroup(new Rect(new Vector2(0, 25), new Vector2(100, 100)));
+        if (GUILayout.Button("Kill player"))
+        {
+            Invoke(nameof(Kill), 0);
+        }
+        GUI.EndGroup();
+    }
+#endif
+    
 }

@@ -3,6 +3,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.Serialization;
 
 public class TriggerStartBossFight : MonoBehaviour
 {
@@ -10,10 +11,12 @@ public class TriggerStartBossFight : MonoBehaviour
 
     private Boss _boss;
 
+    public UnityEvent OnPlayerCollision;
+
     public bool IsTimerStart
     {
         get;
-        private set;
+        set;
     }
 
     public float TimeRecord
@@ -54,8 +57,15 @@ public class TriggerStartBossFight : MonoBehaviour
 
     private void OnTriggerEnter(Collider other)
     {
-        Door.SetActive(true);
-        IsTimerStart = true;
-        GetComponent<BoxCollider>().enabled = false;
+        OnPlayerCollision.Invoke();
+        // Door.SetActive(true);
+        // IsTimerStart = true;
+        // GetComponent<BoxCollider>().enabled = false;
+    }
+
+    public void StartTimer()
+    {
+        if(!IsTimerStart)
+            IsTimerStart = true;
     }
 }

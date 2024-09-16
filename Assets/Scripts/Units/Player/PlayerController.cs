@@ -179,167 +179,145 @@ public class PlayerController : PlayerStats
     protected override void Update()
     {
         base.Update();
-        if (isAlive)
+        if (gameObject.activeInHierarchy)
         {
-            //move
-            Vector2 movement = _stats.actionMoveControl.action.ReadValue<Vector2>();
-            //normalize vector move
-            Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
+            if (isAlive)
+            {
+                //move
+                Vector2 movement = _stats.actionMoveControl.action.ReadValue<Vector2>();
+                //normalize vector move
+                Vector3 direction = new Vector3(movement.x, 0f, movement.y).normalized;
         
-            //multi-interaction
-            _stats.actionTapAndHold.action.started += context =>
-            {
-                if (context.interaction is SlowTapInteraction)
+                //multi-interaction
+                _stats.actionTapAndHold.action.started += context =>
                 {
-                    if (!playerAnimator.GetBool("isDashing"))
+                    if (context.interaction is SlowTapInteraction)
                     {
-                        Jump();
+                        if (!playerAnimator.GetBool("isDashing"))
+                        {
+                            Jump();
+                        }
                     }
-                }
-            };
-            _stats.actionTapAndHold.action.performed += context =>
-            {
-                if (context.interaction is HoldInteraction)
+                };
+                _stats.actionTapAndHold.action.performed += context =>
                 {
-                    Sprint();
-                }
-            };
-            _stats.actionTapAndHold.action.canceled += context => {
-                if (context.interaction is HoldInteraction)
-                {
-                    _moveSpeed = _stats.walkingSpeed;
-                    playerAnimator.SetBool("isRunning", false);
-                }
-            };
-            
-            //define player move set
-            // if (!_isLocked && !_cameraAim.IsAiming)
-            // {
-            //     if (canMove)
-            //     {
-            //         NorMove(direction);
-            //     }
-            //     _animationController.NorWalk(playerAnimator, rb, direction);
-            //     
-            // }
-            // else if(_isLocked && !_cameraAim.IsAiming)
-            // {
-            //     if (canMove)
-            //     {
-            //         FocusMove(direction);
-            //     }
-            //     _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
-            //     
-            // }
-            // else if (!_isLocked && _cameraAim.IsAiming)
-            // {
-            //     if (canMove)
-            //     {
-            //         AimMove(direction);
-            //     }
-            // }
-            
-            //move
-            if (canMove)
-            {
-                switch (moveState)
-                {
-                    case PlayerMoveState.NorMove:
-                        ChangeWeapon();
-                        NorMove(direction);
-                        _animationController.NorWalk(playerAnimator, rb, direction);
-                        break;
-                    case PlayerMoveState.FocusMove:
-                        ChangeWeapon();
-                        NorMove(direction);
-                        // FocusMove(direction);
-                        _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
-                        break;
-                    case PlayerMoveState.AimMove:
-                        AimMove(direction);
-                        GunShooting();
-                        _animationController.NorWalk(playerAnimator, rb, direction);
-                        break;
-                    default:
-                        break;
-                }
-                
-                UseHeal();
-                if (playerAnimator.GetBool("isHealing"))
-                {
-                    SlowMoveSpeed();
-                }
-                // else
-                // {
-                //     CancelSlowMoveSpeed();
-                // }
-            }
-            
-            //update attacking
-            if (_stats.actionLightAtk.action.triggered)
-            {
-                if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing") &&
-                    !playerAnimator.GetBool("HoldGun"))
-                {
-                    rb.velocity = Vector3.zero;
-                    switch (currentWeapon)
+                    if (context.interaction is HoldInteraction)
                     {
-                        case PlayerWeapons.Sword:
-                            SwordAttacking();
+                        Sprint();
+                    }
+                };
+                _stats.actionTapAndHold.action.canceled += context => {
+                    if (context.interaction is HoldInteraction)
+                    {
+                        _moveSpeed = _stats.walkingSpeed;
+                        if(playerAnimator)
+                            playerAnimator.SetBool("isRunning", false);
+                    }
+                };
+            
+                //move
+                if (canMove)
+                {
+                    switch (moveState)
+                    {
+                        case PlayerMoveState.NorMove:
+                            ChangeWeapon();
+                            NorMove(direction);
+                            _animationController.NorWalk(playerAnimator, rb, direction);
                             break;
-                        case PlayerWeapons.Axe:
-                            AxeAttacking();
+                        case PlayerMoveState.FocusMove:
+                            ChangeWeapon();
+                            NorMove(direction);
+                            // FocusMove(direction);
+                            _animationController.FocusWalk(playerAnimator, direction.x, direction.z);
+                            break;
+                        case PlayerMoveState.AimMove:
+                            AimMove(direction);
+                            GunShooting();
+                            _animationController.NorWalk(playerAnimator, rb, direction);
                             break;
                         default:
                             break;
                     }
+                
+                    UseHeal();
+                    if (playerAnimator.GetBool("isHealing"))
+                    {
+                        SlowMoveSpeed();
+                    }
+                    // else
+                    // {
+                    //     CancelSlowMoveSpeed();
+                    // }
+                }
+            
+                //update attacking
+                if (_stats.actionLightAtk.action.triggered)
+                {
+                    if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing") &&
+                        !playerAnimator.GetBool("HoldGun"))
+                    {
+                        rb.velocity = Vector3.zero;
+                        switch (currentWeapon)
+                        {
+                            case PlayerWeapons.Sword:
+                                SwordAttacking();
+                                break;
+                            case PlayerWeapons.Axe:
+                                AxeAttacking();
+                                break;
+                            default:
+                                break;
+                        }
                     
+                    }
                 }
-            }
             
-            //Update potion status
-            if (canMove)
-            {
-                if (healingPotion > 0)
+                //Update potion status
+                if (canMove)
                 {
-                    playerAnimator.SetBool("emptyPotion", false);
+                    if (healingPotion > 0)
+                    {
+                        playerAnimator.SetBool("emptyPotion", false);
+                    }
+                    else if(healingPotion <= 0)
+                    {
+                        playerAnimator.SetBool("emptyPotion", true);
+                    }    
                 }
-                else if(healingPotion <= 0)
-                {
-                    playerAnimator.SetBool("emptyPotion", true);
-                }    
-            }
             
-            //cant move while attacking
-            if (!playerAnimator.GetBool("isKnock"))
-            {
-                switch (currentWeapon)
+                //cant move while attacking
+                if (!playerAnimator.GetBool("isKnock"))
                 {
-                    case PlayerWeapons.Sword:
-                        if (_currentSwordAtkState == 0)
-                        {
-                            canMove = true;
-                        }
-                        else if(_currentSwordAtkState > 0)
-                        {
-                            canMove = false;
-                        }
-                        break;
-                    case PlayerWeapons.Axe:
-                        if (_currentAxeAtkState == 0)
-                        {
-                            canMove = true;
-                        }
-                        else if (_currentAxeAtkState > 0)
-                        {
-                            canMove = false;
-                        }
-                        break;
+                    switch (currentWeapon)
+                    {
+                        case PlayerWeapons.Sword:
+                            if (_currentSwordAtkState == 0)
+                            {
+                                canMove = true;
+                            }
+                            else if(_currentSwordAtkState > 0)
+                            {
+                                canMove = false;
+                            }
+                            break;
+                        case PlayerWeapons.Axe:
+                            if (_currentAxeAtkState == 0)
+                            {
+                                canMove = true;
+                            }
+                            else if (_currentAxeAtkState > 0)
+                            {
+                                canMove = false;
+                            }
+                            break;
+                    }
                 }
-            }
-            _animationController.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
-            _animationController.Attack(playerAnimator, axeAttackState, _currentAxeAtkState);
+                _animationController.Attack(playerAnimator, swordAttackState, _currentSwordAtkState);
+                _animationController.Attack(playerAnimator, axeAttackState, _currentAxeAtkState);
+            }    
         }
+        
     }
     
     private void FixedUpdate()
@@ -368,7 +346,7 @@ public class PlayerController : PlayerStats
     public void HealAnimEvent()
     {
         healingPotion -= 1;
-        CurrentHealth += _stats.MAXHEALTH / 2;
+        CurrentHealth = _stats.MAXHEALTH;
     }
 
     private void ChangeWeapon()
@@ -557,7 +535,8 @@ public class PlayerController : PlayerStats
     public void Sprint()
     {
         _moveSpeed = _stats.runningSpeed;
-        playerAnimator.SetBool("isRunning", true);
+        if(playerAnimator)
+            playerAnimator.SetBool("isRunning", true);
     }
 
     //player jump
@@ -719,7 +698,7 @@ public class PlayerController : PlayerStats
     public void GunShooting()
     {
         RaycastHit hit;
-        if (_stats.actionShoot.action.triggered)
+        if (_stats.actionShoot.action.triggered && !IsReloading)
         {
             if (CurrentMagazine > 0)
             {

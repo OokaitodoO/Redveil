@@ -8,7 +8,7 @@ using UnityEngine.Serialization;
 public class AudioManager : Singleton<AudioManager>
 {
     [SerializeField] private AudioObject audioStorage;
-    public Dictionary<string, AudioClip> audioDict;
+    public Dictionary<string, AudioClip> audioDict = new Dictionary<string, AudioClip>();
     
     private AudioSource _audioSource;
     void Start()
@@ -19,10 +19,7 @@ public class AudioManager : Singleton<AudioManager>
             audioDict.TryAdd(data._name, data._audio);
         }
 
-        if (!_audioSource)
-        {
+        if (!_audioSource) 
             _audioSource = gameObject.AddComponent<AudioSource>();
-            _audioSource.clip = audioDict["Ost1"];
-        }
     }
 }

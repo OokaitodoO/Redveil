@@ -2,9 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
+using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
 public class Boss : MonsterStats
@@ -75,6 +75,7 @@ public class Boss : MonsterStats
     {
         base.Start();
 
+        Idle();
         playerpos = GameObject.FindWithTag("Player").transform;
         CreateUI(GameObject.Find("HUD").transform);
     }
@@ -115,12 +116,24 @@ public class Boss : MonsterStats
         }
         else
         {
-            Idle();
-            Destroy(this.gameObject, 3);
-            Destroy(UI, 3);
+            if (!LoadingScene)
+            {
+                //Set animation
+                Idle();
+                //Destroy
+                Destroy(this.gameObject, 0.25f);
+                Destroy(UI, 0.25f);
+                //Stop time
+                var timer = FindObjectOfType<HUDManager>();
+                timer._trigger.IsTimerStart = false;
+                //Change scene
+                LevelManager.Instance.LoadScene("OverScene");
+                LoadingScene = true;
+            }
         }
     }
-    
+
+    private bool LoadingScene;
 
     private void OnDrawGizmos()
     {
@@ -243,6 +256,8 @@ public class Boss : MonsterStats
         }
         else
         {
+            Animator.SetBool("Phase1Active",true);
+            Animator.SetFloat("Phase1",1);
             _bossState = BossState.NormalAtk;
         }
     }
@@ -261,7 +276,7 @@ public class Boss : MonsterStats
             }
         }
     }
-
+    
     public void SkillCount()
     {
         if (!SkillPlus)
@@ -282,11 +297,16 @@ public class Boss : MonsterStats
 
     public override void Reset()
     {
+        Debug.Log($"Boss Reset!!");
+        
         //Reset transform
-        transform.position = _originTransform.position;
-        transform.rotation = _originTransform.rotation;
+        // transform.position = _originTransform.position;
+        // transform.rotation = _originTransform.rotation;
+        Idle();
         
         //Reset status
+        _bossState = BossState.Idle;
+        Animator.SetFloat("Phase1", 0);
         var parts = GameObject.FindGameObjectsWithTag("Boss");
         foreach (var part in parts)
         {
@@ -295,5 +315,31 @@ public class Boss : MonsterStats
                 bossPart.Reset();
             }
         }
+        
+        //disable script
+        this.enabled = false;
+        
+        //Reset animation
+        var animator = GetComponent<Animator>();
+        animator.Play("Armature_001_Walk");
+        animator.SetFloat("Phase1", 0);
     }
+
+    private void Kill()
+    {
+        CurrentHealth -= _stats.maxHealth;
+    }
+
+#if UNITY_EDITOR
+    private void OnGUI()
+    {
+        GUI.BeginGroup(new Rect(Vector2.one, new Vector2(100, 100)));
+        if (GUILayout.Button("Kill boss"))
+        {
+            Invoke(nameof(Kill), 0);
+        }
+        GUI.EndGroup();
+    }
+#endif
+    
 }

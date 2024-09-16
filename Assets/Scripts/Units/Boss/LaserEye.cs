@@ -18,6 +18,14 @@ public class LaserEye : MonoBehaviour
     private float counttime = 2;
     public bool LaserState = false;
     private bool LaserAnimReady;
+    public bool LaserReady
+    {
+        get
+        {
+            return LaserAnimReady;
+        }
+    }
+    public bool AbleDamage { get; private set; }
     public Boss boss;
     void Awake()
     {
@@ -40,6 +48,7 @@ public class LaserEye : MonoBehaviour
             }
             else if (timer < counttime && GetPos && LaserAnimReady)
             {
+                AbleDamage = true;
                 timer += Time.deltaTime;
                 laser.SetPosition(0,BossEye.position);
                 laser.SetPosition(1,FirstPos.position);
@@ -58,6 +67,7 @@ public class LaserEye : MonoBehaviour
                 LaserState = false;
                 LaserAnimReady = false;
                 GetPos = false;
+                AbleDamage = false;
                 timer = 0;
             }
         }

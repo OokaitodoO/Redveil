@@ -11,6 +11,10 @@ public class BossSettingPreset : ScriptableObject
     public float maxHealth;
     public LayerMask playerLayer;
     public int bossMaxSpeed = 6;
+    [Header("Combat")]
     public float normalAttackDamage = 20;
     public float jumpAttackDamage = 35;
+    public float spinAttackDamage = 30;
+    public float rockDamage = 25;
+    public float laserDamage = 25;
 }

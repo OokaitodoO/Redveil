@@ -6828,6 +6828,7 @@ GameObject:
   - component: {fileID: 1454768620876372630}
   - component: {fileID: 7108865381574108746}
   - component: {fileID: 2867583516654134292}
+  - component: {fileID: 82670138775950938}
   m_Layer: 6
   m_Name: Player
   m_TagString: Player
@@ -6990,6 +6991,7 @@ MonoBehaviour:
   _stats: {fileID: 11400000, guid: ebd590c1677c50e4a899cfac49b38dc6, type: 2}
   healingPotion: 0
   currentWeapon: 0
+  moveState: 0
   UI: {fileID: 3258226495562448361}
   HpBar: {fileID: 939880442649943905}
   StaminaBar: {fileID: 6035170955333582435}
@@ -6997,6 +6999,7 @@ MonoBehaviour:
   lookAtTransform: {fileID: 7737736649260479512}
   rb: {fileID: 5461153069624391367}
   _capsuleCollider: {fileID: 196461797181421061}
+  canMove: 0
   _moveSpeed: 0
   _cameraTargetLocking: {fileID: 0}
   _cameraAim: {fileID: 0}
@@ -7009,7 +7012,6 @@ MonoBehaviour:
   _isGrounded: 0
   _groundDrag: 4.5
   playerAnimator: {fileID: 9149326502804099158}
-  moveState: 0
   _maxShootDistance: 500
 --- !u!114 &1822689816036881526
 MonoBehaviour:
@@ -7169,6 +7171,20 @@ MonoBehaviour:
     m_Bits: 256
   hitBoxSize: 1
   type: 0
+--- !u!114 &82670138775950938
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2600304966865213188}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c537510750e03b444bb5aeeaa2877b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mType: 0
+  ResetTransformPoint: {fileID: 0}
 --- !u!1 &2614670023262043118
 GameObject:
   m_ObjectHideFlags: 0
@@ -9885,7 +9901,7 @@ Transform:
   m_GameObject: {fileID: 7478809796051682191}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.049, z: 0}
+  m_LocalPosition: {x: 0, y: -0.043, z: 0}
   m_LocalScale: {x: 0.42089, y: 1, z: 0.43325}
   m_ConstrainProportionsScale: 0
   m_Children: []

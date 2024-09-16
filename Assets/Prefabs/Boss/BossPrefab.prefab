@@ -3716,6 +3716,7 @@ GameObject:
   - component: {fileID: 7545743864776311734}
   - component: {fileID: 8848920914962727646}
   - component: {fileID: 5118413164407585177}
+  - component: {fileID: 2382102785207443583}
   m_Layer: 8
   m_Name: BossPrefab
   m_TagString: Boss
@@ -3822,13 +3823,9 @@ MonoBehaviour:
   atkcount: 0
   Isaction: 0
   bossRandomskill: 0
-  skillCount: 0
   _laserEye: {fileID: 1061390575420498655}
   _RockThrow: {fileID: 7545743864776311734}
   _JumpAttack: {fileID: 8848920914962727646}
-  NormalAtkSkillAnim:
-  - 1
-  - 4
   rotatespd: 200
   _bossState: 0
   cooldown: 0
@@ -3875,9 +3872,6 @@ MonoBehaviour:
   GetPos: 0
   boss: {fileID: 1422380396491619233}
   LastRock: {fileID: 6552321800695155511}
-  RockLifeSpanList:
-  - {fileID: 4388700565681688690}
-  - {fileID: 6552321800695155511}
 --- !u!114 &8848920914962727646
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3917,6 +3911,20 @@ MonoBehaviour:
     m_Bits: 64
   hitBoxSize: 3.5
   type: 1
+--- !u!114 &2382102785207443583
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7700238562814205969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c537510750e03b444bb5aeeaa2877b9d, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  mType: 1
+  ResetTransformPoint: {fileID: 0}
 --- !u!1 &7790545800551336847
 GameObject:
   m_ObjectHideFlags: 0
@@ -4270,17 +4278,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3149715448999162505, guid: 20a02b5749fa7054ca14703f5cad0a08, type: 3}
   m_PrefabInstance: {fileID: 1363117412784762379}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4388700565681688690 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 3318326063019081337, guid: 20a02b5749fa7054ca14703f5cad0a08, type: 3}
-  m_PrefabInstance: {fileID: 1363117412784762379}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 5814822546467826078}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 633e132d0b3c2064eb6d6559d174cb5b, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &5814822546467826078 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4780749523193087893, guid: 20a02b5749fa7054ca14703f5cad0a08, type: 3}

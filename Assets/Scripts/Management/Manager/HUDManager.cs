@@ -13,11 +13,11 @@ public class HUDManager : MonoBehaviour
     private int _minutes;
     private int _hours;
     private int _timeIndex;
-    public int time
+    public float time
     {
         get
         {
-            return _timeIndex;
+            return _trigger.TimeRecord;
         }
     }
 
