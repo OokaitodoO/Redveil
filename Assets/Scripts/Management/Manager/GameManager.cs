@@ -17,6 +17,25 @@ public class GameManager : Singleton<GameManager>
     private HUDManager _hudManager;
 
     private PlayerController _player;
+
+    private void OnEnable()
+    {
+        SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
+    }
+
+    private void OnDisable()
+    {
+        SceneManager.sceneLoaded -= SceneManagerOnsceneLoaded;
+    }
+
+    private void SceneManagerOnsceneLoaded(Scene scene, LoadSceneMode mode)
+    {
+        if (scene.name == "DemoScene")
+        {
+            
+        }
+    }
+
     private void Start()
     {
         if (!_hudManager)
@@ -57,7 +76,7 @@ public class GameManager : Singleton<GameManager>
             //Player transition
             var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
             transition.SetTrigger("Start");
-
+        
             StartCoroutine(EndTransition());
         }
         
