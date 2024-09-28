@@ -150,6 +150,7 @@ public class Boss : MonsterStats
     {
         Animator.SetBool("Phase1Active",false);
         _laserEye.LaserState = false;
+        _Dig.DigState = false;
         RandomNormalAtk = false;
         SkillPlus = false;
         Randomskilldone = false;
