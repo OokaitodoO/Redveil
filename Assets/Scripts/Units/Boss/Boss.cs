@@ -20,7 +20,7 @@ public class Boss : MonsterStats
     [SerializeField] private float atkDelay = 0;
     [SerializeField] private int atkcount;
     private Transform playerlastpos;
-    private int bossMaxspeed = 6;
+    public int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
     [SerializeField] private bool Isaction;
@@ -29,13 +29,15 @@ public class Boss : MonsterStats
     [SerializeField] private float skillCount;
     private bool Randomskilldone;
     private bool SkillPlus;
-    private int bossskill = 4;
+    private int bossskill = 5;
     [Header("LaserEye")]
     public LaserEye _laserEye;
     [Header("RockThrow")] 
     public RockThrow _RockThrow;
     [Header("JumpAttack")] 
     public JumpAttack _JumpAttack;
+    [Header("Dig")] 
+    public Dig _Dig;
     [Header("Spin")] 
     [SerializeField] private List<float> NormalAtkSkillAnim;
     private bool RandomNormalAtk = false;
@@ -55,6 +57,7 @@ public class Boss : MonsterStats
         Delay = 4,
         RockThrow = 5,
         JumpAttack = 6,
+        Dig = 7,
     }
 
     public BossState _bossState;
@@ -75,7 +78,7 @@ public class Boss : MonsterStats
     {
         base.Start();
 
-        Idle();
+        //Idle();
         playerpos = GameObject.FindWithTag("Player").transform;
         CreateUI(GameObject.Find("HUD").transform);
     }
@@ -110,6 +113,9 @@ public class Boss : MonsterStats
                     break;
                 case BossState.JumpAttack:
                     JumpAttack();
+                    break;
+                case BossState.Dig:
+                    Dig();
                     break;
                     
             }    
@@ -188,6 +194,11 @@ public class Boss : MonsterStats
                     SkillCount();
                     _bossState = BossState.RockThrow;
                 }
+                else if (bossRandomskill == 4)
+                {
+                    SkillCount();
+                    _bossState = BossState.Dig;
+                }
             }
         }
         else
@@ -216,8 +227,8 @@ public class Boss : MonsterStats
         {
             Animator.SetFloat("Phase1",randomValueNA);
         }
-        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
-        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+
+        RotateToPlayer();
         navMeshAgent.speed = 0;
         Firstnormal = true;
     }
@@ -243,13 +254,18 @@ public class Boss : MonsterStats
         Animator.SetFloat("Phase1",3);
         _JumpAttack.Jumpattack = true;
     }
+
+    public void Dig()
+    {
+        navMeshAgent.speed = 0;
+        _Dig.DigState = true;
+    }
     
     private IEnumerator DelayAtk(Collider[]player)
     {
         Isaction = false;
         yield return new WaitForSeconds(delay);
-        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
-        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        RotateToPlayer();
         if (player.Length == 0)
         {
             _bossState = BossState.Chasing;
@@ -290,9 +306,15 @@ public class Boss : MonsterStats
     {
         if (!Randomskilldone)
         {
-            bossRandomskill = Random.Range(1, bossskill);
+            bossRandomskill = Random.Range(4, bossskill);
             Randomskilldone = true;
         }
+    }
+
+    public void RotateToPlayer()
+    {
+        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
+        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
     }
 
     public override void Reset()

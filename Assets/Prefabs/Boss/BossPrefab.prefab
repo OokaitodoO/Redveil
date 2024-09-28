@@ -3387,7 +3387,7 @@ Transform:
   m_GameObject: {fileID: 6561217295681246714}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.48, y: 2.6, z: 2.64}
+  m_LocalPosition: {x: 0.48, y: 3.28, z: 1.17}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -3715,6 +3715,7 @@ GameObject:
   - component: {fileID: 1061390575420498655}
   - component: {fileID: 7545743864776311734}
   - component: {fileID: 8848920914962727646}
+  - component: {fileID: 8541389143563452644}
   - component: {fileID: 5118413164407585177}
   - component: {fileID: 2382102785207443583}
   m_Layer: 8
@@ -3817,17 +3818,23 @@ MonoBehaviour:
   navMeshAgent: {fileID: 1586274442525617826}
   Animator: {fileID: 6758308869147202361}
   Hitbox: {fileID: 1463417228368133724}
-  CubeHalf: {x: 2, y: 2, z: 2}
+  CubeHalf: {x: 3, y: 3, z: 3}
   attack: 0
   atkDelay: 0
   atkcount: 0
+  bossMaxspeed: 6
   Isaction: 0
   bossRandomskill: 0
+  skillCount: 0
   _laserEye: {fileID: 1061390575420498655}
   _RockThrow: {fileID: 7545743864776311734}
   _JumpAttack: {fileID: 8848920914962727646}
+  _Dig: {fileID: 8541389143563452644}
+  NormalAtkSkillAnim:
+  - 1
+  - 4
   rotatespd: 200
-  _bossState: 0
+  _bossState: 1
   cooldown: 0
 --- !u!114 &1061390575420498655
 MonoBehaviour:
@@ -3891,6 +3898,23 @@ MonoBehaviour:
   JumpTimer: 0
   JumpSpeed: 2
   Boss: {fileID: 1422380396491619233}
+--- !u!114 &8541389143563452644
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7700238562814205969}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3e2fb5615815c444fb9a9d5c5564a278, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Animator: {fileID: 6758308869147202361}
+  boss: {fileID: 1422380396491619233}
+  PlayerPos: {fileID: 0}
+  BossPos: {fileID: 8438617345536016158}
+  DigState: 0
 --- !u!114 &5118413164407585177
 MonoBehaviour:
   m_ObjectHideFlags: 0
