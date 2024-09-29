@@ -2,7 +2,6 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using Unity.VisualScripting;
-using UnityEditor.VersionControl;
 using UnityEngine;
 using UnityEngine.AI;
 using Object = UnityEngine.Object;
@@ -21,19 +20,28 @@ public class Boss : MonsterStats
     [SerializeField] private float atkDelay = 0;
     [SerializeField] private int atkcount;
     private Transform playerlastpos;
-    private int bossMaxspeed = 6;
+    public int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
     [SerializeField] private bool Isaction;
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
-    private int bossskill = 3;
+    [SerializeField] private float skillCount;
+    private bool Randomskilldone;
+    private bool SkillPlus;
+    private int bossskill = 5;
     [Header("LaserEye")]
     public LaserEye _laserEye;
     [Header("RockThrow")] 
     public RockThrow _RockThrow;
     [Header("JumpAttack")] 
     public JumpAttack _JumpAttack;
+    [Header("Dig")] 
+    public Dig _Dig;
+    [Header("Spin")] 
+    [SerializeField] private List<float> NormalAtkSkillAnim;
+    private bool RandomNormalAtk = false;
+    private float randomValueNA;
     [Header("Rotation")]
     public float rotatespd = 200f;
     private Quaternion RotationTarget;
@@ -49,6 +57,7 @@ public class Boss : MonsterStats
         Delay = 4,
         RockThrow = 5,
         JumpAttack = 6,
+        Dig = 7,
     }
 
     public BossState _bossState;
@@ -69,6 +78,7 @@ public class Boss : MonsterStats
     {
         base.Start();
 
+        //Idle();
         playerpos = GameObject.FindWithTag("Player").transform;
         CreateUI(GameObject.Find("HUD").transform);
     }
@@ -104,17 +114,32 @@ public class Boss : MonsterStats
                 case BossState.JumpAttack:
                     JumpAttack();
                     break;
+                case BossState.Dig:
+                    Dig();
+                    break;
                     
             }    
         }
         else
         {
-            Idle();
-            Destroy(this.gameObject, 3);
-            Destroy(UI, 3);
+            if (!LoadingScene)
+            {
+                //Set animation
+                Idle();
+                //Destroy
+                Destroy(this.gameObject, 0.25f);
+                Destroy(UI, 0.25f);
+                //Stop time
+                var timer = FindObjectOfType<HUDManager>();
+                timer._trigger.IsTimerStart = false;
+                //Change scene
+                LevelManager.Instance.LoadScene("OverScene");
+                LoadingScene = true;
+            }
         }
     }
-    
+
+    private bool LoadingScene;
 
     private void OnDrawGizmos()
     {
@@ -125,6 +150,10 @@ public class Boss : MonsterStats
     {
         Animator.SetBool("Phase1Active",false);
         _laserEye.LaserState = false;
+        _Dig.DigState = false;
+        RandomNormalAtk = false;
+        SkillPlus = false;
+        Randomskilldone = false;
         _bossState = BossState.Idle;
     }
 
@@ -141,21 +170,35 @@ public class Boss : MonsterStats
         Animator.SetBool("Phase1Active",false);
         if (player.Length == 0)
         {
+            if (skillCount > 3)
+            {
+                Firstnormal = false;
+                navMeshAgent.speed = bossMaxspeed;
+                skillCount = 0;
+                Isaction = false;
+            }
             if (Firstnormal)
             {
-                bossRandomskill = Random.Range(1, bossskill);
+                RandomSkill();
                 if (bossRandomskill == 1)
                 {
-                    Isaction = true;
+                    SkillCount();
                     _bossState = BossState.LaserEye;
                 }
                 else if (bossRandomskill == 2)
                 {
+                    SkillCount();
                     _bossState = BossState.JumpAttack;
                 }
                 else if (bossRandomskill == 3)
                 {
-                    //_bossState = BossState.RockThrow;
+                    SkillCount();
+                    _bossState = BossState.RockThrow;
+                }
+                else if (bossRandomskill == 4)
+                {
+                    SkillCount();
+                    _bossState = BossState.Dig;
                 }
             }
         }
@@ -176,9 +219,17 @@ public class Boss : MonsterStats
     public void Normalatk()
     {
         Animator.SetBool("Phase1Active",true);
-        Animator.SetFloat("Phase1",1);
-        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
-        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        if (!RandomNormalAtk)
+        {
+            randomValueNA = NormalAtkSkillAnim[Random.Range(0, NormalAtkSkillAnim.Count)];
+            RandomNormalAtk = true;
+        }
+        else
+        {
+            Animator.SetFloat("Phase1",randomValueNA);
+        }
+
+        RotateToPlayer();
         navMeshAgent.speed = 0;
         Firstnormal = true;
     }
@@ -191,6 +242,8 @@ public class Boss : MonsterStats
     }
     public void RockThrow()
     {
+        Animator.SetBool("Phase1Active",true);
+        Animator.SetFloat("Phase1",0);
         navMeshAgent.speed = 0;
         _RockThrow.RockThrowState = true;
     }
@@ -202,13 +255,18 @@ public class Boss : MonsterStats
         Animator.SetFloat("Phase1",3);
         _JumpAttack.Jumpattack = true;
     }
+
+    public void Dig()
+    {
+        navMeshAgent.speed = 0;
+        _Dig.DigState = true;
+    }
     
     private IEnumerator DelayAtk(Collider[]player)
     {
         Isaction = false;
         yield return new WaitForSeconds(delay);
-        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
-        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        RotateToPlayer();
         if (player.Length == 0)
         {
             _bossState = BossState.Chasing;
@@ -235,14 +293,43 @@ public class Boss : MonsterStats
             }
         }
     }
+    
+    public void SkillCount()
+    {
+        if (!SkillPlus)
+        {
+            skillCount += 1;
+            SkillPlus = true;
+        }
+    }
+
+    public void RandomSkill()
+    {
+        if (!Randomskilldone)
+        {
+            bossRandomskill = Random.Range(4, bossskill);
+            Randomskilldone = true;
+        }
+    }
+
+    public void RotateToPlayer()
+    {
+        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
+        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+    }
 
     public override void Reset()
     {
+        Debug.Log($"Boss Reset!!");
+        
         //Reset transform
-        transform.position = _originTransform.position;
-        transform.rotation = _originTransform.rotation;
+        // transform.position = _originTransform.position;
+        // transform.rotation = _originTransform.rotation;
+        Idle();
         
         //Reset status
+        _bossState = BossState.Idle;
+        Animator.SetFloat("Phase1", 0);
         var parts = GameObject.FindGameObjectsWithTag("Boss");
         foreach (var part in parts)
         {
@@ -251,5 +338,31 @@ public class Boss : MonsterStats
                 bossPart.Reset();
             }
         }
+        
+        //disable script
+        this.enabled = false;
+        
+        //Reset animation
+        var animator = GetComponent<Animator>();
+        animator.Play("Armature_001_Walk");
+        animator.SetFloat("Phase1", 0);
     }
+
+    private void Kill()
+    {
+        CurrentHealth -= _stats.maxHealth;
+    }
+
+#if UNITY_EDITOR
+    private void OnGUI()
+    {
+        GUI.BeginGroup(new Rect(Vector2.one, new Vector2(100, 100)));
+        if (GUILayout.Button("Kill boss"))
+        {
+            Invoke(nameof(Kill), 0);
+        }
+        GUI.EndGroup();
+    }
+#endif
+    
 }

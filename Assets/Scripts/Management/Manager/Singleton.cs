@@ -1,5 +1,6 @@
 ﻿using System;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class Singleton<T> : MonoBehaviour where T : Component
 {
@@ -36,5 +37,8 @@ public class Singleton<T> : MonoBehaviour where T : Component
                 {
                         Destroy(gameObject);
                 }
+
+                Cursor.visible = false;
+                Cursor.lockState = CursorLockMode.Locked;
         }
 }

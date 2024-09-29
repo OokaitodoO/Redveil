@@ -18,6 +18,9 @@ TagManager:
   - Animal
   - Water
   - Transition
+  - TimeText
+  - InvisibleWall
+  - DoorTrigger
   layers:
   - Default
   - TransparentFX
@@ -32,7 +35,7 @@ TagManager:
   - Environment
   - Cape
   - LockAble
-  - 
+  - InVisibleWall
   - 
   - BodyPart
   - 

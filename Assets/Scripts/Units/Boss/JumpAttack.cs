@@ -32,8 +32,7 @@ public class JumpAttack : MonoBehaviour
                 {
                     LastPlayerPos = PlayerPos.position;
                     timer += Time.deltaTime;
-                    RotationTarget = Quaternion.LookRotation(PlayerPos.position - this.transform.position);
-                    this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, Boss.rotatespd * Time.deltaTime);
+                    Boss.RotateToPlayer();
                 }
                 else if (timer >= 0.1f && !GetPos)
                 {

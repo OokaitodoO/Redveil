@@ -56199,7 +56199,7 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0.98333335
+  - time: 1.75
     functionName: LaserAnimready
     data: 
     objectReferenceParameter: {fileID: 0}

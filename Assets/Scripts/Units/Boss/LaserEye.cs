@@ -18,6 +18,14 @@ public class LaserEye : MonoBehaviour
     private float counttime = 2;
     public bool LaserState = false;
     private bool LaserAnimReady;
+    public bool LaserReady
+    {
+        get
+        {
+            return LaserAnimReady;
+        }
+    }
+    public bool AbleDamage { get; private set; }
     public Boss boss;
     void Awake()
     {
@@ -33,32 +41,34 @@ public class LaserEye : MonoBehaviour
     {
         if (LaserState && LaserAnimReady)
         {
-            if (timer < 1 && !GetPos)
+            if (timer < 0.5f && !GetPos)
             {
                 LastPlayerPos = PlayerPos;
                 timer += Time.deltaTime;
             }
-            else if (timer < counttime && GetPos && LaserAnimReady)
-            {
-                timer += Time.deltaTime;
-                laser.SetPosition(0,BossEye.position);
-                laser.SetPosition(1,FirstPos.position);
-                FirstPos.localPosition += new Vector3(0,0,1);
-            }
-            else if (timer >= 1 && !GetPos)
+            else if (timer >= 0.5f && !GetPos)
             {
                 GetPos = true;
                 timer = 0;
             }
+            if (timer < counttime && GetPos && LaserAnimReady)
+            {
+                AbleDamage = true;
+                timer += Time.deltaTime;
+                boss.RotateToPlayer();
+                laser.SetPosition(0,BossEye.position);
+                laser.SetPosition(1,FirstPos.position);
+                FirstPos.localPosition += new Vector3(0,0,2);
+            }
             else if (timer >= counttime && GetPos && LaserAnimReady)
             {
-                Debug.Log("Kuy");
                 laser.SetPosition(0,ResetlaserPos);
                 laser.SetPosition(1,ResetlaserPos);
                 FirstPos.localPosition = OriginFirstPos;
                 LaserState = false;
                 LaserAnimReady = false;
                 GetPos = false;
+                AbleDamage = false;
                 timer = 0;
             }
         }
