@@ -107297,6 +107297,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 1
     messageOptions: 0
+  - time: 1.5
+    functionName: EnableParticleRHand
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 3.1333334
     functionName: Attacking
     data: 
@@ -107306,6 +107313,27 @@ AnimationClip:
     messageOptions: 0
   - time: 3.1333334
     functionName: HandExplosion
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 3.1333334
+    functionName: EnableParticleLHand
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 4.383333
+    functionName: EnableParticleRHand
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 4.383333
+    functionName: EnableParticleLHand
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
