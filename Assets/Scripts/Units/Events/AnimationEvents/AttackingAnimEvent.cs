@@ -100,9 +100,11 @@ public class AttackingAnimEvent : MonoBehaviour
                         {
                             case PlayerWeapons.Sword:
                                 bossPart.TakeDamage(player.stats.swordLightAtkDamage);
+                                player.ReloadCount(1);
                                 break;
                             case PlayerWeapons.Axe:
                                 bossPart.TakeDamage(player.stats.axeLightAtkDamage);
+                                player.ReloadCount(3);
                                 break;
                         }
                     }

@@ -13,8 +13,10 @@ public class BossPart : MonoBehaviour, IApplyDamage, IReset
         Broken,
     }
 
+    public bool isHead = false;
     public bool isAbleBreak = true;
-    
+    [SerializeField] 
+    private float _regenTime = 30f;
     [SerializeField] 
     private float MAXHEALTH = 200f;
     [SerializeField]
@@ -77,7 +79,7 @@ public class BossPart : MonoBehaviour, IApplyDamage, IReset
 
     public IEnumerator Recovering()
     {
-        yield return new WaitForSeconds(10f);
+        yield return new WaitForSeconds(_regenTime);
         CurrentHP = MAXHEALTH;
         for (int i=0; i<partRenderers.Length; i++)
         {

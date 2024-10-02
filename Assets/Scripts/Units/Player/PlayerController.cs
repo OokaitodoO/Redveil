@@ -105,6 +105,9 @@ public class PlayerController : PlayerStats
     
     [Header("Player shooting gun")] [Tooltip("Define attribute for player shooting gun")] 
     [SerializeField] private float _maxShootDistance = 100f;
+    private int _reloadCount = 0;
+    [Tooltip("Number of time to attack for reload magazine")]
+    [SerializeField] private int _attackTimeReload;
     // public int CurrentMagazine { get; private set; }
     public bool IsReloading { get; private set; }
 
@@ -712,19 +715,24 @@ public class PlayerController : PlayerStats
                     {
                         if (hit.transform.TryGetComponent(out BossPart bossPart))
                         {
-                            bossPart.TakeDamage(_stats.shootingDamage);
+                            if (bossPart.isHead)
+                            {
+                                //Check if its boss head
+                                bossPart.TakeDamage(_stats.shootingDamage);
+                                //Call boss function stunning
+                            }
                         }
                     }
                 }
                 //Decrease ammo
                 CurrentMagazine -= 1;    
             }
-            else
-            {
-                //Reloading
-                IsReloading = true;
-                Invoke(nameof(ReloadMagazine), 3f);
-            }
+            // else
+            // {
+            //     //Reloading
+            //     IsReloading = true;
+            //     Invoke(nameof(ReloadMagazine), 3f);
+            // }
         }
         
     }
@@ -733,6 +741,25 @@ public class PlayerController : PlayerStats
     {
         CurrentMagazine = _stats.MAXMAGAZINE;
         IsReloading = false;
+    }
+
+    
+    public void ReloadCount(int num)
+    {
+        if (_reloadCount < 6)
+        {
+            //Count
+            _reloadCount += num;
+        }
+        else if (_reloadCount >= 6)
+        {
+            //Increase 1 ammo
+            if (CurrentMagazine < 8)
+            {
+                CurrentMagazine += 1;
+                _reloadCount = 0;
+            }
+        }
     }
     
 
