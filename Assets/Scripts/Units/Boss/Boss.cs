@@ -307,7 +307,7 @@ public class Boss : MonsterStats
     {
         if (!Randomskilldone)
         {
-            bossRandomskill = Random.Range(4, bossskill);
+            bossRandomskill = Random.Range(1, bossskill);
             Randomskilldone = true;
         }
     }

@@ -36,7 +36,7 @@ public class Dig : MonoBehaviour
                 if (timer < 2)
                 {
                     Animator.SetInteger("Dig", 0);
-                    navMeshAgent.speed = 10f;
+                    navMeshAgent.speed = 15f;
                     FinishDigIn = false;
                     timer += Time.deltaTime;
                 }
@@ -50,7 +50,7 @@ public class Dig : MonoBehaviour
                             mesh.enabled = true;
                         }
                     }
-                    navMeshAgent.speed = boss.bossMaxspeed;
+                    navMeshAgent.speed = 0f;
                 }
             }
             if (FinishDigIn)
