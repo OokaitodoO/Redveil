@@ -26,7 +26,8 @@ public class AttackingAnimEvent : MonoBehaviour
     [SerializeField] private objectType type;
 
 
-    [Header("Damage checker")]
+    [Header("Damage checker")] 
+    [HideInInspector] public bool ableToGiveDamage;
     private bool _damaged;
     private bool _damageResetting;
 
@@ -35,24 +36,27 @@ public class AttackingAnimEvent : MonoBehaviour
         switch (type)
         {
             case  objectType.Boss:
-                var boss = GetComponent<Boss>();
-                if (boss._bossState == Boss.BossState.NormalAtk)
+                //Spin atk
+                if (ableToGiveDamage)
                 {
-                    var animator = GetComponent<Animator>();
-                    if (animator.GetFloat("Phase1") == 4)
+                    var boss = GetComponent<Boss>();
+                    if (boss._bossState == Boss.BossState.NormalAtk)
                     {
-                        if (!_damaged)
+                        var animator = GetComponent<Animator>();
+                        if (animator.GetFloat("Phase1") == 4)
                         {
-                            Attacking();
+                            if (!_damaged)
+                            {
+                                Attacking();
+                            }
                         }
                     }
+                    //time trigger damage
+                    if (_damaged && !_damageResetting)
+                    {
+                        StartCoroutine(ResetDamage());
+                    }
                 }
-
-                if (_damaged && !_damageResetting)
-                {
-                    StartCoroutine(ResetDamage());
-                }
-                
                 break;
             default:
                 break;
@@ -101,6 +105,7 @@ public class AttackingAnimEvent : MonoBehaviour
                             case PlayerWeapons.Sword:
                                 bossPart.TakeDamage(player.stats.swordLightAtkDamage);
                                 player.ReloadCount(1);
+                                AudioManager.Instance.PlaySFX(player.transform, player.swordATKSound[player.CurrentSwordAtkState], player.audioData.MixerGroup);
                                 break;
                             case PlayerWeapons.Axe:
                                 bossPart.TakeDamage(player.stats.axeLightAtkDamage);
@@ -109,6 +114,12 @@ public class AttackingAnimEvent : MonoBehaviour
                         }
                     }
                 }
+            }
+            //play miss attack sound
+            if (enemies.Length == 0)
+            {
+                var player = GetComponent<PlayerController>();
+                AudioManager.Instance.PlaySFX(player.transform, player.swordATKMissSound[player.CurrentSwordAtkState], player.audioData.MixerGroup);
             }
         }
         var rb = GetComponent<Rigidbody>();
@@ -235,6 +246,20 @@ public class AttackingAnimEvent : MonoBehaviour
             }
             HandExplosion(i);
         }
+    }
+
+    [Tooltip("Add in boss anim event at spin movement for able give damage to player")]
+    public void AbleDamage()
+    {
+        ableToGiveDamage = true;
+    }
+
+    [Tooltip("Add in boss anim event at spin movement for disable give damage to player")]
+    public void DisableDamage()
+    {
+        ableToGiveDamage = false;
+        _damaged = false;
+        _damageResetting = false;
     }
 
     private void OnDrawGizmos()

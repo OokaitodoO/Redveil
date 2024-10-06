@@ -20,7 +20,7 @@ MonoBehaviour:
   axeAtkStaminaUsed: 20
   walkingSpeed: 20
   runningSpeed: 35
-  runningStaminaUsed: 10
+  runningStaminaUsed: 20
   jumpingForce: 6
   jumpStaminaUsed: 10
   rollingForce: 16

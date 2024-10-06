@@ -40,7 +40,12 @@ public class PlayerController : PlayerStats
         {
             return ableTakeDamage;
         }
-    } 
+    }
+
+    [Header("AudioData")] 
+    public AudioObject audioData;
+    public List<AudioClip> swordATKSound;  
+    public List<AudioClip> swordATKMissSound;  
 
     [FormerlySerializedAs("_cameraLockOn")]
     [Header("LockOn")] 
@@ -92,6 +97,7 @@ public class PlayerController : PlayerStats
     public Animator playerAnimator;
     private PlayerUpdateAnimation _animationController;
     private bool canDash = true;
+    private bool isRunning = false;
     private string animation_directionMagnitude = "directionMagnitude";
     private string animation_Roll = "Roll";
     private string animation_IsRunning = "IsRunning";
@@ -135,6 +141,24 @@ public class PlayerController : PlayerStats
             Debug.Log("exiting contain");
             return;
         }
+
+        //Add all audio to audio dictionary struct
+        foreach (var data in audioData.AudioList)
+        {
+            audioData.audioDict.TryAdd(data._name, data._audio);
+        }
+        
+        //Set audio list (swordATK)
+        swordATKSound.Add(audioData.audioDict["SwordATK_HitBoss1"]);
+        swordATKSound.Add(audioData.audioDict["SwordATK_HitBoss2"]);
+        swordATKSound.Add(audioData.audioDict["SwordATK_HitBoss3"]);
+        swordATKSound.Add(audioData.audioDict["SwordATK_HitBoss4"]);
+        //Set audio list (swordATKMiss)
+        swordATKMissSound.Add(audioData.audioDict["SwordATK_Miss1"]);
+        swordATKMissSound.Add(audioData.audioDict["SwordATK_Miss2"]);
+        swordATKMissSound.Add(audioData.audioDict["SwordATK_Miss3"]);
+        swordATKMissSound.Add(audioData.audioDict["SwordATK_Miss4"]);
+        
 
         #region TakeMissingComponent
         
@@ -206,7 +230,8 @@ public class PlayerController : PlayerStats
                 {
                     if (context.interaction is HoldInteraction)
                     {
-                        Sprint();
+                        //Kuy game kak
+                        Sprint(movement);
                     }
                 };
                 _stats.actionTapAndHold.action.canceled += context => {
@@ -215,6 +240,7 @@ public class PlayerController : PlayerStats
                         _moveSpeed = _stats.walkingSpeed;
                         if(playerAnimator)
                             playerAnimator.SetBool("isRunning", false);
+                        isRunning = false;
                     }
                 };
             
@@ -247,11 +273,30 @@ public class PlayerController : PlayerStats
                     if (playerAnimator.GetBool("isHealing"))
                     {
                         SlowMoveSpeed();
+                        if (isRunning)
+                        {
+                            if(playerAnimator)
+                                playerAnimator.SetBool("isRunning", false);
+                            isRunning = false;
+                        }
                     }
-                    // else
-                    // {
-                    //     CancelSlowMoveSpeed();
-                    // }
+
+                    //Running condition
+                    if (isRunning)
+                    {
+                        if (CurrentStamina > _stats.runningStaminaUsed * Time.deltaTime)
+                        {
+                            CurrentStamina -= _stats.runningStaminaUsed * Time.deltaTime;
+                        }
+                        else
+                        {
+                            _moveSpeed = _stats.walkingSpeed;
+                            if(playerAnimator)
+                                playerAnimator.SetBool("isRunning", false);
+                            isRunning = false;
+                        }
+                    }
+                    
                 }
             
                 //update attacking
@@ -535,11 +580,15 @@ public class PlayerController : PlayerStats
     
     
     //player sprint
-    public void Sprint()
+    public void Sprint(Vector2 input)
     {
-        _moveSpeed = _stats.runningSpeed;
-        if(playerAnimator)
-            playerAnimator.SetBool("isRunning", true);
+        if (input != new Vector2(0, 0))
+        {
+            _moveSpeed = _stats.runningSpeed;
+            if(playerAnimator)
+                playerAnimator.SetBool("isRunning", true);
+            isRunning = true;
+        }
     }
 
     //player jump

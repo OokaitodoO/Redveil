@@ -158,6 +158,23 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         CurrentHealth = _stats.MAXHEALTH;
     }
     
+    [Tooltip("Respawn player when falling off the map")]
+    public void Respawn()
+    {
+        //Reset animation
+        var animator = GetComponent<Animator>();
+        animator.Play("isGrounded?");
+        animator.SetBool("isKnock", false);
+        
+        //Reset physics
+        var rb = GetComponent<Rigidbody>();
+        rb.velocity = Vector3.zero;
+        
+        //Reset position
+        var resetTransform = GetComponent<Reset>();
+        resetTransform.ResetStats();
+    }
+    
     // private void UpdateUI()
     // {
     //     HpBar.fillAmount = CurrentHealth /  _stats.MAXHEALTH;

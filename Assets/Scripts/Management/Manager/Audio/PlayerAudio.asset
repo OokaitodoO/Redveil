@@ -10,24 +10,23 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fa16bcf33bc6fd34d891f81f70e91f38, type: 3}
-  m_Name: AudioStorage
+  m_Name: PlayerAudio
   m_EditorClassIdentifier: 
   AudioList:
-  - _name: Player_SwordATK_Miss1
+  - _name: SwordATK_Miss1
     _audio: {fileID: 8300000, guid: bc06fac8dc5a8884aaaf029459f05d97, type: 3}
-  - _name: Player_SwordATK_Miss2
+  - _name: SwordATK_Miss2
     _audio: {fileID: 8300000, guid: 9d5c0a8155e7f88489bc89fbbdbc16ba, type: 3}
-  - _name: Player_SwordATK_Miss3
+  - _name: SwordATK_Miss3
     _audio: {fileID: 8300000, guid: 04c29097073ccd8458750259c0b68c72, type: 3}
-  - _name: Player_SwordATK_Miss4
+  - _name: SwordATK_Miss4
     _audio: {fileID: 8300000, guid: c466e5a0cbc84d548b0a92fd1cb7a0f2, type: 3}
-  - _name: Player_SwordATK_HitBoss1
+  - _name: SwordATK_HitBoss1
     _audio: {fileID: 8300000, guid: b32a889ca19a23341af9b4fab92ea1e2, type: 3}
-  - _name: Player_SwordATK_HitBoss2
+  - _name: SwordATK_HitBoss2
     _audio: {fileID: 8300000, guid: 261f11c5d6e7a0a4780b7ec740fe70a3, type: 3}
-  - _name: Player_SwordATK_HitBoss3
+  - _name: SwordATK_HitBoss3
     _audio: {fileID: 8300000, guid: 06cf59ac366505147b756ed0341bbdce, type: 3}
-  - _name: Player_SwordATK_HitBoss4
+  - _name: SwordATK_HitBoss4
     _audio: {fileID: 8300000, guid: 166d2ed01e1353e44bc94e5fe96b1b7d, type: 3}
-  - _name: Ost1
-    _audio: {fileID: 8300000, guid: 677eb4a36442e734680e08ea11035e8a, type: 3}
+  MixerGroup: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
