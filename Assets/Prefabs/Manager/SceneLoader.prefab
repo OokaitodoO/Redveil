@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5841127724371307274}
   - component: {fileID: 1705093633421175704}
   m_Layer: 0
-  m_Name: Loader
+  m_Name: SceneLoader
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

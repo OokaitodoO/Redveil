@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
 public class WeaponUpdateAnimation : MonoBehaviour
 {
@@ -13,6 +14,7 @@ public class WeaponUpdateAnimation : MonoBehaviour
     {
         if (!_player)
             _player = GetComponent<PlayerController>();
+        
     }
 
     // Update is called once per frame

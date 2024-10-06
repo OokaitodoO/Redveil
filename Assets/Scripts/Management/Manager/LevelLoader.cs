@@ -7,6 +7,9 @@ public class LevelLoader : MonoBehaviour
 {
     public void LoadScene(string sceneName)
     {
+        var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
+        if(transition)
+            transition.SetTrigger("Start");
         StartCoroutine(WaitTransitionScene(sceneName));
     }
     
@@ -20,5 +23,10 @@ public class LevelLoader : MonoBehaviour
     {
         var gameManager = FindObjectOfType<GameManager>();
         gameManager.ResetGameplay();
+    }
+
+    public void ExitProgram()
+    {
+        Application.Quit();
     }
 }

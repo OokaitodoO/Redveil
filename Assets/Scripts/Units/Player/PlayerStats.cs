@@ -120,10 +120,6 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         if (CurrentHealth <= 0)
         {
             isAlive = false;
-            //Death count
-            GameManager.Instance.deathCount++;
-            //Reset player and boss
-            
             if (!_isResetting)
             {
                 Invoke(nameof(InvokerReset), 2);

@@ -22,6 +22,9 @@ public class GameManager : Singleton<GameManager>
 
     private PlayerController _player;
 
+    [Tooltip("Use to lock cursor state")]
+    public bool lockCursor;
+    
     private void OnEnable()
     {
         SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
@@ -62,6 +65,18 @@ public class GameManager : Singleton<GameManager>
 
     private void Start()
     {
+        //Lock cursor
+        if (lockCursor)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else if (!lockCursor)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        
         if (!_hudManager)
             _hudManager = FindObjectOfType<HUDManager>();
 
@@ -110,6 +125,19 @@ public class GameManager : Singleton<GameManager>
             StartCoroutine(EndTransition());
         }*/
         
+        
+        //Lock cursor
+        if (lockCursor)
+        {
+            Cursor.lockState = CursorLockMode.Locked;
+            Cursor.visible = false;
+        }
+        else if (!lockCursor)
+        {
+            Cursor.lockState = CursorLockMode.None;
+            Cursor.visible = true;
+        }
+        
         //Reset key
         if (Input.GetKeyDown(KeyCode.F5))
         {
@@ -123,6 +151,9 @@ public class GameManager : Singleton<GameManager>
 
     public void ResetPlay()
     {
+        //Add death count
+        GameManager.Instance.deathCount++;
+        
         var resetObj = FindObjectsByType<Reset>(FindObjectsSortMode.None);
         foreach (var obj in resetObj)
         {
@@ -153,5 +184,15 @@ public class GameManager : Singleton<GameManager>
         yield return new WaitForSeconds(2f);
         var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
         transition.SetTrigger("End");
+    }
+
+    public void PauseGame()
+    {
+        Time.timeScale = 0;
+    }
+
+    public void ResumeGame()
+    {
+        Time.timeScale = 1;
     }
 }
