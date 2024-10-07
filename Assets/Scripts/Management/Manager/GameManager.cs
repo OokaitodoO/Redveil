@@ -24,15 +24,20 @@ public class GameManager : Singleton<GameManager>
 
     [Tooltip("Use to lock cursor state")]
     public bool lockCursor;
+
+    public delegate void PlayerRespawn();
+    public static PlayerRespawn OnPlayerRespawn;
     
     private void OnEnable()
     {
         SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
+        OnPlayerRespawn += ResetPlay;
     }
 
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= SceneManagerOnsceneLoaded;
+        OnPlayerRespawn -= ResetPlay;
     }
 
     private void SceneManagerOnsceneLoaded(Scene scene, LoadSceneMode mode)
@@ -160,6 +165,21 @@ public class GameManager : Singleton<GameManager>
             obj.ResetStats();
         }
 
+        var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
+        transition.SetTrigger("End");
+
+        var navMesh = FindObjectOfType<NavMeshSurface>().gameObject;
+        navMesh.SetActive(false);
+
+        var door = GameObject.FindWithTag("InvisibleWall");
+        door.SetActive(false);
+
+        var starterTrigger = GameObject.FindWithTag("DoorTrigger");
+        starterTrigger.GetComponent<BoxCollider>().enabled = true;
+    }
+
+    public void RespawnPlayer()
+    {
         var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
         transition.SetTrigger("End");
 

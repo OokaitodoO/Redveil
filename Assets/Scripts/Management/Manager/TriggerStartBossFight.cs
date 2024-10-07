@@ -68,4 +68,9 @@ public class TriggerStartBossFight : MonoBehaviour
         if(!IsTimerStart)
             IsTimerStart = true;
     }
+
+    public void ResetCollider()
+    {
+        OnPlayerCollision.Invoke();
+    }
 }

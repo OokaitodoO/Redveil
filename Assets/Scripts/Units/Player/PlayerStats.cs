@@ -79,7 +79,12 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
     [SerializeField] protected GameObject UI;
     [SerializeField] protected Image HpBar;
     [SerializeField] protected Image StaminaBar;
-    // Start is called before the first frame update
+    
+    
+
+    
+
+
     protected virtual void Start()
     {
         CurrentHealth = _stats.MAXHEALTH;

@@ -7001,7 +7001,13 @@ MonoBehaviour:
   rb: {fileID: 5461153069624391367}
   _capsuleCollider: {fileID: 196461797181421061}
   canMove: 0
+  isWalking: 0
   _moveSpeed: 0
+  audioData: {fileID: 11400000, guid: cfa66c092a535c04c99760dd8ac74fe4, type: 2}
+  walkAudioData: {fileID: 11400000, guid: 7d7c1bf46fe4431468249100bcebcbbf, type: 2}
+  swordATKSound: []
+  swordATKMissSound: []
+  SFXPrefab: {fileID: 7130638235409131038, guid: 9d7d06707598d3042a208b9aab54bbee, type: 3}
   _cameraTargetLocking: {fileID: 0}
   _cameraAim: {fileID: 0}
   _cameraAnimator: {fileID: 0}
@@ -7197,7 +7203,7 @@ AudioSource:
   m_GameObject: {fileID: 2600304966865213188}
   m_Enabled: 1
   serializedVersion: 4
-  OutputAudioMixerGroup: {fileID: 0}
+  OutputAudioMixerGroup: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
   m_audioClip: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1

@@ -11,6 +11,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.Interactions;
 using UnityEngine.Serialization;
 using Quaternion = UnityEngine.Quaternion;
+using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
@@ -25,7 +26,8 @@ public class PlayerController : PlayerStats
     [SerializeField] private Rigidbody rb;
     [SerializeField] private CapsuleCollider _capsuleCollider;
     private float turnSmoothVelocity;
-    [SerializeField]private bool canMove;
+    [SerializeField] private bool canMove;
+    [SerializeField] private bool isWalking;
     public bool IsAbleMove
     {
         get
@@ -44,8 +46,13 @@ public class PlayerController : PlayerStats
 
     [Header("AudioData")] 
     public AudioObject audioData;
+    public AudioObject walkAudioData;
     public List<AudioClip> swordATKSound;  
-    public List<AudioClip> swordATKMissSound;  
+    public List<AudioClip> swordATKMissSound;
+    public GameObject SFXPrefab;
+    public delegate void playerAttack();
+    public static playerAttack OnSwordAttack;
+    public static playerAttack OnSwordMissAttack;
 
     [FormerlySerializedAs("_cameraLockOn")]
     [Header("LockOn")] 
@@ -117,11 +124,24 @@ public class PlayerController : PlayerStats
     // public int CurrentMagazine { get; private set; }
     public bool IsReloading { get; private set; }
 
-
     public bool IsLocked
     {
         get => _isLocked;
         set => _isLocked = value;
+    }
+    
+    protected void OnEnable()
+    {
+        GameManager.OnPlayerRespawn += Respawn;
+        OnSwordAttack += SwordAttackSound;
+        OnSwordMissAttack += SwordAttackMissSound;
+    }
+    
+    protected void OnDisable()
+    {
+        GameManager.OnPlayerRespawn -= Respawn;
+        OnSwordAttack -= SwordAttackSound;
+        OnSwordMissAttack -= SwordAttackMissSound;
     }
 
     protected override void Start()
@@ -501,6 +521,11 @@ public class PlayerController : PlayerStats
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             
             rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            isWalking = true;
+        }
+        else if (direction.magnitude < 0.1f && _isGrounded)
+        {
+            isWalking = false;
         }
        
 
@@ -582,7 +607,7 @@ public class PlayerController : PlayerStats
     //player sprint
     public void Sprint(Vector2 input)
     {
-        if (input != new Vector2(0, 0))
+        if (isWalking)
         {
             _moveSpeed = _stats.runningSpeed;
             if(playerAnimator)
@@ -707,27 +732,49 @@ public class PlayerController : PlayerStats
     public void AttackingAnimEvent()
     {
         Collider[] enemies = Physics.OverlapSphere(_attackPoint.transform.position, _meleeRange, LayerManager.instance.GetEnemyLayer());
-        foreach (Collider enemy in enemies)
+
+        if (enemies.Length != 0)
         {
-            GameObject _enemy = enemy.gameObject;
-            if (_enemy.CompareTag("Boss") || _enemy.CompareTag("Monster"))
+            foreach (Collider enemy in enemies)
             {
-                if (_enemy.TryGetComponent(out BossPart bossPart))
+                GameObject _enemy = enemy.gameObject;
+                if (_enemy.CompareTag("Boss") || _enemy.CompareTag("Monster"))
                 {
-                    switch (currentWeapon)
+                    if (_enemy.TryGetComponent(out BossPart bossPart))
                     {
-                        case PlayerWeapons.Sword:
-                            bossPart.TakeDamage(_stats.swordLightAtkDamage);
-                            break;
-                        case PlayerWeapons.Axe:
-                            bossPart.TakeDamage(_stats.axeLightAtkDamage);
-                            break;
-                        default:
-                            break;
+                        switch (currentWeapon)
+                        {
+                            case PlayerWeapons.Sword:
+                                OnSwordAttack?.Invoke();
+                                bossPart.TakeDamage(_stats.swordLightAtkDamage);
+                                break;
+                            case PlayerWeapons.Axe:
+                                bossPart.TakeDamage(_stats.axeLightAtkDamage);
+                                break;
+                            default:
+                                break;
+                        }
                     }
                 }
-            }
+            }    
         }
+        else
+        {
+            //Play sound attack missed
+            switch (currentWeapon)
+            {
+                case PlayerWeapons.Sword:
+                    OnSwordMissAttack?.Invoke();
+                    break;
+                case PlayerWeapons.Axe:
+                    break;
+                default:
+                    break;
+            }
+            
+        }
+        
+        
         rb.AddForce(transform.forward * 2.5f, ForceMode.Impulse);
     }
     
@@ -813,6 +860,26 @@ public class PlayerController : PlayerStats
     
 
     #endregion
+    #endregion
+
+    #region Audio
+
+    public void SwordAttackSound()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, swordATKSound[_currentSwordAtkState-1]);
+    }
+
+    public void SwordAttackMissSound()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, swordATKMissSound[_currentSwordAtkState-1]);
+    }
+
+    public void WalkSoundAnimEvent()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, walkAudioData.AudioList[Random.Range(0, walkAudioData.AudioList.Count)]._audio);
+    }
+    
+
     #endregion
     
     public void TriggerCamState()

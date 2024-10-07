@@ -88,40 +88,43 @@ public class AttackingAnimEvent : MonoBehaviour
     
     private void PlayerAttackingAnimEvent()
     {
+        var player = GetComponent<PlayerController>();
         for (int i = 0; i < attackPoints.Length; i++)
         {
             var enemies = Physics.OverlapSphere(attackPoints[i].position, hitBoxSize, opponentLayer);
-            foreach (var enemy in enemies)
+            if (enemies.Length != 0)
             {
-                GameObject enemyGameObject = enemy.gameObject;
-                if (enemyGameObject.CompareTag("Boss") || enemyGameObject.CompareTag("Monster"))
+                foreach (var enemy in enemies)
                 {
-                    if (enemyGameObject.TryGetComponent(out IApplyDamage bossPart))
+                    GameObject enemyGameObject = enemy.gameObject;
+                    if (enemyGameObject.CompareTag("Boss") || enemyGameObject.CompareTag("Monster"))
                     {
-                        var player = GetComponent<PlayerController>();
-                        //apply damage here
-                        switch (player.CurrentWeapon)
+                        if (enemyGameObject.TryGetComponent(out IApplyDamage bossPart))
                         {
-                            case PlayerWeapons.Sword:
-                                bossPart.TakeDamage(player.stats.swordLightAtkDamage);
-                                player.ReloadCount(1);
-                                AudioManager.Instance.PlaySFX(player.transform, player.swordATKSound[player.CurrentSwordAtkState], player.audioData.MixerGroup);
-                                break;
-                            case PlayerWeapons.Axe:
-                                bossPart.TakeDamage(player.stats.axeLightAtkDamage);
-                                player.ReloadCount(3);
-                                break;
+                            //apply damage here
+                            switch (player.CurrentWeapon)
+                            {
+                                case PlayerWeapons.Sword:
+                                    PlayerController.OnSwordAttack?.Invoke();
+                                    bossPart.TakeDamage(player.stats.swordLightAtkDamage);
+                                    player.ReloadCount(1);
+                                    break;
+                                case PlayerWeapons.Axe:
+                                    bossPart.TakeDamage(player.stats.axeLightAtkDamage);
+                                    player.ReloadCount(3);
+                                    break;
+                            }
                         }
                     }
-                }
+                }    
             }
-            //play miss attack sound
-            if (enemies.Length == 0)
+            else if (enemies.Length == 0)
             {
-                var player = GetComponent<PlayerController>();
-                AudioManager.Instance.PlaySFX(player.transform, player.swordATKMissSound[player.CurrentSwordAtkState], player.audioData.MixerGroup);
+                PlayerController.OnSwordMissAttack?.Invoke();
             }
+            
         }
+        
         var rb = GetComponent<Rigidbody>();
         if(rb)
             rb.AddForce(transform.forward * 2.5f, ForceMode.Impulse);

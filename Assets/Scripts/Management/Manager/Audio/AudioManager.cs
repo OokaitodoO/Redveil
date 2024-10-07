@@ -52,6 +52,14 @@ public class AudioManager : Singleton<AudioManager>
             _audioSource = gameObject.AddComponent<AudioSource>();
     }
 
+    private void Update()
+    {
+        // if (Input.GetKeyDown(KeyCode.F1))
+        // {
+        //     var go = new GameObject("Test object");
+        // }
+    }
+
     [Tooltip("Set audio source to play audio clip. You must add audio source in game object then put it on the parameter.")]
     public void PlaySFX(AudioSource audioSource, AudioClip audio)
     {
@@ -61,18 +69,11 @@ public class AudioManager : Singleton<AudioManager>
     }
 
     [Tooltip("Spawn audio game object on world space (3D). You must add audio source in game object then put it on the parameter. This transform means position for spawn object")]
-    public void PlaySFX(Transform transform, AudioClip audio, AudioMixerGroup mixerGroup)
+    public void PlaySFX(GameObject audioPrefab, Vector3 position, AudioClip audio)
     {
-        var go = new GameObject("SFX");
-        go.AddComponent<DestroyAudioObject>();
-        var source = go.AddComponent<AudioSource>();
-        source.outputAudioMixerGroup = mixerGroup;
-        source.spatialBlend = 1f;
-        source.loop = false;
+        var go = Instantiate(audioPrefab, position, Quaternion.identity);
+        var source = go.GetComponent<AudioSource>();
         source.clip = audio;
-        Instantiate(go, transform.position, quaternion.identity);
         source.Play();
-
-        Debug.Log($"Create audio object");
     }
 }

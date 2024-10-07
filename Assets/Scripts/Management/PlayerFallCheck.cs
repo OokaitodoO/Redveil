@@ -12,7 +12,8 @@ public class PlayerFallCheck : MonoBehaviour
          Debug.Log($"Hit with player");
          if (other.gameObject.TryGetComponent(out PlayerController player))
          {
-            player.Respawn();
+            GameManager.OnPlayerRespawn?.Invoke();
+            //player.Respawn();
          }
       }
    }
@@ -24,7 +25,8 @@ public class PlayerFallCheck : MonoBehaviour
          Debug.Log($"Hit with player");
          if (other.gameObject.TryGetComponent(out PlayerController player))
          {
-            player.Respawn();
+            GameManager.OnPlayerRespawn?.Invoke();
+            //player.Respawn();
          }
       }
    }

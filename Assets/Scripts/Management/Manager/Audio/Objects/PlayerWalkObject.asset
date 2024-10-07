@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa16bcf33bc6fd34d891f81f70e91f38, type: 3}
+  m_Name: PlayerWalkObject
+  m_EditorClassIdentifier: 
+  AudioList:
+  - _name: 
+    _audio: {fileID: 8300000, guid: 50abe462fd17415448fd40c2246e2949, type: 3}
+  - _name: 
+    _audio: {fileID: 8300000, guid: e84ca4882a2e13545987de788158a25c, type: 3}
+  - _name: 
+    _audio: {fileID: 8300000, guid: 04e97cce497629143baaa55f10e18964, type: 3}
+  - _name: 
+    _audio: {fileID: 8300000, guid: 1d9e5cc35dd032f41a11cdf5d413b904, type: 3}
+  - _name: 
+    _audio: {fileID: 8300000, guid: 657a42e1ba4351645b4fb77f091d620c, type: 3}
+  - _name: 
+    _audio: {fileID: 8300000, guid: 96b2884e1a311954c932be7bf3144629, type: 3}
+  - _name: 
+    _audio: {fileID: 8300000, guid: 2649c5a24929c5843a4e062b403ef00a, type: 3}
+  - _name: 
+    _audio: {fileID: 8300000, guid: e09c1ee51d1c1e84a98d91482a7d1390, type: 3}
+  MixerGroup: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
