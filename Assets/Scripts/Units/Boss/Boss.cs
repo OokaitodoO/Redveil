@@ -24,6 +24,8 @@ public class Boss : MonsterStats
     private float delay = 2;
     private bool Firstnormal = false;
     [SerializeField] private bool Isaction;
+    [Header("NormalAttack")] 
+    private float NotargetTimer;
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
     [SerializeField] private float skillCount;
@@ -206,6 +208,7 @@ public class Boss : MonsterStats
         {
             Isaction = true;
             _bossState = BossState.NormalAtk;
+            NotargetTimer = 0;
         }
         if (Isaction)
         {
@@ -228,7 +231,6 @@ public class Boss : MonsterStats
         {
             Animator.SetFloat("Phase1",randomValueNA);
         }
-
         RotateToPlayer();
         navMeshAgent.speed = 0;
         Firstnormal = true;
@@ -273,9 +275,8 @@ public class Boss : MonsterStats
         }
         else
         {
-            Animator.SetBool("Phase1Active",true);
-            Animator.SetFloat("Phase1",1);
             _bossState = BossState.NormalAtk;
+            Animator.SetBool("Phase1Active",false);
         }
     }
     
