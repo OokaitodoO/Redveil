@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using UnityEditorInternal;
 using UnityEngine;
 
 public class BossAudio : MonoBehaviour
@@ -9,8 +10,11 @@ public class BossAudio : MonoBehaviour
     public AudioObject AudioData;
     public AudioSource source;
     public GameObject SFXPrefab;
+    private bool isSoundPlaying;
+    
     
     private Boss _boss;
+    private Animator _animator;
     
     void Start()
     {
@@ -21,11 +25,34 @@ public class BossAudio : MonoBehaviour
                 _boss = GetComponent<Boss>();
         if (!source)
             source = gameObject.AddComponent<AudioSource>();
+        if (!_animator)
+            _animator = GetComponent<Animator>();
+
     }
 
     private void Update()
     {
+        if(isSoundPlaying) return;
         
+        if (_animator.GetFloat("Phase1") == 4)
+        {
+            source.clip = AudioData.audioDict["SpinATK"];
+            source.Play();
+            isSoundPlaying = true;
+            StartCoroutine(nameof(WaitEndSpin));
+        }
+    }
+
+    private IEnumerator WaitEndSpin()
+    {
+        while (_animator.GetFloat("Phase1") == 4)
+        {
+            yield return null;
+        }
+
+        isSoundPlaying = false;
+        source.Stop();
+        source.clip = null;
     }
 
     public void NormalAttackAnimEvent(string audioName)
