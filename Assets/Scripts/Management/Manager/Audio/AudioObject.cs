@@ -13,23 +13,13 @@ public class AudioObject : ScriptableObject
     public AudioMixerGroup MixerGroup;
     public Dictionary<string, AudioClip> audioDict = new Dictionary<string, AudioClip>();
 
-    // public AudioObject()
-    // {
-    //     Debug.Log($"from constructor");
-    //     foreach (var data in AudioList)
-    //     {
-    //         audioDict.TryAdd(data._name, data._audio);
-    //     }
-    // }
-    //
-    // private void Awake()
-    // {
-    //     Debug.Log($"from audio object");
-    //     foreach (var data in AudioList)
-    //     {
-    //         audioDict.TryAdd(data._name, data._audio);
-    //     }
-    // }
+    public void InitAudioDict()
+    {
+        foreach (var data in AudioList)
+        {
+            audioDict.TryAdd(data._name, data._audio);
+        }
+    }
 
     [Serializable]
     public class AudioData

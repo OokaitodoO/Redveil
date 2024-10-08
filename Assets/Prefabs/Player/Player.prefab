@@ -6996,6 +6996,7 @@ MonoBehaviour:
   UI: {fileID: 3258226495562448361}
   HpBar: {fileID: 939880442649943905}
   StaminaBar: {fileID: 6035170955333582435}
+  norCamera: {fileID: 0}
   mainCam: {fileID: 0}
   lookAtTransform: {fileID: 7737736649260479512}
   rb: {fileID: 5461153069624391367}
@@ -7007,6 +7008,7 @@ MonoBehaviour:
   walkAudioData: {fileID: 11400000, guid: 7d7c1bf46fe4431468249100bcebcbbf, type: 2}
   swordATKSound: []
   swordATKMissSound: []
+  axeATKSound: []
   SFXPrefab: {fileID: 7130638235409131038, guid: 9d7d06707598d3042a208b9aab54bbee, type: 3}
   _cameraTargetLocking: {fileID: 0}
   _cameraAim: {fileID: 0}
@@ -7019,6 +7021,7 @@ MonoBehaviour:
   _isGrounded: 0
   _groundDrag: 4.5
   playerAnimator: {fileID: 9149326502804099158}
+  isRunning: 0
   _maxShootDistance: 500
   _attackTimeReload: 0
 --- !u!114 &1822689816036881526

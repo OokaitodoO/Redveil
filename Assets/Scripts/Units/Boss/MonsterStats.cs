@@ -10,6 +10,9 @@ public class MonsterStats : MonoBehaviour, IApplyDamage, IStatusUI, IReset
     [Header("Setting")]
     [SerializeField] protected BossSettingPreset _stats;
     protected Transform _originTransform;
+
+    [Header("Audio")] 
+    public AudioObject audio;
     
     public BossSettingPreset Stats
     {

@@ -17,4 +17,10 @@ MonoBehaviour:
     _audio: {fileID: 8300000, guid: f19ba47c626e79b4fba0b98aeab3b6c5, type: 3}
   - _name: BGM2
     _audio: {fileID: 8300000, guid: 677eb4a36442e734680e08ea11035e8a, type: 3}
+  - _name: Interaction_Back
+    _audio: {fileID: 8300000, guid: acc6b7f783b904c4da6658f881461258, type: 3}
+  - _name: Interaction_Enter
+    _audio: {fileID: 8300000, guid: b55dc0bb91a6e304683721de0bcdd404, type: 3}
+  - _name: Interaction_Scrolling
+    _audio: {fileID: 8300000, guid: 48cfa5fdd01c5cc4590835dd3f636d97, type: 3}
   MixerGroup: {fileID: 532609648680150159, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}

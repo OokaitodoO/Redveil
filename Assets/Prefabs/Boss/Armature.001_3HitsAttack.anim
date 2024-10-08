@@ -107297,6 +107297,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 1
     messageOptions: 0
+  - time: 1.5
+    functionName: NormalAttackAnimEvent
+    data: NorATK1
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 3.1333334
     functionName: Attacking
     data: 
@@ -107307,6 +107314,13 @@ AnimationClip:
   - time: 3.1333334
     functionName: HandExplosion
     data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 3.1333334
+    functionName: NormalAttackAnimEvent
+    data: NorATK2
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
@@ -107328,6 +107342,13 @@ AnimationClip:
   - time: 4.5
     functionName: HandExplosion
     data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 4.5
+    functionName: NormalAttackAnimEvent
+    data: NorATK3
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0

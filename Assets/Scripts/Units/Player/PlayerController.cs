@@ -19,6 +19,7 @@ using Vector3 = UnityEngine.Vector3;
 public class PlayerController : PlayerStats
 {
     [Header("CameraRef")]
+    public CinemachineVirtualCamera norCamera;
     [SerializeField] private Camera mainCam;
     [SerializeField] private Transform lookAtTransform;
     
@@ -49,6 +50,7 @@ public class PlayerController : PlayerStats
     public AudioObject walkAudioData;
     public List<AudioClip> swordATKSound;  
     public List<AudioClip> swordATKMissSound;
+    public List<AudioClip> axeATKSound;
     public GameObject SFXPrefab;
     public delegate void playerAttack();
     public static playerAttack OnSwordAttack;
@@ -104,7 +106,7 @@ public class PlayerController : PlayerStats
     public Animator playerAnimator;
     private PlayerUpdateAnimation _animationController;
     private bool canDash = true;
-    private bool isRunning = false;
+    public bool isRunning = false;
     private string animation_directionMagnitude = "directionMagnitude";
     private string animation_Roll = "Roll";
     private string animation_IsRunning = "IsRunning";
@@ -167,7 +169,10 @@ public class PlayerController : PlayerStats
         {
             audioData.audioDict.TryAdd(data._name, data._audio);
         }
+
+        #region InitSound
         
+        #region SwordSound
         //Set audio list (swordATK)
         swordATKSound.Add(audioData.audioDict["SwordATK_HitBoss1"]);
         swordATKSound.Add(audioData.audioDict["SwordATK_HitBoss2"]);
@@ -178,6 +183,17 @@ public class PlayerController : PlayerStats
         swordATKMissSound.Add(audioData.audioDict["SwordATK_Miss2"]);
         swordATKMissSound.Add(audioData.audioDict["SwordATK_Miss3"]);
         swordATKMissSound.Add(audioData.audioDict["SwordATK_Miss4"]);
+        #endregion
+
+        #region AxeSound
+        axeATKSound.Add(audioData.audioDict["AxeATK_HitBoss1"]);
+        axeATKSound.Add(audioData.audioDict["AxeATK_HitBoss2"]);
+        axeATKSound.Add(audioData.audioDict["AxeATK_HitBoss3"]);
+        #endregion
+        
+        
+        
+        #endregion
         
 
         #region TakeMissingComponent

@@ -29,4 +29,18 @@ MonoBehaviour:
     _audio: {fileID: 8300000, guid: 06cf59ac366505147b756ed0341bbdce, type: 3}
   - _name: SwordATK_HitBoss4
     _audio: {fileID: 8300000, guid: 166d2ed01e1353e44bc94e5fe96b1b7d, type: 3}
+  - _name: AxeATK_HitBoss1
+    _audio: {fileID: 8300000, guid: 858a12bc098b5bd448fcdf7f6fc98472, type: 3}
+  - _name: AxeATK_HitBoss2
+    _audio: {fileID: 8300000, guid: 032d52711f814f94aa8210c2f70574af, type: 3}
+  - _name: AxeATK_HitBoss3
+    _audio: {fileID: 8300000, guid: 3515090162396fe499e5cba3dd9c5d18, type: 3}
+  - _name: GunAim
+    _audio: {fileID: 8300000, guid: fa97925016ada0748b764b0839415b9f, type: 3}
+  - _name: GunReloadFinished
+    _audio: {fileID: 8300000, guid: 066ac4e9f535f7349a15a7fe76be9e87, type: 3}
+  - _name: GunShot
+    _audio: {fileID: 8300000, guid: 1dd98f2cb92f1ff43a15d2dd8a2cf5e3, type: 3}
+  - _name: GunEmptyAmmo
+    _audio: {fileID: 8300000, guid: 7735f003b72f2bd458519b1d153ac1de, type: 3}
   MixerGroup: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}

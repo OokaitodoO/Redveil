@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using OpenCover.Framework.Model;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -52,23 +53,26 @@ public class AudioManager : Singleton<AudioManager>
             _audioSource = gameObject.AddComponent<AudioSource>();
     }
 
-    private void Update()
-    {
-        // if (Input.GetKeyDown(KeyCode.F1))
-        // {
-        //     var go = new GameObject("Test object");
-        // }
-    }
-
-    [Tooltip("Set audio source to play audio clip. You must add audio source in game object then put it on the parameter.")]
+    /// <summary>
+    /// Set audio source to play audio clip. You must add audio source in game object then put it on the parameter.
+    /// </summary>
+    /// <param name="audioSource"></param>
+    /// <param name="audio"></param>
+    // [Tooltip("Set audio source to play audio clip. You must add audio source in game object then put it on the parameter.")]
     public void PlaySFX(AudioSource audioSource, AudioClip audio)
     {
         audioSource.clip = audio;
         audioSource.loop = false;
         audioSource.Play();
     }
-
-    [Tooltip("Spawn audio game object on world space (3D). You must add audio source in game object then put it on the parameter. This transform means position for spawn object")]
+    
+    /// <summary>
+    /// Spawn audio game object on world space (3D). You must add audio source in game object then put it on the parameter. This transform means position for spawn object
+    /// </summary>
+    /// <param name="audioPrefab"></param>
+    /// <param name="position"></param>
+    /// <param name="audio"></param>
+    // [Tooltip("Spawn audio game object on world space (3D). You must add audio source in game object then put it on the parameter. This transform means position for spawn object")]
     public void PlaySFX(GameObject audioPrefab, Vector3 position, AudioClip audio)
     {
         var go = Instantiate(audioPrefab, position, Quaternion.identity);
