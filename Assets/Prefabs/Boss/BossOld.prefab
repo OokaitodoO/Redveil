@@ -759,9 +759,15 @@ MonoBehaviour:
   attack: 0
   atkDelay: 0
   atkcount: 0
+  bossMaxspeed: 6
+  Isaction: 0
   bossRandomskill: 0
+  skillCount: 0
   _laserEye: {fileID: 1830963020129069854}
   _RockThrow: {fileID: 0}
+  _JumpAttack: {fileID: 0}
+  _Dig: {fileID: 0}
+  NormalAtkSkillAnim: []
   rotatespd: 20
   _bossState: 0
   cooldown: 0
@@ -2502,6 +2508,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4538345692955959644}
     m_Modifications:
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: -24.564026
+      objectReference: {fileID: 0}
     - target: {fileID: 2236689842352090759, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5

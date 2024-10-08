@@ -79030,8 +79030,15 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 2.6833334
-    functionName: EndDigAnimEvent
+  - time: 0
+    functionName: EnableParticleRHand
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 0
+    functionName: EnableParticleLHand
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
