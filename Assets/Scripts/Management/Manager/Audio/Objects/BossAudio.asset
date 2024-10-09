@@ -37,4 +37,8 @@ MonoBehaviour:
     _audio: {fileID: 8300000, guid: 9379f6b1edb632b48b02c62299664954, type: 3}
   - _name: SpinATK
     _audio: {fileID: 8300000, guid: cbe216f4388921449b6d8c06ea95987e, type: 3}
+  - _name: Dead
+    _audio: {fileID: 8300000, guid: 07d34f7b3d7d5594a8c79017685e2131, type: 3}
+  - _name: Stun
+    _audio: {fileID: 8300000, guid: dd5018abb78d24a47ab6debd00ff6ec5, type: 3}
   MixerGroup: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}

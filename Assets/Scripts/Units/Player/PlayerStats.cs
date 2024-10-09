@@ -79,10 +79,14 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
     [SerializeField] protected GameObject UI;
     [SerializeField] protected Image HpBar;
     [SerializeField] protected Image StaminaBar;
-    
-    
 
-    
+
+    protected CameraShakeController CameraShaker;
+    [Header("Camera Shaker")] 
+    [Range(1, 10)]
+    public float intensity;
+    [Range(0, 1)] 
+    public float shakingTime;
 
 
     protected virtual void Start()
@@ -188,8 +192,11 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
 
     public void TakeDamage(float damage)
     {
-        if(ableTakeDamage)
+        if (ableTakeDamage)
+        {
             CurrentHealth -= damage;
+            CameraShaker.ShakeCamera(intensity, shakingTime);
+        }
     }
 
     public void UpdateUI()
@@ -256,6 +263,11 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
             Invoke(nameof(Kill), 0);
         }
         GUI.EndGroup();
+
+        if (GUI.Button(new Rect(new Vector2(0, 50), new Vector2(100, 100)), "TakeDanage"))
+        {
+            TakeDamage(0);
+        }
     }
 #endif
     

@@ -5,8 +5,8 @@ using UnityEngine;
 using UnityEngine.Audio;
 using UnityEngine.Serialization;
 
-[CreateAssetMenu(fileName = "AudioStorage",
-    menuName = "MyScripts/AudioStorage")]
+[CreateAssetMenu(fileName = "AudioData",
+    menuName = "MyScripts/Audio/AudioData")]
 public class AudioObject : ScriptableObject
 {
     public List<AudioData> AudioList;

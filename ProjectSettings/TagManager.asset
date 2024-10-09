@@ -21,6 +21,7 @@ TagManager:
   - TimeText
   - InvisibleWall
   - DoorTrigger
+  - DeathCount
   layers:
   - Default
   - TransparentFX

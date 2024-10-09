@@ -147513,6 +147513,20 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
+  - time: 1.4333333
+    functionName: AbleDamage
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 1.45
+    functionName: SetPlayLoopAudioAnimEvent
+    data: SpinATK
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 1.6666666
     functionName: EnableParticleRHand
     data: 
@@ -147606,6 +147620,20 @@ AnimationClip:
     messageOptions: 0
   - time: 6.766667
     functionName: EnableParticleLHand
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 7.0333333
+    functionName: DisableDamage
+    data: 
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 7.0333333
+    functionName: SetStopLoopAudioAnimEvent
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

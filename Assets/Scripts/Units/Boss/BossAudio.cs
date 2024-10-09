@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using UnityEditorInternal;
 using UnityEngine;
 
 public class BossAudio : MonoBehaviour
@@ -15,7 +14,18 @@ public class BossAudio : MonoBehaviour
     
     private Boss _boss;
     private Animator _animator;
-    
+
+    private void OnEnable()
+    {
+        GameManager.OnGamePlayReset += ResetSource;
+    }
+
+    private void OnDisable()
+    {
+        GameManager.OnGamePlayReset -= ResetSource;
+    }
+
+
     void Start()
     {
         AudioData.InitAudioDict();
@@ -32,15 +42,45 @@ public class BossAudio : MonoBehaviour
 
     private void Update()
     {
-        if(isSoundPlaying) return;
-        
-        if (_animator.GetFloat("Phase1") == 4)
+        // if(isSoundPlaying) return;
+
+        if (_boss.IsAlive)
         {
-            source.clip = AudioData.audioDict["SpinATK"];
-            source.Play();
-            isSoundPlaying = true;
-            StartCoroutine(nameof(WaitEndSpin));
+            // if (_animator.GetFloat("Phase1") == 4)
+            // {
+            //     if (!source.isPlaying)
+            //     {
+            //         source.clip = AudioData.audioDict["SpinATK"];
+            //         source.Play();
+            //         isSoundPlaying = true;
+            //         StartCoroutine(nameof(WaitEndSpin));
+            //     }
+            // }
+            // else if (_animator.GetFloat("Phase1") == 2)
+            // {
+            //     if (!source.isPlaying)
+            //     {
+            //         source.clip = AudioData.audioDict["Laser"];
+            //         source.loop = true;
+            //         source.Play();
+            //         isSoundPlaying = true;
+            //         StartCoroutine(nameof(WaitEndLaser));
+            //     }
+            // }    
         }
+        else
+        {
+            source.clip = AudioData.audioDict["Dead"];
+        }
+        
+    }
+
+    private void ResetSource()
+    {
+        source.loop = false;
+        isSoundPlaying = false;
+        source.Stop();
+        source.clip = null;
     }
 
     private IEnumerator WaitEndSpin()
@@ -50,11 +90,51 @@ public class BossAudio : MonoBehaviour
             yield return null;
         }
 
-        isSoundPlaying = false;
-        source.Stop();
-        source.clip = null;
+        ResetSource();
+    }
+    private IEnumerator WaitEndLaser()
+    {
+        while (_animator.GetFloat("Phase1") == 2)
+        {
+            yield return null;
+        }
+
+        ResetSource();
     }
 
+    private IEnumerator WaitSoundEnd()
+    {
+        while (source.isPlaying)
+        {
+            yield return null;
+        }
+        
+        ResetSource();
+    }
+    
+    public void PlayAudioOneTimeAnimEvent(string audioName)
+    {
+        source.clip = AudioData.audioDict[audioName];
+        source.Play();
+        StartCoroutine(nameof(WaitSoundEnd));
+    }
+    
+    public void SetPlayLoopAudioAnimEvent(string audioName)
+    {
+        source.clip = AudioData.audioDict[audioName];
+        source.loop = true;
+        source.Play();
+    }
+    
+    public void SetStopLoopAudioAnimEvent()
+    {
+        ResetSource();
+    }
+
+    /// <summary>
+    /// Put it on animation event to instantiate object to play sound in 3D world space
+    /// </summary>
+    /// <param name="audioName"></param>
     public void NormalAttackAnimEvent(string audioName)
     {
         AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, AudioData.audioDict[audioName]);
@@ -79,8 +159,6 @@ public class BossAudio : MonoBehaviour
     {
         AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, AudioData.audioDict["DigFinish"]);
     }
-    
-    
     
     
 }

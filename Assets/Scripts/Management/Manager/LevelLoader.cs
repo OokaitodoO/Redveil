@@ -18,6 +18,12 @@ public class LevelLoader : MonoBehaviour
         yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(name);
     }
+    
+    IEnumerator WaitTransitionQuitGame()
+    {
+        yield return new WaitForSeconds(1f);
+        Application.Quit();
+    }
 
     public void ResetGameManager()
     {
@@ -27,6 +33,9 @@ public class LevelLoader : MonoBehaviour
 
     public void ExitProgram()
     {
-        Application.Quit();
+        var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
+        if(transition)
+            transition.SetTrigger("Start");
+        StartCoroutine(nameof(WaitTransitionQuitGame));
     }
 }

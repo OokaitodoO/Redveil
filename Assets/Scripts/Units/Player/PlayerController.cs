@@ -20,6 +20,7 @@ public class PlayerController : PlayerStats
 {
     [Header("CameraRef")]
     public CinemachineVirtualCamera norCamera;
+    private CameraShakeController _cameraShake;
     [SerializeField] private Camera mainCam;
     [SerializeField] private Transform lookAtTransform;
     
@@ -52,9 +53,11 @@ public class PlayerController : PlayerStats
     public List<AudioClip> swordATKMissSound;
     public List<AudioClip> axeATKSound;
     public GameObject SFXPrefab;
+    //Delegater
     public delegate void playerAttack();
     public static playerAttack OnSwordAttack;
     public static playerAttack OnSwordMissAttack;
+    public static playerAttack OnAxeAttack;
 
     [FormerlySerializedAs("_cameraLockOn")]
     [Header("LockOn")] 
@@ -131,19 +134,26 @@ public class PlayerController : PlayerStats
         get => _isLocked;
         set => _isLocked = value;
     }
-    
+
+    private void Awake()
+    {
+        CameraShaker = norCamera.GetComponent<CameraShakeController>();
+    }
+
     protected void OnEnable()
     {
-        GameManager.OnPlayerRespawn += Respawn;
+        GameManager.OnGamePlayReset += Respawn;
         OnSwordAttack += SwordAttackSound;
         OnSwordMissAttack += SwordAttackMissSound;
+        OnAxeAttack += AxeAttackSound;
     }
     
     protected void OnDisable()
     {
-        GameManager.OnPlayerRespawn -= Respawn;
+        GameManager.OnGamePlayReset -= Respawn;
         OnSwordAttack -= SwordAttackSound;
         OnSwordMissAttack -= SwordAttackMissSound;
+        OnAxeAttack -= AxeAttackSound;
     }
 
     protected override void Start()
@@ -765,6 +775,7 @@ public class PlayerController : PlayerStats
                                 bossPart.TakeDamage(_stats.swordLightAtkDamage);
                                 break;
                             case PlayerWeapons.Axe:
+                                OnAxeAttack?.Invoke();
                                 bossPart.TakeDamage(_stats.axeLightAtkDamage);
                                 break;
                             default:
@@ -783,6 +794,7 @@ public class PlayerController : PlayerStats
                     OnSwordMissAttack?.Invoke();
                     break;
                 case PlayerWeapons.Axe:
+                    OnAxeAttack?.Invoke();
                     break;
                 default:
                     break;
@@ -838,13 +850,17 @@ public class PlayerController : PlayerStats
                 }
                 //Decrease ammo
                 CurrentMagazine -= 1;    
+                var audioController = GetComponent<PlayerAudioControler>();
+                audioController.GunShot();
             }
-            // else
-            // {
-            //     //Reloading
-            //     IsReloading = true;
-            //     Invoke(nameof(ReloadMagazine), 3f);
-            // }
+            else
+            {
+                // //Reloading
+                // IsReloading = true;
+                // Invoke(nameof(ReloadMagazine), 3f);
+                var audioController = GetComponent<PlayerAudioControler>();
+                audioController.GunNoAmmo();
+            }
         }
         
     }
@@ -870,6 +886,8 @@ public class PlayerController : PlayerStats
             {
                 CurrentMagazine += 1;
                 _reloadCount = 0;
+                var audioController = GetComponent<PlayerAudioControler>();
+                audioController.GetAmmo();
             }
         }
     }
@@ -888,6 +906,11 @@ public class PlayerController : PlayerStats
     public void SwordAttackMissSound()
     {
         AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, swordATKMissSound[_currentSwordAtkState-1]);
+    }
+
+    public void AxeAttackSound()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, axeATKSound[_currentAxeAtkState-1]);
     }
 
     public void WalkSoundAnimEvent()

@@ -110,7 +110,7 @@
                     "id": "46384f0f-bb5e-48bc-ac04-ee0d9f1e0a9a",
                     "expectedControlType": "Button",
                     "processors": "",
-                    "interactions": "",
+                    "interactions": "SlowTap",
                     "initialStateCheck": false
                 },
                 {

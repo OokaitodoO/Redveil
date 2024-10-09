@@ -25,19 +25,19 @@ public class GameManager : Singleton<GameManager>
     [Tooltip("Use to lock cursor state")]
     public bool lockCursor;
 
-    public delegate void PlayerRespawn();
-    public static PlayerRespawn OnPlayerRespawn;
+    public delegate void ResetGamePlay();
+    public static ResetGamePlay OnGamePlayReset;
     
     private void OnEnable()
     {
         SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
-        OnPlayerRespawn += ResetPlay;
+        // OnGamePlayReset += ResetPlay;
     }
 
     private void OnDisable()
     {
         SceneManager.sceneLoaded -= SceneManagerOnsceneLoaded;
-        OnPlayerRespawn -= ResetPlay;
+        // OnGamePlayReset -= ResetPlay;
     }
 
     private void SceneManagerOnsceneLoaded(Scene scene, LoadSceneMode mode)
@@ -65,6 +65,8 @@ public class GameManager : Singleton<GameManager>
         {
             TextMeshProUGUI timeText = GameObject.FindWithTag("TimeText").GetComponent<TextMeshProUGUI>();
             timeText.SetText($"Time : {(int)(time / 3600)} : {(int)((time % 3600) / 60)} : {(int)((time % 3600) % 60)}");
+            TextMeshProUGUI deathText = GameObject.FindWithTag("DeathCount").GetComponent<TextMeshProUGUI>();
+            deathText.SetText($"Death : {deathCount}");
         }
     }
 
@@ -176,6 +178,8 @@ public class GameManager : Singleton<GameManager>
 
         var starterTrigger = GameObject.FindWithTag("DoorTrigger");
         starterTrigger.GetComponent<BoxCollider>().enabled = true;
+        
+        OnGamePlayReset?.Invoke();
     }
 
     public void RespawnPlayer()

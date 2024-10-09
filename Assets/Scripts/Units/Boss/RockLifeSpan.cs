@@ -14,11 +14,28 @@ public class RockLifeSpan : MonoBehaviour
     public bool DoneRock;
 
     private Boss _boss;
+
+    [Header("Audio")] 
+    public AudioObject audioData;
+    public GameObject SFXPrefab;
+    private AudioSource _audio;
+
+    private void OnEnable()
+    {
+        _audio.clip = audioData.audioDict["RockSpawn"];
+        _audio.loop = false;
+        _audio.Play();
+    }
+
     void Start()
     {
         Self = GetComponent<Transform>();
         if (!_boss)
             _boss = FindObjectOfType<Boss>();
+
+        _audio = gameObject.AddComponent<AudioSource>();
+        
+        audioData.InitAudioDict();
     }
 
     // Update is called once per frame
@@ -32,6 +49,12 @@ public class RockLifeSpan : MonoBehaviour
                 timer += Time.deltaTime;
                 if (TimeToGo <= timer)
                 {
+                    if (!_audio.isPlaying)
+                    {
+                        _audio.clip = audioData.audioDict["RockThrowing"];
+                        _audio.loop = true;
+                        _audio.Play();
+                    }
                     Skilltimer += Time.deltaTime * 0.25f;
                     Self.position = Vector3.Slerp(Self.position, RockThrow.LastPlayerPos.position, Skilltimer);
                 }
@@ -43,6 +66,13 @@ public class RockLifeSpan : MonoBehaviour
             Skilltimer = 0;
             timer = 0;
             DoneRock = false;
+
+            if (_audio.isPlaying)
+            {
+                _audio.clip = null;
+                _audio.loop = false;
+                _audio.Stop();
+            }
         }
         
     }
@@ -55,11 +85,14 @@ public class RockLifeSpan : MonoBehaviour
                 player.TakeDamage(_boss.Stats.rockDamage);
             var boss = _boss.gameObject.GetComponent<AttackingAnimEvent>();
             boss.HandExplosion(this.transform);
+            AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["RockHit"]);
             DoneRock = true;
         }
         else
         {
+            AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["RockHit"]);
             DoneRock = true;
         }
+        
     }
 }

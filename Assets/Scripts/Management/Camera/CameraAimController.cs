@@ -4,6 +4,7 @@ using Cinemachine;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem;
+using UnityEngine.InputSystem.Interactions;
 using UnityEngine.UI;
 
 public class CameraAimController : MonoBehaviour
@@ -46,6 +47,23 @@ public class CameraAimController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
+        aimingInput.action.started += context =>
+        {
+            if (context.interaction is SlowTapInteraction)
+            {
+                Debug.Log($"perform");
+                var playerAudioController = player.gameObject.GetComponent<PlayerAudioControler>();
+                playerAudioController.GunAim();
+            }
+        };
+
+        if (Input.GetKeyDown(KeyCode.P))
+        {
+            var playerAudioController = player.gameObject.GetComponent<PlayerAudioControler>();
+            playerAudioController.GunAim();
+        }
+        
+        
         if (!cameraTargetLockingController.isLocking)
         {
             if (player.moveState == PlayerMoveState.NorMove || player.moveState == PlayerMoveState.AimMove)

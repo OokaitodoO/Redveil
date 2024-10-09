@@ -105,11 +105,12 @@ public class AttackingAnimEvent : MonoBehaviour
                             switch (player.CurrentWeapon)
                             {
                                 case PlayerWeapons.Sword:
-                                    PlayerController.OnSwordAttack?.Invoke();
+                                    // PlayerController.OnSwordAttack?.Invoke();
                                     bossPart.TakeDamage(player.stats.swordLightAtkDamage);
                                     player.ReloadCount(1);
                                     break;
                                 case PlayerWeapons.Axe:
+                                    PlayerController.OnAxeAttack?.Invoke();
                                     bossPart.TakeDamage(player.stats.axeLightAtkDamage);
                                     player.ReloadCount(3);
                                     break;
@@ -120,7 +121,7 @@ public class AttackingAnimEvent : MonoBehaviour
             }
             else if (enemies.Length == 0)
             {
-                PlayerController.OnSwordMissAttack?.Invoke();
+                PlayerController.OnAxeAttack?.Invoke();
             }
             
         }
@@ -190,7 +191,7 @@ public class AttackingAnimEvent : MonoBehaviour
                 {
                     if (playerObj.TryGetComponent(out Rigidbody rb))
                     {
-                        rb.AddForce(direction * 5, ForceMode.Impulse);
+                        rb.AddForce(direction, ForceMode.Impulse);
                         if (playerObj.TryGetComponent(out PlayerUpdateAnimation playerAnimation))
                         {
                             playerAnimation.Knocking();

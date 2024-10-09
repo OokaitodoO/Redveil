@@ -20,7 +20,7 @@ MonoBehaviour:
   axeAtkStaminaUsed: 20
   walkingSpeed: 20
   runningSpeed: 35
-  runningStaminaUsed: 15
+  runningStaminaUsed: 12
   jumpingForce: 6
   jumpStaminaUsed: 10
   rollingForce: 16
@@ -34,7 +34,7 @@ MonoBehaviour:
   swordLightAtkDamage: 20
   axeLightAtkDamage: 50
   shootingDamage: 30
-  MAXMAGAZINE: 3
+  MAXMAGAZINE: 6
   actionMoveControl: {fileID: -8136468890733425179, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionRolling: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionChangeWeapon: {fileID: 1382547839320370927, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}

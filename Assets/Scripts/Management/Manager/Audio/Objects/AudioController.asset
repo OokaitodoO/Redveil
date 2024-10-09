@@ -1,0 +1,15 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 62e96e93bbf84e244affbc8697781a51, type: 3}
+  m_Name: AudioController
+  m_EditorClassIdentifier: 
+  audioData: {fileID: 11400000, guid: fbc0ab8699d33ec41b8e28c90fbfc037, type: 2}

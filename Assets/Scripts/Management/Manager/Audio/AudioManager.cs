@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using OpenCover.Framework.Model;
 using Unity.Mathematics;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -14,10 +13,11 @@ public class AudioManager : Singleton<AudioManager>
     [SerializeField] private AudioObject audioStorage;
     // public Dictionary<string, AudioClip> audioDict = new Dictionary<string, AudioClip>();
     
-    [SerializeField]private AudioSource _audioSource;
+    [SerializeField] private AudioSource _audioSource;
 
     private void OnEnable()
     {
+        audioStorage.InitAudioDict();
         SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
     }
 
@@ -32,15 +32,25 @@ public class AudioManager : Singleton<AudioManager>
         switch (scene.name)
         {
             case "DemoScene":
+                _audioSource.clip = audioStorage.audioDict["BGM2"];
+                _audioSource.Play();
                 break;
             case "MainMenu":
+                _audioSource.clip = audioStorage.audioDict["BGM1"];
+                _audioSource.Play();
                 break;
             default:
                 break;
         }
+
+        // if (!_audioSource.isPlaying)
+        // {
+        //     _audioSource.clip = audioStorage.audioDict["BGM1"];
+        //     _audioSource.Play();
+        // }
     }
-
-
+    
+    
     void Start()
     {
         //AddSounds to dictionary
@@ -48,9 +58,12 @@ public class AudioManager : Singleton<AudioManager>
         // {
         //     audioDict.TryAdd(data._name, data._audio);
         // }
+        
 
         if (!_audioSource) 
             _audioSource = gameObject.AddComponent<AudioSource>();
+        _audioSource.Play();
+        
     }
 
     /// <summary>
@@ -78,6 +91,13 @@ public class AudioManager : Singleton<AudioManager>
         var go = Instantiate(audioPrefab, position, Quaternion.identity);
         var source = go.GetComponent<AudioSource>();
         source.clip = audio;
+        source.Play();
+    }
+
+    public void ButtonPressed(GameObject button)
+    {
+        var source = button.GetComponent<AudioSource>();
+        source.clip = audioStorage.audioDict["Interaction_Enter"];
         source.Play();
     }
 }
