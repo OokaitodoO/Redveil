@@ -11,6 +11,7 @@ public class Dig : MonoBehaviour
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private Transform BossPos;
+    [SerializeField] private MeshRenderer Wavemesh;
     public bool DigState = false;
     private bool FinishDigIn;
     private bool FinishDigOut;
@@ -27,6 +28,7 @@ public class Dig : MonoBehaviour
     {
         if (DigState)
         {
+            Wavemesh.enabled = false;
             if (!IsDig)
             {
                 Animator.SetInteger("Dig", 1);
@@ -36,7 +38,7 @@ public class Dig : MonoBehaviour
                 if (timer < 2)
                 {
                     Animator.SetInteger("Dig", 0);
-                    navMeshAgent.speed = 15f;
+                    BossPos.position = Vector3.Lerp(BossPos.position,PlayerPos.position,timer);
                     FinishDigIn = false;
                     timer += Time.deltaTime;
                 }
@@ -50,7 +52,6 @@ public class Dig : MonoBehaviour
                             mesh.enabled = true;
                         }
                     }
-                    navMeshAgent.speed = 0f;
                 }
             }
             if (FinishDigIn)
@@ -59,7 +60,6 @@ public class Dig : MonoBehaviour
                 {
                     mesh.enabled = false;
                 }
-
                 IsDig = true;
             }
         }
@@ -77,6 +77,7 @@ public class Dig : MonoBehaviour
 
     public void ResetStateDig()
     {
+        Wavemesh.enabled = true;
         FinishDigIn = false;
         FinishDigOut = false;
         IsDig = false;

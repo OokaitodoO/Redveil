@@ -43,7 +43,7 @@ public class AttackingAnimEvent : MonoBehaviour
                     if (boss._bossState == Boss.BossState.NormalAtk)
                     {
                         var animator = GetComponent<Animator>();
-                        if (animator.GetFloat("Phase1") == 4)
+                        if (animator.GetFloat("Action") == 4)
                         {
                             if (!_damaged)
                             {

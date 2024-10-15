@@ -29184,18 +29184,10 @@ PrefabInstance:
       propertyPath: playerpos
       value: 
       objectReference: {fileID: 925668701}
-    - target: {fileID: 2243548472626042349, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: OutputAudioMixerGroup
-      value: 
-      objectReference: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
     - target: {fileID: 2382102785207443583, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: ResetTransformPoint
       value: 
       objectReference: {fileID: 1378813688}
-    - target: {fileID: 5814822546467826078, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 7545743864776311734, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: PlayerPos
       value: 
@@ -29244,10 +29236,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 8731320161799638696, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
-      propertyPath: OutputAudioMixerGroup
+    - target: {fileID: 8541389143563452644, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
+      propertyPath: PlayerPos
       value: 
-      objectReference: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
+      objectReference: {fileID: 925668701}
     - target: {fileID: 8848920914962727646, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: PlayerPos
       value: 
@@ -41438,31 +41430,31 @@ PrefabInstance:
       objectReference: {fileID: 163323042}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -251.56873
+      value: -251.569
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 1.9990865
+      value: 2.0183437
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -88.578896
+      value: -88.1087
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: 0.00008239315
+      value: 0.00077748013
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: 0.000076600714
+      value: 0.00064313
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.73229194
+      value: 0.7705315
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.6809909
+      value: -0.6374012
       objectReference: {fileID: 0}
     - target: {fileID: 7618967556253787309, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x

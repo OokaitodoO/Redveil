@@ -19,11 +19,13 @@ public class Boss : MonsterStats
     [SerializeField] private bool attack;
     [SerializeField] private float atkDelay = 0;
     [SerializeField] private int atkcount;
+    private bool FirstWave;
     private Transform playerlastpos;
     public int bossMaxspeed = 6;
     private float delay = 2;
     private bool Firstnormal = false;
     [SerializeField] private bool Isaction;
+    public bool Phase2;
     [Header("NormalAttack")] 
     private float NotargetTimer;
     [Header("RandomSkill")]
@@ -44,6 +46,8 @@ public class Boss : MonsterStats
     [SerializeField] private List<float> NormalAtkSkillAnim;
     private bool RandomNormalAtk = false;
     private float randomValueNA;
+    [Header("CreateWave")] 
+    public CreateWave _CreateWave;
     [Header("Rotation")]
     public float rotatespd = 200f;
     private Quaternion RotationTarget;
@@ -60,6 +64,7 @@ public class Boss : MonsterStats
         RockThrow = 5,
         JumpAttack = 6,
         Dig = 7,
+        CreateWave = 8,
     }
 
     public BossState _bossState;
@@ -74,6 +79,8 @@ public class Boss : MonsterStats
         attack = false;
         _bossState = BossState.Chasing;
         atkcount = 0;
+        Phase2 = false;
+        FirstWave = false;
     }
 
     protected override void Start()
@@ -119,8 +126,21 @@ public class Boss : MonsterStats
                 case BossState.Dig:
                     Dig();
                     break;
+                case BossState.CreateWave:
+                    CreateWave();
+                    break;
                     
             }    
+            if (CurrentHealth <= _stats.maxHealth / 2f) // phase2
+            {
+                Phase2 = true;
+            }
+
+            if (Phase2)
+            {
+                NormalAtkSkillAnim.Add(5);
+                bossskill = 6;
+            }
         }
         else
         {
@@ -150,7 +170,7 @@ public class Boss : MonsterStats
 
     public void Bosscooldown()
     {
-        Animator.SetBool("Phase1Active",false);
+        Animator.SetBool("ActionActive",false);
         _laserEye.LaserState = false;
         _Dig.DigState = false;
         RandomNormalAtk = false;
@@ -161,15 +181,15 @@ public class Boss : MonsterStats
 
     public void Idle()
     {
-        Animator.SetBool("Phase1Active",true);
-        Animator.SetFloat("Phase1",0);
+        Animator.SetBool("ActionActive",true);
+        Animator.SetFloat("Action",0);
         _bossState = BossState.Delay;
         bossRandomskill = 0;
     }
     
     public void Chasing(Collider[]player)
     {
-        Animator.SetBool("Phase1Active",false);
+        Animator.SetBool("ActionActive",false);
         if (player.Length == 0)
         {
             if (skillCount > 3)
@@ -179,10 +199,17 @@ public class Boss : MonsterStats
                 skillCount = 0;
                 Isaction = false;
             }
+
             if (Firstnormal)
             {
                 RandomSkill();
-                if (bossRandomskill == 1)
+                if (!FirstWave && Phase2)
+                {
+                    SkillCount();
+                    _bossState = BossState.CreateWave;
+                    FirstWave = true;
+                }
+                else if (bossRandomskill == 1)
                 {
                     SkillCount();
                     _bossState = BossState.LaserEye;
@@ -202,6 +229,12 @@ public class Boss : MonsterStats
                     SkillCount();
                     _bossState = BossState.Dig;
                 }
+                else if (bossRandomskill == 5)
+                {
+                    SkillCount();
+                    _bossState = BossState.CreateWave;
+                }
+
             }
         }
         else
@@ -221,15 +254,15 @@ public class Boss : MonsterStats
     }
     public void Normalatk()
     {
-        Animator.SetBool("Phase1Active",true);
+        Animator.SetBool("ActionActive",true);
         if (!RandomNormalAtk)
         {
-            randomValueNA = NormalAtkSkillAnim[Random.Range(0, NormalAtkSkillAnim.Count)];
-            RandomNormalAtk = true;
+                randomValueNA = NormalAtkSkillAnim[Random.Range(0, NormalAtkSkillAnim.Count)];
+                RandomNormalAtk = true;
         }
         else
         {
-            Animator.SetFloat("Phase1",randomValueNA);
+            Animator.SetFloat("Action",randomValueNA);
         }
         RotateToPlayer();
         navMeshAgent.speed = 0;
@@ -237,15 +270,15 @@ public class Boss : MonsterStats
     }
     public void LaserEye()
     {
-        Animator.SetBool("Phase1Active",true);
-        Animator.SetFloat("Phase1",2);
+        Animator.SetBool("ActionActive",true);
+        Animator.SetFloat("Action",2);
         navMeshAgent.speed = 0;
         _laserEye.LaserState = true;
     }
     public void RockThrow()
     {
-        Animator.SetBool("Phase1Active",true);
-        Animator.SetFloat("Phase1",0);
+        Animator.SetBool("ActionActive",true);
+        Animator.SetFloat("Action",0);
         navMeshAgent.speed = 0;
         _RockThrow.RockThrowState = true;
     }
@@ -253,8 +286,8 @@ public class Boss : MonsterStats
     public void JumpAttack()
     {
         navMeshAgent.speed = 0;
-        Animator.SetBool("Phase1Active",true);
-        Animator.SetFloat("Phase1",3);
+        Animator.SetBool("ActionActive",true);
+        Animator.SetFloat("Action",3);
         _JumpAttack.Jumpattack = true;
     }
 
@@ -262,6 +295,13 @@ public class Boss : MonsterStats
     {
         navMeshAgent.speed = 0;
         _Dig.DigState = true;
+    }
+    public void CreateWave()
+    {
+        Animator.SetBool("ActionActive",true);
+        Animator.SetFloat("Action",6);
+        navMeshAgent.speed = 0;
+        _CreateWave.Wavestate = true;
     }
     
     private IEnumerator DelayAtk(Collider[]player)
@@ -276,7 +316,7 @@ public class Boss : MonsterStats
         else
         {
             _bossState = BossState.NormalAtk;
-            Animator.SetBool("Phase1Active",false);
+            Animator.SetBool("ActionActive",false);
         }
     }
     
@@ -330,7 +370,7 @@ public class Boss : MonsterStats
         
         //Reset status
         _bossState = BossState.Idle;
-        Animator.SetFloat("Phase1", 0);
+        Animator.SetFloat("Action", 0);
         var parts = GameObject.FindGameObjectsWithTag("Boss");
         foreach (var part in parts)
         {
@@ -346,7 +386,7 @@ public class Boss : MonsterStats
         //Reset animation
         var animator = GetComponent<Animator>();
         animator.Play("Armature_001_Walk");
-        animator.SetFloat("Phase1", 0);
+        animator.SetFloat("Action", 0);
     }
 
     private void Kill()
