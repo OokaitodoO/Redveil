@@ -14,19 +14,19 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/OverScene.unity
     guid: 4a28d14468c29aa4aa541b330a8fea3d
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/Setting.unity
     guid: 55ab3b5e80baf0146a2fab5de7f40c79
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/LeaderBoard.unity
     guid: f14cadafd8ccf734f93f20fec0dcad20
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/CreateSave.unity
     guid: 908d19a1a2de56347adf663cc5c2becb
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/LoadSaved.unity
     guid: d84c41276e435ee44a832da95adc0cc3
-  - enabled: 0
+  - enabled: 1
     path: Assets/Scenes/SaveSlot.unity
     guid: 7a2102f987b6c0849831cf08689eeb70
   m_configObjects:

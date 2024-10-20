@@ -21,6 +21,7 @@ public class GameManager : Singleton<GameManager>
     private HUDManager _hudManager;
 
     private PlayerController _player;
+    public string playerName;
 
     [Tooltip("Use to lock cursor state")]
     public bool lockCursor;

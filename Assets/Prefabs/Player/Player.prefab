@@ -7051,6 +7051,7 @@ MonoBehaviour:
   currentWeapon: 0
   moveState: 0
   UI: {fileID: 3258226495562448361}
+  name: {fileID: 976471965606440393}
   HpBar: {fileID: 939880442649943905}
   StaminaBar: {fileID: 6035170955333582435}
   intensity: 2
@@ -11099,6 +11100,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &976471965606440393 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2813225169204860756, guid: 6c65d9dcfe8ccf3479eedf873fb3d07b, type: 3}
+  m_PrefabInstance: {fileID: 3064617592556468893}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &3258226495562448361 stripped

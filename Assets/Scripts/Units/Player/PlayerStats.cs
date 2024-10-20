@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEditor;
 using UnityEngine;
 using UnityEngine.Serialization;
@@ -76,7 +77,9 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
     } 
     
     //UI 
+    [Header("UI")]
     [SerializeField] protected GameObject UI;
+    public TextMeshProUGUI name;
     [SerializeField] protected Image HpBar;
     [SerializeField] protected Image StaminaBar;
 
@@ -91,6 +94,8 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
 
     protected virtual void Start()
     {
+        name.SetText(GameManager.Instance.playerName);
+        
         CurrentHealth = _stats.MAXHEALTH;
         CurrentStamina = _stats.MAXSTAMINA;
         isAlive = true;
