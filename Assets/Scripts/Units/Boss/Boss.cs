@@ -46,6 +46,7 @@ public class Boss : MonsterStats
     [SerializeField] private List<float> NormalAtkSkillAnim;
     private bool RandomNormalAtk = false;
     private float randomValueNA;
+    private bool Phase2active;
     [Header("CreateWave")] 
     public CreateWave _CreateWave;
     [Header("Rotation")]
@@ -136,10 +137,11 @@ public class Boss : MonsterStats
                 Phase2 = true;
             }
 
-            if (Phase2)
+            if (Phase2 && !Phase2active)
             {
                 NormalAtkSkillAnim.Add(5);
                 bossskill = 6;
+                Phase2active = true;
             }
         }
         else
