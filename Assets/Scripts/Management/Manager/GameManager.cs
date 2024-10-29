@@ -97,7 +97,8 @@ public class GameManager : Singleton<GameManager>
             }
         }
         
-        var navMesh = FindObjectOfType<NavMeshSurface>().gameObject;
+        // var navMesh = FindObjectOfType<NavMeshSurface>().gameObject;
+        var navMesh = GameObject.FindWithTag("BossNavMesh");
         navMesh.SetActive(false);
 
         var boss = FindObjectOfType<Boss>().gameObject;

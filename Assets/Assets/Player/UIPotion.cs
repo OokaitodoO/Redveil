@@ -7,13 +7,19 @@ public class UIPotion : MonoBehaviour
 {
     public Slider potionBar;
     public Slider easePotionBar;
-    public float maxPotion = 100f;
-    public float potion;
     public float lerpSpeed = .05f;
 
+    private float maxPotion = 100f;
+    private float potion;
+    private PlayerStats _playerStats;
     void Start()
     {
         potion = maxPotion;
+    }
+    
+    public void Init(PlayerStats player)
+    {
+        _playerStats = player;
     }
 
     void Update()

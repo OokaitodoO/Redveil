@@ -21,7 +21,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
     
     //Attributes
     protected float CurrentHealth;
-    public float SetCurrentHealth
+    public float Health
     {
         get
         {
@@ -79,9 +79,9 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
     //UI 
     [Header("UI")]
     [SerializeField] protected GameObject UI;
-    public TextMeshProUGUI name;
+    /*public TextMeshProUGUI name;
     [SerializeField] protected Image HpBar;
-    [SerializeField] protected Image StaminaBar;
+    [SerializeField] protected Image StaminaBar;*/
 
 
     protected CameraShakeController CameraShaker;
@@ -94,7 +94,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
 
     protected virtual void Start()
     {
-        name.SetText(GameManager.Instance.playerName);
+        //name.SetText(GameManager.Instance.playerName);
         
         CurrentHealth = _stats.MAXHEALTH;
         CurrentStamina = _stats.MAXSTAMINA;
@@ -206,13 +206,13 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
 
     public void UpdateUI()
     {
-        HpBar.fillAmount = CurrentHealth / _stats.MAXHEALTH;
-        StaminaBar.fillAmount = CurrentStamina / _stats.MAXSTAMINA;
+        /*HpBar.fillAmount = CurrentHealth / _stats.MAXHEALTH;
+        StaminaBar.fillAmount = CurrentStamina / _stats.MAXSTAMINA;*/
     }
 
     public void CreateUI(Transform parent)
     {
-        UI.transform.parent = parent;
+        /*UI.transform.parent = parent;
         RectTransform rect = UI.GetComponent<RectTransform>();
         rect.offsetMax = new Vector2(1920f, 150f);
         rect.offsetMin = Vector2.zero;
@@ -224,7 +224,9 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         rect.rotation = Quaternion.identity;
         rect.localScale = Vector3.one;
         
-        rect.localPosition = new Vector3(150f, 380f, 0f);
+        rect.localPosition = new Vector3(150f, 380f, 0f);*/
+
+        var ui = Instantiate(UI, parent);
     }
 
     public void Reset()

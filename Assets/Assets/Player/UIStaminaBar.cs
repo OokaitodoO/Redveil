@@ -7,13 +7,19 @@ public class UIStaminaBar : MonoBehaviour
 {
     public Slider staminaBar;
     public Slider easeStaminaBar;
-    public float maxStamina = 100f;
-    public float stamina;
     public float lerpSpeed = .05f;
 
+    private float maxStamina = 100f;
+    private float stamina;
+    private PlayerStats _playerStats;
     void Start()
     {
         stamina = maxStamina;
+    }
+
+    public void Init(PlayerStats player)
+    {
+        _playerStats = player;
     }
 
     void Update()
