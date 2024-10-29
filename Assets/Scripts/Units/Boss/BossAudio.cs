@@ -2,15 +2,18 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Random = UnityEngine.Random;
 
 public class BossAudio : MonoBehaviour
 {
     [Header("Audio")]
     public AudioObject AudioData;
+    public AudioObject WalkAudioData;
     public AudioSource source;
     public GameObject SFXPrefab;
     private bool isSoundPlaying;
-    
+
+    private List<AudioClip> _walkSfx = new List<AudioClip>();
     
     private Boss _boss;
     private Animator _animator;
@@ -38,6 +41,12 @@ public class BossAudio : MonoBehaviour
         if (!_animator)
             _animator = GetComponent<Animator>();
 
+        //initial walk sfx list
+        foreach (var data in WalkAudioData.AudioList)
+        {
+            _walkSfx.Add(data._audio);
+        }
+        
     }
 
     private void Update()
@@ -158,6 +167,11 @@ public class BossAudio : MonoBehaviour
     public void EndDigAnimEvent()
     {
         AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, AudioData.audioDict["DigFinish"]);
+    }
+
+    public void WalkAnimEvent()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, _walkSfx[Random.Range(0, _walkSfx.Count)]);
     }
     
     

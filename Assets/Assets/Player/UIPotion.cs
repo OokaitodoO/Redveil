@@ -14,7 +14,7 @@ public class UIPotion : MonoBehaviour
     private PlayerStats _playerStats;
     void Start()
     {
-        potion = maxPotion;
+        /*potion = maxPotion;*/
     }
     
     public void Init(PlayerStats player)
@@ -24,16 +24,14 @@ public class UIPotion : MonoBehaviour
 
     void Update()
     {
+        potion = _playerStats.Potion * 25;
+        Debug.Log($"PotionUI value : {potion}\nPlayer potion : {_playerStats.Potion}\nPlayer max potion : {_playerStats.stats.healingPotion}");
+        
         if (potionBar.value != potion)
         {
             potionBar.value = potion;
         }
-
-        if (Input.GetKeyDown(KeyCode.R))
-        {
-            potion -= 30;
-        }
-
+        
         if (potionBar.value != easePotionBar.value)
         {
             easePotionBar.value = Mathf.Lerp(easePotionBar.value, potion, lerpSpeed);

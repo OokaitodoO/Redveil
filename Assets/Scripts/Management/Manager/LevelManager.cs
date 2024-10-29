@@ -34,9 +34,22 @@ public class LevelManager : Singleton<LevelManager>
         transition.SetTrigger("Start");
         StartCoroutine(WaitTransitionScene(sceneName));
     }
+    
+    public void LoadScene(string sceneName, float time)
+    {
+        StartCoroutine(WaitTransitionScene(sceneName, time));
+    }
 
     IEnumerator WaitTransitionScene(string name)
     {
+        yield return new WaitForSeconds(1f);
+        SceneManager.LoadScene(name);
+    }
+    
+    IEnumerator WaitTransitionScene(string name, float time)
+    {
+        yield return new WaitForSeconds(time);
+        transition.SetTrigger("Start");
         yield return new WaitForSeconds(1f);
         SceneManager.LoadScene(name);
     }

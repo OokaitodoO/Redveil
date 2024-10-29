@@ -41,4 +41,12 @@ MonoBehaviour:
     _audio: {fileID: 8300000, guid: 07d34f7b3d7d5594a8c79017685e2131, type: 3}
   - _name: Stun
     _audio: {fileID: 8300000, guid: dd5018abb78d24a47ab6debd00ff6ec5, type: 3}
+  - _name: Pre_NorATK
+    _audio: {fileID: 8300000, guid: 55cbff0f58b54a24398960d3ebd615c1, type: 3}
+  - _name: Scream1
+    _audio: {fileID: 8300000, guid: 5895de34d93ab884f95b0eb22f8139ab, type: 3}
+  - _name: Scream2
+    _audio: {fileID: 8300000, guid: 2449c15ee9582614bb8cf669d018b494, type: 3}
+  - _name: Scream3
+    _audio: {fileID: 8300000, guid: 2a38fcba194222243be802e2b007a9cb, type: 3}
   MixerGroup: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}

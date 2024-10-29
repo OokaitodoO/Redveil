@@ -17,4 +17,5 @@ public class BossSettingPreset : ScriptableObject
     public float spinAttackDamage = 30;
     public float rockDamage = 25;
     public float laserDamage = 25;
+    public float waveDamage = 35;
 }

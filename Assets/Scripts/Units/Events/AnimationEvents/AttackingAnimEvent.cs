@@ -50,6 +50,13 @@ public class AttackingAnimEvent : MonoBehaviour
                                 Attacking();
                             }
                         }
+                        else if (animator.GetFloat("Action") == 5)
+                        {
+                            if (!_damaged)
+                            {
+                                Attacking();
+                            }
+                        }
                     }
                     //time trigger damage
                     if (_damaged && !_damageResetting)

@@ -12,4 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 90d7e4ba497eb07419f49c18f27eb8d7, type: 3}
   m_Name: LeaderboardDataBase
   m_EditorClassIdentifier: 
-  listData: []
+  listData:
+  - name: MIXER
+    time: 336.78833
+    death: 0

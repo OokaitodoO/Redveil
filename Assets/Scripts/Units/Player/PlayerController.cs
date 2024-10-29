@@ -920,7 +920,33 @@ public class PlayerController : PlayerStats
     {
         AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, walkAudioData.AudioList[Random.Range(0, walkAudioData.AudioList.Count)]._audio);
     }
-    
+
+    public override void TakeDamage(float damage)
+    {
+        base.TakeDamage(damage);
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["GotHit"]);
+    }
+
+    public void KnockBackSoundAnimEvent()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["Knock"]);
+    }
+
+    public void RolligSoundAnimAEvent()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["Rolling"]);
+    }
+
+    public void JumpSoundAnimEvent()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["Jump_Up"]);
+        
+    }
+
+    public void LandedSoundAnimEvent()
+    {
+        AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["Jump_Down"]);
+    }
 
     #endregion
     

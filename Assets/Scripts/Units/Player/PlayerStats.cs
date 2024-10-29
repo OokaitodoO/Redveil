@@ -203,7 +203,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
     //     StaminaBar.fillAmount = CurrentStamina /  _stats.MAXSTAMINA;
     // }
 
-    public void TakeDamage(float damage)
+    public virtual void TakeDamage(float damage)
     {
         if (ableTakeDamage)
         {

@@ -140,6 +140,8 @@ public class Boss : MonsterStats
 
             if (Phase2 && !Phase2active)
             {
+                _bossState = BossState.CreateWave;
+                CreateWave();
                 NormalAtkSkillAnim.Add(5);
                 bossskill = 6;
                 Phase2active = true;
@@ -158,7 +160,7 @@ public class Boss : MonsterStats
                 var timer = FindObjectOfType<HUDManager>();
                 timer._trigger.IsTimerStart = false;
                 //Change scene
-                LevelManager.Instance.LoadScene("OverScene");
+                LevelManager.Instance.LoadScene("OverScene", 3);
                 LoadingScene = true;
             }
         }
@@ -410,6 +412,11 @@ public class Boss : MonsterStats
         if (GUI.Button(new Rect(new Vector2(100, 50), new Vector2(100, 50)), "Phase2"))
         {
             CurrentHealth = _stats.maxHealth / 2;
+        }
+        if (GUI.Button(new Rect(new Vector2(100, 100), new Vector2(100, 50)), "BossFullHP"))
+        {
+            CurrentHealth = _stats.maxHealth;
+            Phase2active = false;
         }
     }
 #endif

@@ -26,7 +26,7 @@ MonoBehaviour:
   rollingForce: 16
   rollingStaminaUsed: 20
   turnSmoothTime: 0.25
-  healingPotion: 3
+  healingPotion: 4
   IsAlive: 1
   groundLayer:
     serializedVersion: 2
