@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using TMPro;
 using Unity.AI.Navigation;
 using Unity.VisualScripting;
@@ -15,19 +16,41 @@ using UnityEngine.Serialization;
 
 public class GameManager : Singleton<GameManager>
 { 
+    [Header("User data")]
     public float time;
     public int deathCount;
+    public string playerName;
 
     private HUDManager _hudManager;
-
     private PlayerController _player;
-    public string playerName;
+
 
     [Tooltip("Use to lock cursor state")]
     public bool lockCursor;
 
     public delegate void ResetGamePlay();
     public static ResetGamePlay OnGamePlayReset;
+
+    [Header("Save system")] 
+    //Save user
+    public int saveSlotOrder;
+    //Save leaderboard data
+    public Dictionary<string, List<LBDataBase>> LeaderBoardDataBase = new Dictionary<string, List<LBDataBase>>();
+    private List<LBDataBase> _boardDataBase = new List<LBDataBase>(4); 
+    
+    [Serializable]
+    public class LBDataBase
+    {
+        public string name;
+        public float time;
+        public int death;
+        public LBDataBase(string name, float time, int death)
+        {
+            this.name = name;
+            this.time = time;
+            this.death = death;
+        }
+    }
     
     private void OnEnable()
     {
@@ -61,14 +84,25 @@ public class GameManager : Singleton<GameManager>
             var navMesh = FindObjectOfType<NavMeshSurface>().gameObject;
             navMesh.SetActive(false);
         }
-
+        
+        //Complete objective gameplay
         if (scene.name == "OverScene")
         {
             TextMeshProUGUI timeText = GameObject.FindWithTag("TimeText").GetComponent<TextMeshProUGUI>();
             timeText.SetText($"Time : {(int)(time / 3600)} : {(int)((time % 3600) / 60)} : {(int)((time % 3600) % 60)}");
             TextMeshProUGUI deathText = GameObject.FindWithTag("DeathCount").GetComponent<TextMeshProUGUI>();
             deathText.SetText($"Death : {deathCount}");
+            
+            SaveManager.Instance.AddMemberLeaderboard(new LBDataBase(playerName, time, deathCount));
+            SaveManager.Instance.SaveLeaderBoardData();
         }
+    }
+
+    private void CalculateLeaderBoard(LBDataBase dataBase)
+    {
+        //add data
+        _boardDataBase.Add(dataBase);
+        _boardDataBase.Sort((a, b) => a.time.CompareTo(b.time));
     }
 
     private void Start()

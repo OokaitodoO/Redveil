@@ -33,7 +33,15 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         }
     }
     [SerializeField]protected int healingPotion;
+    public int Potion
+    {
+        get { return healingPotion; }
+    }
     protected float CurrentStamina;
+    public float Stamina
+    {
+        get { return CurrentStamina; }
+    }
     protected bool isAlive;
 
     public bool IsAlive

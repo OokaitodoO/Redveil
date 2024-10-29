@@ -14,6 +14,7 @@ public class UIStaminaBar : MonoBehaviour
     private PlayerStats _playerStats;
     void Start()
     {
+        maxStamina = _playerStats.stats.MAXSTAMINA;
         stamina = maxStamina;
     }
 
@@ -24,15 +25,17 @@ public class UIStaminaBar : MonoBehaviour
 
     void Update()
     {
+        stamina = _playerStats.Stamina;
+        
         if(staminaBar.value != stamina)
         {
             staminaBar.value = stamina;
         }
 
-        if(Input.GetKeyDown(KeyCode.E))
+        /*if(Input.GetKeyDown(KeyCode.E))
         {
             stamina -= 10;
-        }
+        }*/
 
         if(staminaBar.value != easeStaminaBar.value)
         {

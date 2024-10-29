@@ -30256,6 +30256,10 @@ PrefabInstance:
       propertyPath: m_Materials.Array.data[0]
       value: 
       objectReference: {fileID: 2100000, guid: 86d0812ea03d89e47966b51e02e39cdc, type: 2}
+    - target: {fileID: 8541389143563452644, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
+      propertyPath: PlayerPos
+      value: 
+      objectReference: {fileID: 925668701}
     - target: {fileID: 8848920914962727646, guid: b77ece25ca794034daa7b1412ba8a1b4, type: 3}
       propertyPath: PlayerPos
       value: 
@@ -42716,31 +42720,31 @@ PrefabInstance:
       objectReference: {fileID: 163323042}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -251.56879
+      value: -251.56885
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 8.612539
+      value: 8.613055
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -84.318146
+      value: -84.76517
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.w
-      value: -0.00004164798
+      value: 0.000051710613
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.x
-      value: -0.000033117714
+      value: 0.000045941153
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.y
-      value: 0.7828794
+      value: 0.74743736
       objectReference: {fileID: 0}
     - target: {fileID: 6136114984759058437, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalRotation.z
-      value: -0.6221735
+      value: -0.6643324
       objectReference: {fileID: 0}
     - target: {fileID: 7618967556253787309, guid: 72e172371cefb034faa65ba5b8af715f, type: 3}
       propertyPath: m_LocalPosition.x

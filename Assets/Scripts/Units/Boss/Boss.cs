@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.UI;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
 
@@ -405,6 +406,11 @@ public class Boss : MonsterStats
             Invoke(nameof(Kill), 0);
         }
         GUI.EndGroup();
+
+        if (GUI.Button(new Rect(new Vector2(100, 50), new Vector2(100, 50)), "Phase2"))
+        {
+            CurrentHealth = _stats.maxHealth / 2;
+        }
     }
 #endif
     

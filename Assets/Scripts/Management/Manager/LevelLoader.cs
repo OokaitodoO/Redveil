@@ -17,19 +17,15 @@ public class LevelLoader : MonoBehaviour
             transition.SetTrigger("Start");
         StartCoroutine(WaitTransitionScene(sceneName));
     }
+    
 
-    public void LoadSaveScene(string sceneName)
+    public void LoadSaveScene(int slotOrder)
     {
-        var data = GetComponent<SaveSlotPlayer>().existSave;
-        if (data)
-        {
-            //Warning answer to override save (Y/N)
-            Debug.Log($"This slot already has save. Do you want to override?");
-        }
-        else if (!data)
-        {
-            LoadSaveScene(sceneName);
-        }
+        var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
+        if(transition)
+            transition.SetTrigger("Start");
+        GameManager.Instance.playerName = PlayerPrefs.GetString("SavedSlot"+slotOrder+"_Name");
+        StartCoroutine(WaitTransitionScene("DemoScene"));
     }
     
     IEnumerator WaitTransitionScene(string name)

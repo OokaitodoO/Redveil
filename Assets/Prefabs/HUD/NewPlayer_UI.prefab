@@ -87,7 +87,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -788, y: -426}
+  m_AnchoredPosition: {x: -860, y: -450}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &7554055703933990526
@@ -102,8 +102,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 94243a75194a238489f3e54a6e02abdc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  potionBar: {fileID: 5603749260526660699}
-  easePotionBar: {fileID: 0}
+  potionBar: {fileID: 1460823773784146472}
+  easePotionBar: {fileID: 5603749260526660699}
   lerpSpeed: 0.05
 --- !u!1 &882535459298130201
 GameObject:

@@ -44,7 +44,7 @@ public class ControlFollowCam : MonoBehaviour
 
     public async void Aim()
     {
-        await Aiming();
+        //await Aiming();
     }
 
     public async Task Aiming()

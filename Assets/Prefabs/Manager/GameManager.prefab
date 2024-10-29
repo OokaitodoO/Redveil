@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 847925355420904896}
   - component: {fileID: 3366535700929374791}
   - component: {fileID: 648739846587982713}
+  - component: {fileID: 8456768507028538894}
   m_Layer: 0
   m_Name: GameManager
   m_TagString: Untagged
@@ -45,9 +46,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 04dbbf90e6b0eb844bab99e79f38bb61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  CurrentLevelTime: 0
-  CurrentLevel: 0
-  gameplayScene: {fileID: 0}
+  time: 0
+  deathCount: 0
+  playerName: 
+  lockCursor: 0
+  saveSlotOrder: 0
 --- !u!114 &648739846587982713
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -66,3 +69,16 @@ MonoBehaviour:
   environmentLayer:
     serializedVersion: 2
     m_Bits: 1152
+--- !u!114 &8456768507028538894
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3907910714652684028}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: db1af78b10838d143aefd5a2d20c9a88, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  dataObject: {fileID: 11400000, guid: a5df2aa3fa65a4f41918986428d150f5, type: 2}

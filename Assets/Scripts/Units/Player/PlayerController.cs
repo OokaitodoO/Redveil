@@ -773,10 +773,12 @@ public class PlayerController : PlayerStats
                             case PlayerWeapons.Sword:
                                 OnSwordAttack?.Invoke();
                                 bossPart.TakeDamage(_stats.swordLightAtkDamage);
+                                ReloadCount(1);
                                 break;
                             case PlayerWeapons.Axe:
                                 OnAxeAttack?.Invoke();
                                 bossPart.TakeDamage(_stats.axeLightAtkDamage);
+                                ReloadCount(3);
                                 break;
                             default:
                                 break;
@@ -885,14 +887,15 @@ public class PlayerController : PlayerStats
             if (CurrentMagazine < 8)
             {
                 CurrentMagazine += 1;
-                _reloadCount = 0;
+                _reloadCount -= 6;
                 var audioController = GetComponent<PlayerAudioControler>();
                 audioController.GetAmmo();
             }
         }
+        Debug.Log($"Reloadcharge : {_reloadCount}");
+
     }
     
-
     #endregion
     #endregion
 
