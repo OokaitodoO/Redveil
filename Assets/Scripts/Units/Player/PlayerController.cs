@@ -351,7 +351,7 @@ public class PlayerController : PlayerStats
                     if (_isGrounded && !playerAnimator.GetBool("isHealing") && !playerAnimator.GetBool("isDashing") &&
                         !playerAnimator.GetBool("HoldGun"))
                     {
-                        rb.velocity = Vector3.zero;
+                        rb.linearVelocity = Vector3.zero;
                         switch (currentWeapon)
                         {
                             case PlayerWeapons.Sword:
@@ -420,7 +420,7 @@ public class PlayerController : PlayerStats
         _isGrounded = Physics.CheckBox(_groundCheck.transform.position, new Vector3(0.5f, 0.25f, 0.5f), Quaternion.identity, _stats.groundLayer);
         playerAnimator.SetBool("isGrounded", _isGrounded);
         //When player falling
-        if (rb.velocity.y < 0 && !_isGrounded)
+        if (rb.linearVelocity.y < 0 && !_isGrounded)
         {
             // playerAnimator.SetBool(animation_Falling, true); old animation
             _animationController.Falling();
@@ -546,7 +546,7 @@ public class PlayerController : PlayerStats
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             
-            rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            rb.linearVelocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
             isWalking = true;
         }
         else if (direction.magnitude < 0.1f && _isGrounded)
@@ -558,7 +558,7 @@ public class PlayerController : PlayerStats
         //Add ground friction
         if (_isGrounded)
         {
-            rb.drag = _groundDrag;
+            rb.linearDamping = _groundDrag;
             
             //Dashing
             if (_stats.actionRolling.action.triggered)
@@ -568,7 +568,7 @@ public class PlayerController : PlayerStats
         }
         else
         {
-            rb.drag = 0f;
+            rb.linearDamping = 0f;
         }
     }
     
@@ -583,7 +583,7 @@ public class PlayerController : PlayerStats
 
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
             dashDir = moveDir;
-            rb.velocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
+            rb.linearVelocity += moveDir.normalized * (_moveSpeed * Time.deltaTime);
             
         }
        
@@ -591,7 +591,7 @@ public class PlayerController : PlayerStats
         //Add ground friction
         if (_isGrounded)
         {
-            rb.drag = _groundDrag;
+            rb.linearDamping = _groundDrag;
             
             //Dashing
             if (_stats.actionRolling.action.triggered)
@@ -602,7 +602,7 @@ public class PlayerController : PlayerStats
         }
         else
         {
-            rb.drag = 0f;
+            rb.linearDamping = 0f;
         }
         
         Vector3 _direction = _cameraTargetLocking.GetComponent<CameraTargetLockingController>().Target.position - this.transform.position;
@@ -618,7 +618,7 @@ public class PlayerController : PlayerStats
         if (direction.magnitude >= 0.1f && _isGrounded)
         {
             Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
-            rb.velocity += moveDir.normalized * (_moveSpeed/2 * Time.deltaTime);
+            rb.linearVelocity += moveDir.normalized * (_moveSpeed/2 * Time.deltaTime);
             Quaternion rotation = Quaternion.Euler(0, mainCam.transform.eulerAngles.y, 0);
             transform.rotation = Quaternion.Lerp(transform.rotation, rotation, _stats.turnSmoothTime);
         }

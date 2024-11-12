@@ -190,7 +190,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         
         //Reset physics
         var rb = GetComponent<Rigidbody>();
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         
         //Reset position
         var resetTransform = GetComponent<Reset>();
@@ -243,7 +243,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         
         //Reset physics
         var rb = GetComponent<Rigidbody>();
-        rb.velocity = Vector3.zero;
+        rb.linearVelocity = Vector3.zero;
         
         //Reset transform
         // transform.position = _originTransform.position;
