@@ -19,7 +19,7 @@ public class PlayerFallCheck : MonoBehaviour
       if (other.gameObject.CompareTag("Player"))
       {
          Debug.Log($"Hit with player");
-         if (other.gameObject.TryGetComponent(out PlayerController player))
+         if (other.gameObject.TryGetComponent(out PlayerMovementController player))
          {
             //player.Respawn();
          }
@@ -31,7 +31,7 @@ public class PlayerFallCheck : MonoBehaviour
       if (other.gameObject.CompareTag("Player"))
       {
          Debug.Log($"Hit with player");
-         if (other.gameObject.TryGetComponent(out PlayerController player))
+         if (other.gameObject.TryGetComponent(out PlayerMovementController player))
          {
             //player.Respawn();
          }

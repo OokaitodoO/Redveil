@@ -2,7 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
-using Cinemachine;
+using Unity.Cinemachine;
 using Unity.VisualScripting;
 using UnityEditor;
 using UnityEngine;
@@ -13,7 +13,7 @@ using UnityEngine.UI;
 
 public class CameraTargetLockingController : MonoBehaviour
 {
-    [FormerlySerializedAs("player")] 
+    /*[FormerlySerializedAs("player")] 
     [SerializeField] 
     private GameObject playerObj;
     public bool isLocking;
@@ -349,7 +349,7 @@ public class CameraTargetLockingController : MonoBehaviour
         {
             player.moveState = PlayerMoveState.NorMove;
         }
-    }
+    }*/
 }
 
 

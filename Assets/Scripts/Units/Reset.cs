@@ -35,8 +35,8 @@ public class Reset : MonoBehaviour
 
     private void ResetPlayer()
     {
-        PlayerController player = GetComponent<PlayerController>();
-        player.Reset();
+        PlayerMovementController playerMovement = GetComponent<PlayerMovementController>();
+        // playerMovement.Reset();
     }
 
     private void ResetBoss()

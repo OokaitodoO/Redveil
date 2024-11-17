@@ -1,13 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Cinemachine;
+using Unity.Cinemachine;
 using UnityEngine;
 
-[RequireComponent(typeof(CinemachineVirtualCamera))]
 public class CameraShakeController : MonoBehaviour
 {
-    [SerializeField]private CinemachineVirtualCamera _vCam;
+    /*[SerializeField]private CinemachineVirtualCamera _vCam;
     [SerializeField]private CinemachineBasicMultiChannelPerlin _noise;
 
     private void Awake()
@@ -61,5 +60,5 @@ public class CameraShakeController : MonoBehaviour
     {
         _noise.m_AmplitudeGain = 0;
         _noise.m_FrequencyGain = 1;
-    }
+    }*/
 }

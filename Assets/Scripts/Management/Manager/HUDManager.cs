@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 public class HUDManager : MonoBehaviour
 {
-    [Header("Time recorder")]
+    /*[Header("Time recorder")]
     public TMP_Text showTimeRecorded;
     public TriggerStartBossFight _trigger;
     private int _seconds;
@@ -80,5 +80,5 @@ public class HUDManager : MonoBehaviour
                 _textMagazine.SetText($"No ammo");
             }    
         }
-    }
+    }*/
 }

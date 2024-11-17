@@ -9,9 +9,9 @@ using UnityEngine.UI;
 
 public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
 {
-    [SerializeField] protected PlayerStatsPreset _stats;
+    [SerializeField] protected PlayerStatus _stats;
 
-    public PlayerStatsPreset stats
+    public PlayerStatus stats
     {
         get
         {
@@ -208,7 +208,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         if (ableTakeDamage)
         {
             CurrentHealth -= damage;
-            CameraShaker.ShakeCamera(intensity, shakingTime);
+            // CameraShaker.ShakeCamera(intensity, shakingTime);
         }
     }
 

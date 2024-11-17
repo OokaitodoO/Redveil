@@ -1,12 +1,12 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Cinemachine;
+using Unity.Cinemachine;
 using UnityEngine;
 
 public class CameraNormal : MonoBehaviour
 {
-    private CinemachineVirtualCamera _vCam;
+    /*private CinemachineVirtualCamera _vCam;
     public PlayerController player;
 
     [Range(60, 100)] 
@@ -56,5 +56,5 @@ public class CameraNormal : MonoBehaviour
         }
 
         _vCam.m_Lens.FieldOfView = _currentFOV;
-    }
+    }*/
 }

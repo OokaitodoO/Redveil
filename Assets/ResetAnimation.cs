@@ -7,7 +7,7 @@ public class ResetAnimation : StateMachineBehaviour
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
     override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
     {
-        //Set player
+        /*//Set player
         var player = FindObjectOfType<PlayerController>();
         player.CurrentAxeAtkState = 0;
         player.CurrentSwordAtkState = 0;
@@ -16,7 +16,7 @@ public class ResetAnimation : StateMachineBehaviour
         
         //Set animator variable
         animator.SetBool("isHealing", false);
-        animator.SetBool("HoldGun", false);
+        animator.SetBool("HoldGun", false);*/
     }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks

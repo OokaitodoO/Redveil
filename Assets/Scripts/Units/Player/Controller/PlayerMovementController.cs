@@ -2,9 +2,9 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Numerics;
-using Cinemachine;
+using Unity.Cinemachine;
 using TMPro;
-using Unity.VisualScripting;
+using UnityEditor.Rendering;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -15,10 +15,9 @@ using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
-[RequireComponent(typeof(PlayerUpdateAnimation))]
-public class PlayerController : PlayerStats
+public class PlayerMovementController : MonoBehaviour
 {
-    [Header("CameraRef")]
+    /*[Header("CameraRef")]
     public CinemachineVirtualCamera norCamera;
     private CameraShakeController _cameraShake;
     [SerializeField] private Camera mainCam;
@@ -965,5 +964,82 @@ public class PlayerController : PlayerStats
     private void OnDrawGizmos()
     {
         Gizmos.DrawWireSphere(_attackPoint.transform.position, _meleeRange);
+    }*/
+
+    [Header("Model")] 
+    public PlayerMovementModel movementModel;
+    public PlayerInputModel input;
+
+    [Header("Animator")] 
+    private Animator _animator;
+
+    [Header("Ground check")] 
+    public Transform groundCheck;
+    public float distance;
+    public LayerMask groundLayer;
+    [SerializeField]private bool _isGrounded;
+
+    [Header("Physics")] 
+    private Rigidbody _rb;
+    
+
+    private void Start()
+    {
+        //initial
+        _rb = GetComponent<Rigidbody>();
+        _animator = GetComponent<Animator>();
+        
+        movementModel.ChangeSpeed(movementModel.walkingSpeed);
+    }
+
+    private void Update()
+    {
+        Vector2 rawInput = input.actionMoveControl.action.ReadValue<Vector2>();
+        Vector3 direction = new Vector3(rawInput.x, 0, rawInput.y).normalized;
+        
+        //If on the ground
+        if (_isGrounded)
+        {
+            if (input.actionJumping.action.WasPressedThisFrame())
+            {
+                movementModel.Jump(_rb, transform);
+            }
+
+            if (rawInput.magnitude >= 0.1)
+            {
+                if (input.actionRunning.action.IsInProgress())
+                {
+                    movementModel.ChangeSpeed(movementModel.runningSpeed);
+                    movementModel.CharacterRun(direction, Camera.main.transform, transform, _rb);
+                }
+                else
+                {
+                    movementModel.ChangeSpeed(movementModel.walkingSpeed);
+                    movementModel.CharacterWalk(direction, Camera.main.transform, transform);
+                }
+            }
+            
+            _animator.SetFloat("Y", _rb.linearVelocity.magnitude / movementModel.maxRunVelocity);
+        }
+    }
+
+    private void FixedUpdate()
+    {
+        _isGrounded = GroundCheck(groundCheck);
+        _animator.SetBool("isGrounded", _isGrounded);
+    }
+
+    private bool GroundCheck(Transform groundCheckTransform)
+    {
+        Ray groundRay = new Ray(groundCheckTransform.position, Vector3.down);
+        Debug.DrawRay(groundCheckTransform.position, Vector3.down*distance);
+        if (Physics.Raycast(groundRay, distance, groundLayer))
+        {
+            return true;
+        }
+        else
+        {
+            return false;
+        }
     }
 }

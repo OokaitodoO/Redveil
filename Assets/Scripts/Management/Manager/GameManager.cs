@@ -22,7 +22,7 @@ public class GameManager : Singleton<GameManager>
     public string playerName;
 
     private HUDManager _hudManager;
-    private PlayerController _player;
+    private PlayerMovementController _playerMovement;
 
 
     [Tooltip("Use to lock cursor state")]
@@ -73,10 +73,10 @@ public class GameManager : Singleton<GameManager>
             {
                 _hudManager = FindObjectOfType<HUDManager>();
             }
-            if (!_player)
+            if (!_playerMovement)
             {
-                _player = (PlayerController)FindObjectOfType(typeof(PlayerController));
-                if (!_player)
+                _playerMovement = (PlayerMovementController)FindObjectOfType(typeof(PlayerMovementController));
+                if (!_playerMovement)
                 {
                     return;
                 }
@@ -122,10 +122,10 @@ public class GameManager : Singleton<GameManager>
         if (!_hudManager)
             _hudManager = FindObjectOfType<HUDManager>();
 
-        if (!_player)
+        if (!_playerMovement)
         {
-            _player = (PlayerController)FindObjectOfType(typeof(PlayerController));
-            if (!_player)
+            _playerMovement = (PlayerMovementController)FindObjectOfType(typeof(PlayerMovementController));
+            if (!_playerMovement)
             {
                 return;
             }
@@ -189,7 +189,7 @@ public class GameManager : Singleton<GameManager>
         
         //Get hud manager (time recorded)
         if (!_hudManager) return;
-        time = _hudManager.time;
+        // time = _hudManager.time;
     }
 
     public void ResetPlay()

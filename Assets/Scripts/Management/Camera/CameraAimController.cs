@@ -1,6 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
-using Cinemachine;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.InputSystem;
@@ -9,7 +9,7 @@ using UnityEngine.UI;
 
 public class CameraAimController : MonoBehaviour
 {
-    [Header("Another camera")]
+    /*[Header("Another camera")]
     public CameraTargetLockingController cameraTargetLockingController;
     public Animator cameraState;
 
@@ -118,5 +118,5 @@ public class CameraAimController : MonoBehaviour
     {
         _vCamera.Priority = 15;
         IsAiming = true;
-    }
+    }*/
 }

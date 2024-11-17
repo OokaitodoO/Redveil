@@ -8,19 +8,19 @@ public class WeaponUpdateAnimation : MonoBehaviour
     public Animator weaponAnimator;
     private string isSwordAnim = "isSword";
 
-    private PlayerController _player;
+    private PlayerMovementController _playerMovement;
     // Start is called before the first frame update
     void Start()
     {
-        if (!_player)
-            _player = GetComponent<PlayerController>();
+        if (!_playerMovement)
+            _playerMovement = GetComponent<PlayerMovementController>();
         
     }
 
     // Update is called once per frame
     void Update()
     {
-        switch (_player.Weapon)
+        /*switch (_playerMovement.Weapon)
         {
             case PlayerWeapons.Sword:
                 weaponAnimator.SetBool(isSwordAnim, true);
@@ -28,6 +28,6 @@ public class WeaponUpdateAnimation : MonoBehaviour
             case PlayerWeapons.Axe:
                 weaponAnimator.SetBool(isSwordAnim, false);
                 break;
-        }
+        }*/
     }
 }

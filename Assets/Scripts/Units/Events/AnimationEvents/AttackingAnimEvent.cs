@@ -7,7 +7,7 @@ using UnityEngine;
 
 public class AttackingAnimEvent : MonoBehaviour
 {
-    [SerializeField][Tooltip("Attach all attack point transform")]
+    /*[SerializeField][Tooltip("Attach all attack point transform")]
     private Transform[] attackPoints;
     [SerializeField][Tooltip("Select opponents layer")]
     private LayerMask opponentLayer;
@@ -287,5 +287,5 @@ public class AttackingAnimEvent : MonoBehaviour
             Gizmos.DrawWireSphere(boss.position, 8);
         }
             
-    }
+    }*/
 }

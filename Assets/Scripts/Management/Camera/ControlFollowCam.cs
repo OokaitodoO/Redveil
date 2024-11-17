@@ -1,5 +1,5 @@
 using System.Threading.Tasks;
-using Cinemachine;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Serialization;
 
@@ -34,39 +34,26 @@ public class ControlFollowCam : MonoBehaviour
         }
     }
 
-    public async void Recentre()
+    /*public async void Recentre()
     {
         _isRecentering = true;
         _enemyTransform = cv.LookAt;
         await Recentering();
         _enemyTransform = cv.LookAt;
-    }
+    }*/
 
     public async void Aim()
     {
         //await Aiming();
     }
-
-    public async Task Aiming()
-    {
-        while (true)
-        {
-            if (Application.isEditor)
-            {
-                if (CinemachineCore.Instance.IsLive(cvAim))
-                {
-                    
-                }
-            }
-        }
-    }
+    
 
     public void UnRecentre()
     {
         _isRecentering = false;
     }
 
-    public async Task Recentering()
+    /*public async Task Recentering()
     {
         while (_isRecentering)
         {
@@ -87,6 +74,6 @@ public class ControlFollowCam : MonoBehaviour
             
             await Task.Yield();
         }
-    }
+    }*/
     
 }
