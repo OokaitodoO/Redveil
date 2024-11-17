@@ -32,9 +32,8 @@ public class PlayerMovementModel : ScriptableObject
 
         if (rb.linearVelocity.magnitude <= maxWalkVelocity)
         {
-            rb.AddForce(moveDir.normalized * currentSpeed, ForceMode.Force);
+            rb.linearVelocity += moveDir.normalized * (currentSpeed * Time.deltaTime);
         }
-        // rb.linearVelocity += moveDir.normalized * (currentSpeed * Time.deltaTime);
     }
     
     public void CharacterRun(Vector3 direction, Transform mainCam, Transform player, Rigidbody rb)
@@ -47,9 +46,8 @@ public class PlayerMovementModel : ScriptableObject
 
         if (rb.linearVelocity.magnitude <= maxRunVelocity)
         {
-            rb.AddForce(moveDir.normalized * currentSpeed, ForceMode.Force);
+            rb.linearVelocity += moveDir.normalized * (currentSpeed * Time.deltaTime);
         }
-        // rb.linearVelocity += moveDir.normalized * (currentSpeed * Time.deltaTime);
     }
 
     public void Jump(Rigidbody rb, Transform player)

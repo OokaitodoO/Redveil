@@ -16,8 +16,8 @@ MonoBehaviour:
   actionRolling: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionRunning: {fileID: 6693864999006962016, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionJumping: {fileID: -575417549383366452, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
-  actionChangeWeapon: {fileID: 0}
-  actionLightAtk: {fileID: 0}
+  actionChangeWeapon: {fileID: 1382547839320370927, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionLightAtk: {fileID: 8719496396423094130, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
   actionHeavyAtk: {fileID: 0}
   actionHealing: {fileID: 0}
   actionTapAndHold: {fileID: 0}

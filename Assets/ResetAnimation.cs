@@ -5,19 +5,10 @@ using UnityEngine;
 public class ResetAnimation : StateMachineBehaviour
 {
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state
-    override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    {
-        /*//Set player
-        var player = FindObjectOfType<PlayerController>();
-        player.CurrentAxeAtkState = 0;
-        player.CurrentSwordAtkState = 0;
-        player.canAttack = true;
-        player.CancelSlowMoveSpeed();
-        
-        //Set animator variable
-        animator.SetBool("isHealing", false);
-        animator.SetBool("HoldGun", false);*/
-    }
+    // override public void OnStateEnter(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    // {
+    //     
+    // }
 
     // OnStateUpdate is called on each Update frame between OnStateEnter and OnStateExit callbacks
     //override public void OnStateUpdate(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
@@ -26,10 +17,20 @@ public class ResetAnimation : StateMachineBehaviour
     //}
 
     // OnStateExit is called when a transition ends and the state machine finishes evaluating this state
-    //override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
-    //{
-    //    
-    //}
+    override public void OnStateExit(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)
+    {
+        if (stateInfo.IsName("Rolling"))
+        {
+            animator.SetBool("isRolling", false);
+        }
+        else if (stateInfo.IsName("Attack"))
+        {
+            animator.SetBool("isAttacking", false);
+            var player = GameObject.FindWithTag("Player").GetComponent<PlayerAttackingController>();
+            player.EndAttack();
+            Debug.Log($"Exit state");
+        }
+    }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()
     //override public void OnStateMove(Animator animator, AnimatorStateInfo stateInfo, int layerIndex)

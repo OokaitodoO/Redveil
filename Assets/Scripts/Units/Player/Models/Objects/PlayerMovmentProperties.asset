@@ -17,6 +17,6 @@ MonoBehaviour:
   walkingSpeed: 13
   maxRunVelocity: 6
   runningSpeed: 20
-  jumpingForce: 6
+  jumpingForce: 5
   rollingForce: 10
   turnSmoothTime: 0.25

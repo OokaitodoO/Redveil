@@ -1,10 +1,10 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using System.Numerics;
 using Unity.Cinemachine;
 using TMPro;
 using UnityEditor.Rendering;
+using Unity;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -970,25 +970,28 @@ public class PlayerMovementController : MonoBehaviour
     public PlayerMovementModel movementModel;
     public PlayerInputModel input;
 
-    [Header("Animator")] 
+    [Header("Animator")]
     private Animator _animator;
 
     [Header("Ground check")] 
     public Transform groundCheck;
     public float distance;
     public LayerMask groundLayer;
-    [SerializeField]private bool _isGrounded;
+    private bool _isGrounded;
+    private bool _isJumping;
 
     [Header("Physics")] 
+    public bool canMove;
     private Rigidbody _rb;
-    
+
 
     private void Start()
     {
         //initial
         _rb = GetComponent<Rigidbody>();
         _animator = GetComponent<Animator>();
-        
+
+        canMove = true;
         movementModel.ChangeSpeed(movementModel.walkingSpeed);
     }
 
@@ -998,13 +1001,16 @@ public class PlayerMovementController : MonoBehaviour
         Vector3 direction = new Vector3(rawInput.x, 0, rawInput.y).normalized;
         
         //If on the ground
-        if (_isGrounded)
+        if (_isGrounded && canMove)
         {
+            //Jumping
             if (input.actionJumping.action.WasPressedThisFrame())
             {
                 movementModel.Jump(_rb, transform);
+                _isJumping = true;
             }
 
+            //Walking and Running
             if (rawInput.magnitude >= 0.1)
             {
                 if (input.actionRunning.action.IsInProgress())
@@ -1019,7 +1025,15 @@ public class PlayerMovementController : MonoBehaviour
                 }
             }
             
-            _animator.SetFloat("Y", _rb.linearVelocity.magnitude / movementModel.maxRunVelocity);
+            //Rolling
+            if (input.actionRolling.action.WasPressedThisFrame() && !_animator.GetBool("isRolling"))
+            {
+                _animator.SetBool("isRolling", true);
+                _rb.linearVelocity = Vector3.zero;
+                _rb.AddForce(transform.forward * movementModel.rollingForce, ForceMode.Impulse);
+            }
+            //Update animator blend character move speed
+            _animator.SetFloat("Y", _rb.linearVelocity.magnitude);
         }
     }
 
@@ -1035,11 +1049,18 @@ public class PlayerMovementController : MonoBehaviour
         Debug.DrawRay(groundCheckTransform.position, Vector3.down*distance);
         if (Physics.Raycast(groundRay, distance, groundLayer))
         {
+            _isJumping = false;
             return true;
         }
         else
         {
             return false;
         }
+    }
+
+    public void PushCharacter(float force)
+    {
+        _rb.linearVelocity = Vector3.zero;
+        _rb.AddForce(transform.forward * force, ForceMode.Impulse);
     }
 }
