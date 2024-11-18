@@ -5,6 +5,7 @@ using Unity.Cinemachine;
 using TMPro;
 using UnityEditor.Rendering;
 using Unity;
+using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -1013,7 +1014,9 @@ public class PlayerMovementController : MonoBehaviour
             //Walking and Running
             if (rawInput.magnitude >= 0.1)
             {
-                if (input.actionRunning.action.IsInProgress())
+                if (input.actionRunning.action.IsInProgress()&& !_animator.GetBool("isRolling") 
+                                                             && !_animator.GetBool("isAimming")
+                                                             && !_animator.GetBool("isHealing"))
                 {
                     movementModel.ChangeSpeed(movementModel.runningSpeed);
                     movementModel.CharacterRun(direction, Camera.main.transform, transform, _rb);
@@ -1026,7 +1029,9 @@ public class PlayerMovementController : MonoBehaviour
             }
             
             //Rolling
-            if (input.actionRolling.action.WasPressedThisFrame() && !_animator.GetBool("isRolling"))
+            if (input.actionRolling.action.WasPressedThisFrame() && !_animator.GetBool("isRolling") 
+                                                                 && !_animator.GetBool("isAimming")
+                                                                 && !_animator.GetBool("isHealing"))
             {
                 _animator.SetBool("isRolling", true);
                 _rb.linearVelocity = Vector3.zero;
@@ -1034,6 +1039,7 @@ public class PlayerMovementController : MonoBehaviour
             }
             //Update animator blend character move speed
             _animator.SetFloat("Y", _rb.linearVelocity.magnitude);
+            _animator.SetFloat("X", rawInput.x);
         }
     }
 
@@ -1062,5 +1068,11 @@ public class PlayerMovementController : MonoBehaviour
     {
         _rb.linearVelocity = Vector3.zero;
         _rb.AddForce(transform.forward * force, ForceMode.Impulse);
+    }
+
+    public void RotateFollowCamera()
+    {
+        Quaternion rotation = Quaternion.Euler(0, Camera.main.transform.eulerAngles.y, 0);
+        transform.rotation = Quaternion.Lerp(transform.rotation, rotation, movementModel.turnSmoothTime);
     }
 }

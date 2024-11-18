@@ -10,31 +10,19 @@ public class CameraStateController : MonoBehaviour
     private CinemachineStateDrivenCamera cameraDriveState;
     
     [Header("Input")]
-    [SerializeField] private InputActionReference aimingButton;
     [SerializeField] private GameObject aimingUI;
-
-    private string aimingState = "Aiming";
+    
     // Start is called before the first frame update
     void Start()
     {
         cameraState = GetComponent<Animator>();
         cameraDriveState = GetComponent<CinemachineStateDrivenCamera>();
         aimingUI.SetActive(false);
-        cameraState.SetBool(aimingState, false);
+        cameraState.SetBool("aimGun", false);
     }
 
-    // Update is called once per frame
-    void Update()
+    public void ChangeState(string name, bool value)
     {
-        // if (aimingButton.action.inProgress)
-        // {
-        //     cameraState.SetBool(aimingState, true);
-        //     aimingUI.SetActive(true);
-        // }
-        // else
-        // {
-        //     cameraState.SetBool(aimingState, false);
-        //     aimingUI.SetActive(false);
-        // }
+        cameraState.SetBool(name, value);
     }
 }

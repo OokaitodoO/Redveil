@@ -1,7 +1,9 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using Unity.VisualScripting;
 using UnityEngine;
+using UnityEngine.Animations.Rigging;
 using UnityEngine.Serialization;
 
 public class PlayerAttackingController : MonoBehaviour
@@ -21,6 +23,14 @@ public class PlayerAttackingController : MonoBehaviour
     public Animator weaponAnimator;
     public float pushCharacterForce;
     public float timeToResetCombo;
+    public float gunDamage;
+    public float gunShootRange;
+
+    [Header("Camera")] 
+    public CameraStateController cameraStateController;
+
+    [Header("Character rig")] 
+    public MultiAimConstraint MultiAimConstraint;
 
     private enum WeaponType
     {
@@ -31,9 +41,9 @@ public class PlayerAttackingController : MonoBehaviour
     private WeaponType _currentWeapon; 
     
     private Animator _animator;
-    [SerializeField]private int _comboCounter = 0;
+    private int _comboCounter = 0;
     private TimerSO _timer;
-    [SerializeField] private bool _canDamange;
+    private bool _canDamange;
 
     private void Start()
     {
@@ -69,6 +79,7 @@ public class PlayerAttackingController : MonoBehaviour
             }
         }
         
+        //Apply damage
         if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
         {
             switch (_currentWeapon)
@@ -102,6 +113,29 @@ public class PlayerAttackingController : MonoBehaviour
             }
         }
         
+        //Gun shooting
+        if (input.actionAim.action.IsPressed())
+        {
+            //Aim
+            cameraStateController.ChangeState("aimGun", true);
+            _animator.SetBool("isAimming", true);
+            _movement.RotateFollowCamera();
+            MultiAimConstraint.weight = 1;
+            Debug.Log($"is preform");
+            //Shoot
+            if (input.actionShoot.action.WasPressedThisFrame())
+            {
+                GunShooting();
+            }
+        }
+        else if(input.actionAim.action.WasReleasedThisFrame())
+        {
+            //Cancel aim
+            cameraStateController.ChangeState("aimGun", false);
+            _animator.SetBool("isAimming", false);
+            MultiAimConstraint.weight = 0;
+        }
+        
         _timer.UpdateTimer(Time.deltaTime);
         _movement.canMove = !_animator.GetBool("isAttacking");
     }
@@ -123,9 +157,26 @@ public class PlayerAttackingController : MonoBehaviour
         }
     }
 
+    private void GunShooting()
+    {
+        var cameraTransform = Camera.main.transform;
+        RaycastHit hit;
+        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, gunShootRange))
+        {
+            if (hit.transform.GetComponent<IDamagable>() != null)
+            {
+                var monster = hit.transform.GetComponent<IDamagable>();
+                monster.TakeDamage(gunDamage);
+            }
+        }
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(attackPointTransform.position, radius);
+        
+        var cameraTransform = Camera.main.transform;
+        Debug.DrawRay(cameraTransform.position, cameraTransform.forward * gunShootRange, Color.red);
     }
 
     private void ResetCombo()
@@ -144,9 +195,13 @@ public class PlayerAttackingController : MonoBehaviour
         }
     }
 
+#if UNITY_EDITOR
     private void OnGUI()
     {
         GUI.Label(new Rect(10, 10, 500, 20), $"Nor time : {_animator.GetCurrentAnimatorStateInfo(0).normalizedTime}");
         GUI.Label(new Rect(10, 40, 500, 20), $"Nor time : {_animator.GetCurrentAnimatorStateInfo(0).IsName("Attack")}");
     }
+
+#endif
+    
 }

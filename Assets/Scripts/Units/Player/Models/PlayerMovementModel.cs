@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Serialization;
 
-[CreateAssetMenu(fileName = "PlayerMovementProperties", menuName = "Scriptable Objects/PlayerMovementProperties")]
+[CreateAssetMenu(fileName = "PlayerMovementProperties", menuName = "Scriptable Objects/Player/PlayerMovementProperties")]
 public class PlayerMovementModel : ScriptableObject
 {
     public float currentSpeed { get; private set; }
@@ -54,5 +54,6 @@ public class PlayerMovementModel : ScriptableObject
     {
         rb.AddForce(player.up * jumpingForce, ForceMode.Impulse);
     }
+    
 
 }

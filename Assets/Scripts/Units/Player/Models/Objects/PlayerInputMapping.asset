@@ -21,4 +21,5 @@ MonoBehaviour:
   actionHeavyAtk: {fileID: 0}
   actionHealing: {fileID: 0}
   actionTapAndHold: {fileID: 0}
-  actionShoot: {fileID: 0}
+  actionShoot: {fileID: -3932458465645476672, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionAim: {fileID: -2090807155242524375, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}

@@ -28,7 +28,12 @@ public class ResetAnimation : StateMachineBehaviour
             animator.SetBool("isAttacking", false);
             var player = GameObject.FindWithTag("Player").GetComponent<PlayerAttackingController>();
             player.EndAttack();
-            Debug.Log($"Exit state");
+        }
+        else if (stateInfo.IsName("Healing"))
+        {
+            animator.SetBool("isHealing", false);
+            var player = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>();
+            player.HealHP();
         }
     }
 

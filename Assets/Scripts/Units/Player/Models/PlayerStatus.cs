@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.Serialization;
 
 [CreateAssetMenu(fileName = "PlayerSettingPreset",
-    menuName = "Scriptable Objects/PlayerSettingPreset",
+    menuName = "Scriptable Objects/Player/PlayerSettingPreset",
     order = 0)]
 public class PlayerStatus : ScriptableObject
 {
