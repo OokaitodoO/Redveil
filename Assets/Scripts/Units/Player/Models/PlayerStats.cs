@@ -109,7 +109,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         isAlive = true;
         healingPotion = _stats.healingPotion;
         currentWeapon = PlayerWeapons.Sword;
-        CurrentMagazine = _stats.MAXMAGAZINE;
+        // CurrentMagazine = _stats.MAXMAGAZINE;
         ableTakeDamage = true;
 
         _originTransform = this.transform;
@@ -253,7 +253,7 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         CurrentHealth = _stats.MAXHEALTH;
         CurrentStamina = _stats.MAXSTAMINA;
         healingPotion = _stats.healingPotion;
-        CurrentMagazine = _stats.MAXMAGAZINE;
+        // CurrentMagazine = _stats.MAXMAGAZINE;
         
         //Reset state
         moveState = PlayerMoveState.NorMove;
@@ -285,5 +285,6 @@ public class PlayerStats : Observers, IApplyDamage, IStatusUI, IReset
         }
     }
 #endif
+
     
 }

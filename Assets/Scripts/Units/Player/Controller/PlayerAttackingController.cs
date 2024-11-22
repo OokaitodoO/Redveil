@@ -13,6 +13,7 @@ public class PlayerAttackingController : MonoBehaviour
     public List<AttackingData> swordCombo;
     public List<AttackingData> axeCombo;
     private PlayerMovementController _movement;
+    private PlayerStaminaController _staminaController;
     private int _comboCount;
     
     [Header("Hitbox")] 
@@ -23,14 +24,7 @@ public class PlayerAttackingController : MonoBehaviour
     public Animator weaponAnimator;
     public float pushCharacterForce;
     public float timeToResetCombo;
-    public float gunDamage;
-    public float gunShootRange;
-
-    [Header("Camera")] 
-    public CameraStateController cameraStateController;
-
-    [Header("Character rig")] 
-    public MultiAimConstraint MultiAimConstraint;
+    
 
     private enum WeaponType
     {
@@ -49,6 +43,7 @@ public class PlayerAttackingController : MonoBehaviour
     {
         _animator = GetComponent<Animator>();
         _movement = GetComponent<PlayerMovementController>();
+        _staminaController = GetComponent<PlayerStaminaController>();
         
         weaponAnimator.SetBool("isSword", true);
         _currentWeapon = WeaponType.Sword;
@@ -63,20 +58,36 @@ public class PlayerAttackingController : MonoBehaviour
     private void Update()
     {
         //Perform attack
-        if (input.actionLightAtk.action.WasPressedThisFrame() && !_animator.GetBool("isAttacking"))
+        if (input.actionLightAtk.action.WasPressedThisFrame() && !_animator.GetBool("isAttacking")
+                                                              && !_animator.GetBool("isAiming")
+                                                              && _animator.GetBool("isGrounded")
+                                                              && !_animator.GetBool("isHealing"))
         {
-            _timer.StopTime();
-            _animator.SetBool("isAttacking", true);
-            _movement.PushCharacter(pushCharacterForce);
-            switch (_currentWeapon)
-            {
-                case WeaponType.Sword:
-                    _animator.runtimeAnimatorController = swordCombo[_comboCounter].animation;
-                    break;
-                case WeaponType.Axe:
-                    _animator.runtimeAnimatorController = axeCombo[_comboCounter].animation;
-                    break;
-            }
+                //Start timer to check out of combo yet?
+                _timer.StopTime();
+                _animator.SetBool("isAttacking", true);
+                _movement.PushCharacter(pushCharacterForce);
+                switch (_currentWeapon)
+                {
+                    case WeaponType.Sword:
+                        if (_staminaController.GetModel().CheckStaminaEnough(swordCombo[_comboCounter].staminaUsed))
+                        {
+                            //Set animation
+                            _animator.runtimeAnimatorController = swordCombo[_comboCounter].animation;
+                            //Decrease stamina
+                            _staminaController.DecreaseStamina(swordCombo[_comboCounter].staminaUsed);
+                        }
+                        break;
+                    case WeaponType.Axe:
+                        if (_staminaController.GetModel().CheckStaminaEnough(axeCombo[_comboCounter].staminaUsed))
+                        {
+                            //Set animation
+                            _animator.runtimeAnimatorController = axeCombo[_comboCounter].animation;
+                            //Decrease stamina
+                            _staminaController.DecreaseStamina(axeCombo[_comboCounter].staminaUsed);
+                        }
+                        break;
+                }
         }
         
         //Apply damage
@@ -94,7 +105,9 @@ public class PlayerAttackingController : MonoBehaviour
         }
         
         //Change weapon
-        if (input.actionChangeWeapon.action.WasPressedThisFrame())
+        if (input.actionChangeWeapon.action.WasPressedThisFrame() && !_animator.GetBool("isAiming")
+                                                                  && !_animator.GetBool("isHealing")
+                                                                  && !_animator.GetBool("isAttacking"))
         {
             _timer.StopTime();
             _comboCounter = 0;
@@ -113,28 +126,7 @@ public class PlayerAttackingController : MonoBehaviour
             }
         }
         
-        //Gun shooting
-        if (input.actionAim.action.IsPressed())
-        {
-            //Aim
-            cameraStateController.ChangeState("aimGun", true);
-            _animator.SetBool("isAimming", true);
-            _movement.RotateFollowCamera();
-            MultiAimConstraint.weight = 1;
-            Debug.Log($"is preform");
-            //Shoot
-            if (input.actionShoot.action.WasPressedThisFrame())
-            {
-                GunShooting();
-            }
-        }
-        else if(input.actionAim.action.WasReleasedThisFrame())
-        {
-            //Cancel aim
-            cameraStateController.ChangeState("aimGun", false);
-            _animator.SetBool("isAimming", false);
-            MultiAimConstraint.weight = 0;
-        }
+        
         
         _timer.UpdateTimer(Time.deltaTime);
         _movement.canMove = !_animator.GetBool("isAttacking");
@@ -144,12 +136,15 @@ public class PlayerAttackingController : MonoBehaviour
     {
         if (_animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= timeToDamage)
         {
-            var enemies = Physics.OverlapSphere(attackPointTransform.position, radius);
-            foreach (var enemy in enemies)
+            var objs = Physics.OverlapSphere(attackPointTransform.position, radius);
+            foreach (var obj in objs)
             {
-                if (enemy.GetComponent<IDamagable>() != null && _canDamange)
+                if (obj.GetComponent<IDamagable>() != null && _canDamange)
                 {
-                    enemy.GetComponent<IDamagable>().TakeDamage(damage);
+                    if (!obj.CompareTag("Player"))
+                    {
+                        obj.GetComponent<IDamagable>().TakeDamage(damage);
+                    }
                     _canDamange = false;
                 }
             } 
@@ -157,26 +152,11 @@ public class PlayerAttackingController : MonoBehaviour
         }
     }
 
-    private void GunShooting()
-    {
-        var cameraTransform = Camera.main.transform;
-        RaycastHit hit;
-        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, gunShootRange))
-        {
-            if (hit.transform.GetComponent<IDamagable>() != null)
-            {
-                var monster = hit.transform.GetComponent<IDamagable>();
-                monster.TakeDamage(gunDamage);
-            }
-        }
-    }
+    
 
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(attackPointTransform.position, radius);
-        
-        var cameraTransform = Camera.main.transform;
-        Debug.DrawRay(cameraTransform.position, cameraTransform.forward * gunShootRange, Color.red);
     }
 
     private void ResetCombo()

@@ -1,11 +1,16 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerStamina", menuName = "Scriptable Objects/Player/PlayerStamina")]
-public class PlayerStamina : ScriptableObject
+public class PlayerStaminaModel : ScriptableObject
 {
     public float MAXSTAMINA;
     public float currentStamina;
     public float regenRate;
+
+    public void Init()
+    {
+        currentStamina = MAXSTAMINA;
+    }
 
     public void UpdateStamina(float deltaTime)
     {
@@ -27,4 +32,19 @@ public class PlayerStamina : ScriptableObject
             currentStamina -= value;
         }
     }
+
+    public void DecreaseStamina(float value, float deltaTime)
+    {
+        var possibleSP = currentStamina - value;
+        if (possibleSP > 0)
+        {
+            currentStamina -= value * deltaTime;
+        }
+    }
+
+    public bool CheckStaminaEnough(float used)
+    {
+        return currentStamina >= used;
+    }
+    
 }

@@ -9,9 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cdd1b7c6def2d164bb153431a73b4df2, type: 3}
+  m_Script: {fileID: 11500000, guid: 23a0b8a9782126744bdb4ee39c4e1058, type: 3}
   m_Name: PlayerStamina
   m_EditorClassIdentifier: 
-  MAXSTAMINA: 0
-  currentStamina: 0
-  regenRate: 0
+  MAXSTAMINA: 100
+  currentStamina: 67.23009
+  regenRate: 2.8

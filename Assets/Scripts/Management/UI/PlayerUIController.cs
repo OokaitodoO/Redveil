@@ -18,6 +18,5 @@ public class PlayerUIController : MonoBehaviour
 
         healthBar.Init(_player);
         staminaBar.Init(_player);
-        potion.Init(_player);
     }
 }

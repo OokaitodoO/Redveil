@@ -1,0 +1,106 @@
+using System;
+using TMPro;
+using UnityEngine;
+using UnityEngine.Animations.Rigging;
+
+public class PlayerGunController : MonoBehaviour
+{
+    [Header("Model")] 
+    public PlayerInputModel input;
+
+    [Header("View")]
+    public TextMeshProUGUI ammoText;
+    
+    [Header("Camera")] 
+    public CameraStateController cameraStateController;
+    
+    [Header("Properties")]
+    public float gunDamage;
+    public float gunShootRange;
+    public int MAXAMMO;
+    public int ammo;
+    
+    [Header("Character rig")] 
+    public MultiAimConstraint MultiAimConstraint;
+
+    private Animator _animator;
+    private PlayerMovementController _movement;
+
+    private void Start()
+    {
+        _animator = GetComponent<Animator>();
+        _movement = GetComponent<PlayerMovementController>();
+
+        //Init ammo
+        ammo = MAXAMMO;
+        ammoText.SetText(ammo.ToString());
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        //Gun shooting
+        if (input.actionAim.action.IsPressed() && !_animator.GetBool("isHealing"))
+        {
+            //Aim
+            cameraStateController.ChangeState("aimGun", true);
+            _animator.SetBool("isAiming", true);
+            _movement.RotateFollowCamera();
+            MultiAimConstraint.weight = 1;
+            //Shoot
+            if (input.actionShoot.action.WasPressedThisFrame())
+            {
+                //Perform
+                if (ammo > 0)
+                {
+                    GunShooting();
+                }
+                //Decrease ammo
+                DecreaseAmmo();
+            }
+        }
+        else if(input.actionAim.action.WasReleasedThisFrame())
+        {
+            //Cancel aim
+            cameraStateController.ChangeState("aimGun", false);
+            _animator.SetBool("isAiming", false);
+            MultiAimConstraint.weight = 0;
+        }
+    }
+    
+    private void GunShooting()
+    {
+        var cameraTransform = Camera.main.transform;
+        RaycastHit hit;
+        //Cast ray to obj
+        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, gunShootRange))
+        {
+            var go = hit.transform.gameObject;
+            if (go.GetComponent<IDamagable>() != null)
+            {
+                var goDamage = go.GetComponent<IDamagable>();
+                goDamage.TakeDamage(gunDamage);
+            }
+        }
+    }
+
+    private void ReloadAmmo()
+    {
+        //Reload ammo logic
+    }
+
+    private void DecreaseAmmo()
+    {
+        if (ammo > 0)
+        {
+            ammo--;
+        }
+        ammoText.SetText(ammo.ToString());
+    }
+
+    private void OnDrawGizmosSelected()
+    {
+        var cameraTransform = Camera.main.transform;
+        Debug.DrawRay(cameraTransform.position, cameraTransform.forward * gunShootRange, Color.red);
+    }
+}

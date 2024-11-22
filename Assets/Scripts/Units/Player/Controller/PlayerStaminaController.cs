@@ -1,18 +1,37 @@
+using System;
 using UnityEngine;
 
-public class PlayerStaminaController : MonoBehaviour
+public class PlayerStaminaController : ViewRegister
 {
     [Header("Models")] 
-    public PlayerStamina model;
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    public PlayerStaminaModel model;
+
+    private void Awake()
     {
-        
+        model.Init();
     }
 
-    // Update is called once per frame
-    void Update()
+    private void Update()
     {
+        model.UpdateStamina(Time.deltaTime);
+        NotifyObserver();
+    } 
         
+
+    public PlayerStaminaModel GetModel()
+    {
+        return model;
+    }
+
+    public void DecreaseStamina(float value)
+    {
+        model.DecreaseStamina(value);
+        NotifyObserver();
+    }
+    
+    public void DecreaseStamina(float value,float deltaTime)
+    {
+        model.DecreaseStamina(value, deltaTime);
+        NotifyObserver();
     }
 }

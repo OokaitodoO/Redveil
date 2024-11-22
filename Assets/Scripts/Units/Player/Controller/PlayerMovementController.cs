@@ -970,6 +970,7 @@ public class PlayerMovementController : MonoBehaviour
     [Header("Model")] 
     public PlayerMovementModel movementModel;
     public PlayerInputModel input;
+    private PlayerStaminaController _staminaController;
 
     [Header("Animator")]
     private Animator _animator;
@@ -985,14 +986,22 @@ public class PlayerMovementController : MonoBehaviour
     public bool canMove;
     private Rigidbody _rb;
 
+    [Header("Stamina used")]
+    public float runningStaminaUsed = 1.3f;
+    private bool _canRunning;
+    private float _delayRunningTime = 2.3f;
+    public float jumpStaminaUsed = 10f;
+    public float rollingStaminaUsed = 20f;
 
     private void Start()
     {
         //initial
         _rb = GetComponent<Rigidbody>();
         _animator = GetComponent<Animator>();
+        _staminaController = GetComponent<PlayerStaminaController>();
 
         canMove = true;
+        _canRunning = true;
         movementModel.ChangeSpeed(movementModel.walkingSpeed);
     }
 
@@ -1005,21 +1014,38 @@ public class PlayerMovementController : MonoBehaviour
         if (_isGrounded && canMove)
         {
             //Jumping
-            if (input.actionJumping.action.WasPressedThisFrame())
+            if (input.actionJumping.action.WasPressedThisFrame() && !_animator.GetBool("isRolling")
+                                                                 && !_animator.GetBool("isHealing"))
             {
-                movementModel.Jump(_rb, transform);
-                _isJumping = true;
+                if (_staminaController.GetModel().CheckStaminaEnough(jumpStaminaUsed))
+                {
+                    movementModel.Jump(_rb, transform);
+                    _isJumping = true;
+                    //Decrease stamina
+                    _staminaController.DecreaseStamina(jumpStaminaUsed);
+                }
             }
 
             //Walking and Running
             if (rawInput.magnitude >= 0.1)
             {
-                if (input.actionRunning.action.IsInProgress()&& !_animator.GetBool("isRolling") 
-                                                             && !_animator.GetBool("isAimming")
-                                                             && !_animator.GetBool("isHealing"))
+                if (input.actionRunning.action.IsInProgress() && _canRunning
+                                                              && !_animator.GetBool("isRolling") 
+                                                              && !_animator.GetBool("isHealing")
+                                                              && !_animator.GetBool("isAiming"))
                 {
-                    movementModel.ChangeSpeed(movementModel.runningSpeed);
-                    movementModel.CharacterRun(direction, Camera.main.transform, transform, _rb);
+                    if (_staminaController.GetModel().CheckStaminaEnough(runningStaminaUsed))
+                    {
+                        movementModel.ChangeSpeed(movementModel.runningSpeed);
+                        movementModel.CharacterRun(direction, Camera.main.transform, transform, _rb);
+                        //Decrease stamina
+                        _staminaController.DecreaseStamina(runningStaminaUsed, Time.deltaTime);
+                    }
+                    else
+                    {
+                        _canRunning = false;
+                        StartCoroutine(DelayRun(_delayRunningTime));
+                    }
                 }
                 else
                 {
@@ -1030,12 +1056,17 @@ public class PlayerMovementController : MonoBehaviour
             
             //Rolling
             if (input.actionRolling.action.WasPressedThisFrame() && !_animator.GetBool("isRolling") 
-                                                                 && !_animator.GetBool("isAimming")
-                                                                 && !_animator.GetBool("isHealing"))
+                                                                 && !_animator.GetBool("isHealing")
+                                                                 && !_animator.GetBool("isAiming"))
             {
-                _animator.SetBool("isRolling", true);
-                _rb.linearVelocity = Vector3.zero;
-                _rb.AddForce(transform.forward * movementModel.rollingForce, ForceMode.Impulse);
+                if (_staminaController.GetModel().CheckStaminaEnough(rollingStaminaUsed))
+                {
+                    _animator.SetBool("isRolling", true);
+                    _rb.linearVelocity = Vector3.zero;
+                    _rb.AddForce(transform.forward * movementModel.rollingForce, ForceMode.Impulse);
+                    //Decrease stamina
+                    _staminaController.DecreaseStamina(rollingStaminaUsed);
+                }
             }
             //Update animator blend character move speed
             _animator.SetFloat("Y", _rb.linearVelocity.magnitude);
@@ -1074,5 +1105,11 @@ public class PlayerMovementController : MonoBehaviour
     {
         Quaternion rotation = Quaternion.Euler(0, Camera.main.transform.eulerAngles.y, 0);
         transform.rotation = Quaternion.Lerp(transform.rotation, rotation, movementModel.turnSmoothTime);
+    }
+
+    private IEnumerator DelayRun(float delayTime)
+    {
+        yield return new WaitForSeconds(delayTime);
+        _canRunning = true;
     }
 }

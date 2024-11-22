@@ -33,6 +33,7 @@ public class ResetAnimation : StateMachineBehaviour
         {
             animator.SetBool("isHealing", false);
             var player = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>();
+            player.DecreasePotion();
             player.HealHP();
         }
     }

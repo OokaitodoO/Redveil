@@ -9,11 +9,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: abea9ced89ecf3c41a4a441a003b1715, type: 3}
+  m_Script: {fileID: 11500000, guid: d80c0b89c5177934da0ad13907e4a5c9, type: 3}
   m_Name: PlayerHealth
   m_EditorClassIdentifier: 
-  isAlive: 0
-  MAXHP: 0
-  currentHP: 0
-  MAXHEALPOTION: 0
-  healPotionAmount: 0
+  isAlive: 1
+  MAXHP: 100
+  currentHP: 100

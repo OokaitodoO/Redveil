@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEditorInternal;
 using UnityEngine;
 using UnityEngine.UI;
@@ -8,25 +9,31 @@ public class PlayerHealthView : MonoBehaviour, IView
     [Header("Health bar")]
     public Image hpBar;
     public Image hpBarParticle;
-    public float smoothTime;
+    [Range(0,1)] public float smoothTime;
     
-    private PlayerHealthModel _model;
-    private float _hpBarValue;
+    private HealthModel _model;
+    private float _normalHP;
 
     private void Start()
     {
-        _model = GameObject.FindWithTag("Player").GetComponent<PlayerHealthModel>();
-        
-        _hpBarValue = _model.currentHP;
-        hpBarParticle.fillAmount = _model.currentHP / _model.MAXHP; 
-        hpBar.fillAmount = _model.currentHP / _model.MAXHP;
+        _model = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>().GetModel();
+
+        var viewRegister = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>();
+        viewRegister.Register(this);
+
+        _normalHP = _model.currentHP / _model.MAXHP;
+        hpBar.fillAmount = _normalHP;
+        hpBarParticle.fillAmount = _normalHP; 
+    }
+
+    private void Update()
+    {
+        hpBar.fillAmount = _normalHP;
+        hpBarParticle.fillAmount = Mathf.Lerp(hpBarParticle.fillAmount, _normalHP, smoothTime);
     }
 
     public void Notify()
     {
-        hpBarParticle.fillAmount = _model.currentHP / _model.MAXHP;
-        _hpBarValue = Mathf.Lerp(_hpBarValue, _model.currentHP, smoothTime);
+        _normalHP = _model.currentHP / _model.MAXHP;
     }
-    
-    
 }

@@ -1,27 +1,16 @@
 using UnityEngine;
 
 [CreateAssetMenu(fileName = "PlayerHealth", menuName = "Scriptable Objects/Player/PlayerHealth")]
-public class PlayerHealthModel : ScriptableObject
+public class HealthModel : ScriptableObject
 {
     public bool isAlive;
     public float MAXHP;
     public float currentHP;
-    public int MAXHEALPOTION;
-    public int healPotionAmount;
 
     public void Init()
     {
         currentHP = MAXHP;
         isAlive = true;
-        healPotionAmount = MAXHEALPOTION;
-    }
-
-    public void DecreasePotion(int value)
-    {
-        if (healPotionAmount > 0)
-        {
-            healPotionAmount -= value;
-        }
     }
     
     public void DecreaseHP(float value)
@@ -30,6 +19,11 @@ public class PlayerHealthModel : ScriptableObject
         if (possibleHP <= 0)
         {
             isAlive = false;
+            currentHP = 0;
+        }
+        else
+        {
+            currentHP -= value;
         }
     }
 
@@ -39,6 +33,10 @@ public class PlayerHealthModel : ScriptableObject
         if (possibleHP >= MAXHP)
         {
             currentHP = MAXHP;
+        }
+        else
+        {
+            currentHP += value;
         }
     }
 }

@@ -15,4 +15,5 @@ MonoBehaviour:
   name: Sword3
   animation: {fileID: 22100000, guid: 5dd11f4c4a5385946abe7b25bcbdd8a2, type: 2}
   damage: 20
+  staminaUsed: 10
   timeToDamage: 0.25
