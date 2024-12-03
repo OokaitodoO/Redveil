@@ -20,8 +20,8 @@ public class WaveDanage : MonoBehaviour
             {
                 Debug.Log($"Confirm player");
                 var player = other.GetComponent<PlayerStats>();
-                var playerctrl = other.GetComponent<PlayerController>();
-                if (playerctrl.IsAbleDamage && _canDamage)
+                var playerctrl = other.GetComponent<PlayerMovementController>();
+                /*if (playerctrl.IsAbleDamage && _canDamage)
                 {
                     Debug.Log($"Player take damage");
                     player.TakeDamage(presetData.waveDamage);
@@ -32,7 +32,7 @@ public class WaveDanage : MonoBehaviour
                     rb.AddForce(direction*force, ForceMode.Impulse);
                     anim.Knocking();
                     _canDamage = false;
-                }
+                }*/
             }
         }
     }

@@ -3,38 +3,35 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
 
-public class UIPotion : MonoBehaviour
+public class UIPotion : MonoBehaviour, IView
 {
     public Slider potionBar;
     public Slider easePotionBar;
     public float lerpSpeed = .05f;
 
     private float maxPotion = 100f;
-    private float potion;
-    private PlayerStats _playerStats;
+    private PlayerHealthController _controller;
+    
     void Start()
     {
-        /*potion = maxPotion;*/
-    }
-    
-    public void Init(PlayerStats player)
-    {
-        _playerStats = player;
+        _controller = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>();
+        _controller.Register(this);
+
+        //Set max value
+        potionBar.maxValue = _controller.MAXPOTION;
+        easePotionBar.maxValue = _controller.MAXPOTION;
+        
+        //Set value
+        potionBar.value = _controller.potionAmount;
     }
 
     void Update()
     {
-        potion = _playerStats.Potion * 25;
-        Debug.Log($"PotionUI value : {potion}\nPlayer potion : {_playerStats.Potion}\nPlayer max potion : {_playerStats.stats.healingPotion}");
-        
-        if (potionBar.value != potion)
-        {
-            potionBar.value = potion;
-        }
-        
-        if (potionBar.value != easePotionBar.value)
-        {
-            easePotionBar.value = Mathf.Lerp(easePotionBar.value, potion, lerpSpeed);
-        }
+        easePotionBar.value = Mathf.Lerp(easePotionBar.value, potionBar.value, lerpSpeed);
+    }
+
+    public void Notify()
+    {
+        potionBar.value = _controller.potionAmount;
     }
 }

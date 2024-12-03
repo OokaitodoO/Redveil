@@ -49,16 +49,16 @@ public class LaserDamage : MonoBehaviour
                 if (collider.CompareTag("Player"))
                 {
                     var playerObj = collider.gameObject;
-                    if (playerObj.TryGetComponent(out PlayerController player))
+                    if (playerObj.TryGetComponent(out PlayerMovementController player))
                     {
-                        if (player.IsAbleDamage)
+                        /*if (player.IsAbleDamage)
                         {
                             Debug.Log($"Player took damage");
                             player.TakeDamage(boss.Stats.laserDamage);
                             ForcePlayer(playerObj);
                             _isDamaged = true;
                             StartCoroutine(ResetDamage());    
-                        }
+                        }*/
                     }    
                 }
             }
@@ -72,10 +72,10 @@ public class LaserDamage : MonoBehaviour
         var direction =  player.transform.position - transform.position;
         var rb = player.GetComponent<Rigidbody>();
         rb.AddForce(direction * 5, ForceMode.Impulse);
-        if (player.TryGetComponent(out PlayerUpdateAnimation playerAnimation))
+        /*if (player.TryGetComponent(out PlayerUpdateAnimation playerAnimation))
         {
             playerAnimation.Knocking();
-        }
+        }*/
     }
 
     private IEnumerator ResetDamage()

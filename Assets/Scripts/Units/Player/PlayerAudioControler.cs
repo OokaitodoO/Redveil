@@ -4,10 +4,10 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 
-[RequireComponent(typeof(PlayerController))]
+[RequireComponent(typeof(PlayerMovementController))]
 public class PlayerAudioControler : MonoBehaviour
 {
-    private PlayerController _player;
+    /*private PlayerController _player;
 
     private void Start()
     {
@@ -46,5 +46,5 @@ public class PlayerAudioControler : MonoBehaviour
         var source = GetComponent<AudioSource>();
         source.clip = null;
         source.loop = false;
-    }
+    }*/
 }

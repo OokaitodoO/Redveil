@@ -158,7 +158,7 @@ public class Boss : MonsterStats
                 Destroy(UI, 0.25f);
                 //Stop time
                 var timer = FindObjectOfType<HUDManager>();
-                timer._trigger.IsTimerStart = false;
+                // timer._trigger.IsTimerStart = false;
                 //Change scene
                 LevelManager.Instance.LoadScene("OverScene", 3);
                 LoadingScene = true;

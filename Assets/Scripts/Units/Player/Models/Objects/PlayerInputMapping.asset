@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5cd0e35d748f5e749a324c01b9f9bdce, type: 3}
+  m_Name: PlayerInputMapping
+  m_EditorClassIdentifier: 
+  actionMoveControl: {fileID: -8136468890733425179, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionRolling: {fileID: -4561672178084506242, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionRunning: {fileID: 6693864999006962016, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionJumping: {fileID: -575417549383366452, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionChangeWeapon: {fileID: 1382547839320370927, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionLightAtk: {fileID: 8719496396423094130, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionHeavyAtk: {fileID: 0}
+  actionHealing: {fileID: 8280733864120670973, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionTapAndHold: {fileID: 0}
+  actionShoot: {fileID: -3932458465645476672, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}
+  actionAim: {fileID: -2090807155242524375, guid: a171ba6ce48508d4c90dbbb0fa2c075e, type: 3}

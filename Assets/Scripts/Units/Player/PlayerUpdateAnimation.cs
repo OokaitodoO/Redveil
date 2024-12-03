@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class PlayerUpdateAnimation : MonoBehaviour
 {
-    private Animator _playerAnimator;
+    /*private Animator _playerAnimator;
 
     public Animator PlayerAnimator
     {
@@ -194,7 +194,7 @@ public class PlayerUpdateAnimation : MonoBehaviour
         
     }
     
-    #endregion
+    #endregion*/
     
     
 }

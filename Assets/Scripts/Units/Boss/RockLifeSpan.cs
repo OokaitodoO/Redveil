@@ -81,10 +81,10 @@ public class RockLifeSpan : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            if(other.gameObject.TryGetComponent(out PlayerController player))
-                player.TakeDamage(_boss.Stats.rockDamage);
+            /*if(other.gameObject.TryGetComponent(out PlayerMovementController player))
+                player.TakeDamage(_boss.Stats.rockDamage);*/
             var boss = _boss.gameObject.GetComponent<AttackingAnimEvent>();
-            boss.HandExplosion(this.transform);
+            // boss.HandExplosion(this.transform);
             AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["RockHit"]);
             DoneRock = true;
         }
