@@ -29,6 +29,10 @@ public class Boss : MonsterStats
     public bool Phase2;
     [Header("NormalAttack")] 
     private float NotargetTimer;
+    [Header("Chasing")] 
+    [SerializeField] private bool chasingDone;
+    [Header("Delay")] 
+    [SerializeField] private bool DelayDone;
     [Header("RandomSkill")]
     [SerializeField] private int bossRandomskill;
     [SerializeField] private float skillCount;
@@ -68,7 +72,7 @@ public class Boss : MonsterStats
         Dig = 7,
         CreateWave = 8,
     }
-
+    [Header("State")]
     public BossState _bossState;
     
     [SerializeField] private float cooldown;
@@ -175,12 +179,13 @@ public class Boss : MonsterStats
 
     public void Bosscooldown()
     {
-        Animator.SetBool("ActionActive",false);
         _laserEye.LaserState = false;
         _Dig.DigState = false;
         RandomNormalAtk = false;
         SkillPlus = false;
         Randomskilldone = false;
+        chasingDone = false;
+        DelayDone = false;
         _bossState = BossState.Idle;
     }
 
@@ -191,10 +196,14 @@ public class Boss : MonsterStats
         _bossState = BossState.Delay;
         bossRandomskill = 0;
     }
-    
-    public void Chasing(Collider[]player)
+
+    public void Chasing(Collider[] player)
     {
-        Animator.SetBool("ActionActive",false);
+        if (!chasingDone)
+        {
+            Animator.SetBool("ActionActive",false);
+            chasingDone = true;
+        }
         if (player.Length == 0)
         {
             if (skillCount > 3)
@@ -242,7 +251,7 @@ public class Boss : MonsterStats
 
             }
         }
-        else
+        else if(player.Length != 0)
         {
             Isaction = true;
             _bossState = BossState.NormalAtk;
@@ -270,7 +279,6 @@ public class Boss : MonsterStats
             Animator.SetFloat("Action",randomValueNA);
         }
         RotateToPlayer();
-        navMeshAgent.speed = 0;
         Firstnormal = true;
     }
     public void LaserEye()
@@ -314,14 +322,19 @@ public class Boss : MonsterStats
         Isaction = false;
         yield return new WaitForSeconds(delay);
         RotateToPlayer();
-        if (player.Length == 0)
+        if (!DelayDone)
         {
-            _bossState = BossState.Chasing;
-        }
-        else
-        {
-            _bossState = BossState.NormalAtk;
-            Animator.SetBool("ActionActive",false);
+            if(player.Length != 0)
+            {
+                _bossState = BossState.NormalAtk;
+                Animator.SetBool("ActionActive",false);
+                DelayDone = true;
+            }
+            else if (player.Length == 0)
+            {
+                _bossState = BossState.Chasing;
+                DelayDone = true;
+            } 
         }
     }
     
