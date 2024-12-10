@@ -33,33 +33,5 @@ public class SaveSlotController : MonoBehaviour
         PlayerPrefs.SetString("SavedSlot"+GameManager.Instance.saveSlotOrder+"_Name", GameManager.Instance.playerName);
         PlayerPrefs.Save();
     }
-
-    private void Update()
-    {
-        // if (Input.GetKeyDown(KeyCode.F1))
-        // {
-        //     PlayerPrefs.SetInt("SavedSlot1", 1);
-        //     PlayerPrefs.Save();
-        //     Debug.Log($"Saved slot 1");
-        // }
-        //
-        // if (Input.GetKeyDown(KeyCode.F4))
-        // {
-        //     PlayerPrefs.SetInt("SavedSlot"+(0+1), 1);
-        //     PlayerPrefs.Save();
-        //     Debug.Log($"Saved slot + 0 + 1");
-        // }
-        //
-        // if (Input.GetKeyDown(KeyCode.F2))
-        // {
-        //     listSaveSlot[0].isExist = PlayerPrefs.HasKey("SavedSlot"+0+1);
-        //     Debug.Log("Loaded slot1 : "+PlayerPrefs.HasKey("SavedSlot1"));
-        // }
-        //
-        // if (Input.GetKeyDown(KeyCode.F3))
-        // {
-        //     PlayerPrefs.DeleteAll();
-        //     Debug.Log($"Delete all key");
-        // }
-    }
+    
 }

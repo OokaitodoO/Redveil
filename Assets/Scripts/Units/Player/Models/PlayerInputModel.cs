@@ -4,6 +4,12 @@ using UnityEngine.InputSystem;
 [CreateAssetMenu(fileName = "PlayerInputMapping", menuName = "Scriptable Objects/Player/PlayerInputMapping")]
 public class PlayerInputModel : ScriptableObject
 {
+    [SerializeField] private bool _enableInput;
+    public bool enableInput {
+        get
+        { return _enableInput; }
+        private set { _enableInput = value; }
+    }
     [Header("Character control")]
     public  InputActionReference actionMoveControl;
     public  InputActionReference actionRolling;
@@ -16,4 +22,14 @@ public class PlayerInputModel : ScriptableObject
     public  InputActionReference actionTapAndHold;
     public  InputActionReference actionShoot;
     public  InputActionReference actionAim;
+
+    public void EnableInput()
+    {
+        enableInput = true;
+    }
+
+    public void DisableInput()
+    {
+        enableInput = false;
+    }
 }
