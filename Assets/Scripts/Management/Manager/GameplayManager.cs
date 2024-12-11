@@ -1,11 +1,77 @@
+using System;
 using UnityEngine;
+using UnityEngine.Events;
 
 public class GameplayManager : MonoBehaviour
 {
-    [Header("Canvas")] 
+    [Header("Monster info")] 
+    [SerializeField] private int monsterRemaining;
+    [SerializeField] private Spawner spawner;
+
+    [Header("Rogue card")] 
     [SerializeField] private GameObject rogueCardCanvas;
 
-    [Header("Models")]
-    [SerializeField] private PlayerInputModel input;
+    [Header("Event actions")] 
+    public UnityEvent OnClearFloor;
+    public UnityEvent OnEnterNextFloor;
     
+
+    private void Start()
+    {
+        CallResetPositionObject();
+    }
+
+    /// <summary>
+    /// Use to add monster remaining amount in the scene.
+    /// </summary>
+    /// <param name="amount">number of monster</param>
+    public void AddMonsterRemaining(int amount)
+    {
+        monsterRemaining += amount;
+    }
+
+    /// <summary>
+    /// Use to decrease monster remaining amount in the scene.
+    /// </summary>
+    /// <param name="amount">number of monster</param>
+    public void DecreaseMonsterRemaining(int amount)
+    {
+        monsterRemaining -= amount;
+        if (monsterRemaining <= 0)
+        {
+            //reset player pos.
+            // CallResetPositionObject();
+            //Open rogue-card.
+            Invoke(nameof(CallOpenRogueCard), 1.5f);
+            //Invoke clear floor event
+            OnClearFloor.Invoke();
+        }
+    }
+
+    /// <summary>
+    /// Use to call all object who have ResetPosition component to reset position.
+    /// </summary>
+    private void CallResetPositionObject()
+    {
+        ResetPosition[] resetPositionObjects = GameObject.FindObjectsByType<ResetPosition>(FindObjectsSortMode.None);
+        foreach (var go in resetPositionObjects)
+        {
+            go.ResetPos();
+        }
+    }
+
+    private void CallOpenRogueCard()
+    {
+        rogueCardCanvas.SetActive(true);    
+    }
+
+    public void GoNextFloor()
+    {
+        //Reset position gameobject attached reset position component.
+        CallResetPositionObject();
+        //Respawn monster
+        spawner.TestSpawner();
+        //Invoke unity event when enter new floor
+        OnEnterNextFloor.Invoke();
+    }
 }

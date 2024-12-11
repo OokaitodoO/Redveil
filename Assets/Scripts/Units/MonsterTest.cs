@@ -15,6 +15,7 @@ public class MonsterTest : MonoBehaviour, IDamagable
         set { healthPoint = value; }
     }
     private NavMeshAgent _navMeshAgent;
+    private GameplayManager _gameplayManager;
 
     private bool _ableAttack = true;
 
@@ -26,6 +27,8 @@ public class MonsterTest : MonoBehaviour, IDamagable
     private void Start()
     {
         levelModel.IncreaseEnemyCount();
+
+        _gameplayManager = GameObject.Find("GameplayManager").GetComponent<GameplayManager>();
         
         canvas.worldCamera = Camera.main;
         _navMeshAgent.autoBraking = true;
@@ -36,6 +39,7 @@ public class MonsterTest : MonoBehaviour, IDamagable
         if (healthPoint <= 0)
         {
             levelModel.DecreaseEnemyCount();
+            _gameplayManager.DecreaseMonsterRemaining(1);
             Destroy(gameObject);
         }
     }

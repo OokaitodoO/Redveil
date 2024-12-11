@@ -1,9 +1,15 @@
+using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
 [CreateAssetMenu(fileName = "PlayerInputMapping", menuName = "Scriptable Objects/Player/PlayerInputMapping")]
 public class PlayerInputModel : ScriptableObject
 {
+    private void OnValidate()
+    {
+        EnableInput();
+    }
+
     [SerializeField] private bool _enableInput;
     public bool enableInput {
         get
