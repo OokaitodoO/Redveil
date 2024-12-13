@@ -20,7 +20,7 @@ public class Dig : MonoBehaviour
     [SerializeField] private List<SkinnedMeshRenderer> Mesh;
     void Start()
     {
-        
+        PlayerPos = GameObject.FindWithTag("Player").transform;
     }
 
     // Update is called once per frame

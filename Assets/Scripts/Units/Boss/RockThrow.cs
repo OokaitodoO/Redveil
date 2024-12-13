@@ -17,7 +17,7 @@ public class RockThrow : MonoBehaviour
     public RockLifeSpan LastRock;
     void Start()
     {
-       
+        PlayerPos = GameObject.FindWithTag("Player").transform;
     }
 
     // Update is called once per frame

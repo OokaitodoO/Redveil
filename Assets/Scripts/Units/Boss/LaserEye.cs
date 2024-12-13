@@ -34,6 +34,7 @@ public class LaserEye : MonoBehaviour
         laser.positionCount = 2;
         timer = 0;
         GetPos = false;
+        PlayerPos = GameObject.FindWithTag("Player").transform;
     }
 
     // Update is called once per frame

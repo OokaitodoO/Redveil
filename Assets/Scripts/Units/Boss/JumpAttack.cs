@@ -20,6 +20,7 @@ public class JumpAttack : MonoBehaviour
     void Start()
     {
         timer = 0;
+        PlayerPos = GameObject.FindWithTag("Player").transform;
     }
 
     // Update is called once per frame
