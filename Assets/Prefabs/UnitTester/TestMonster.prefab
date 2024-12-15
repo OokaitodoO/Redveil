@@ -127,7 +127,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   hpBar: {fileID: 963751071832010516}
   hpEffect: {fileID: 3397300920144045222}
-  monsterTest: {fileID: 9463363205699203}
+  timeLerp: 0.1
+  canvas: {fileID: 7243074231615557306}
+  model: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
+  controller: {fileID: -4834135758706282089}
+  monsterTest: {fileID: 0}
 --- !u!1 &6632103567391244552
 GameObject:
   m_ObjectHideFlags: 0
@@ -140,8 +144,9 @@ GameObject:
   - component: {fileID: 8066057792554079396}
   - component: {fileID: 4023849215657865981}
   - component: {fileID: 3836860114393964997}
-  - component: {fileID: 9463363205699203}
   - component: {fileID: 4444626130425817747}
+  - component: {fileID: -4834135758706282089}
+  - component: {fileID: 9087972901608918499}
   m_Layer: 8
   m_Name: TestMonster
   m_TagString: Untagged
@@ -239,20 +244,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 1, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
---- !u!114 &9463363205699203
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6632103567391244552}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9669a10d14002564b9cdde1082f9dd32, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  levelModel: {fileID: 11400000, guid: b8869bb090d020e48882bf0069fd4bb4, type: 2}
-  canvas: {fileID: 7243074231615557306}
 --- !u!195 &4444626130425817747
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -275,6 +266,34 @@ NavMeshAgent:
   m_BaseOffset: 0.5
   m_WalkableMask: 4294967295
   m_ObstacleAvoidanceType: 4
+--- !u!114 &-4834135758706282089
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6632103567391244552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25c208c35cda323448cb3228db2013d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
+  view: {fileID: 1471704310593253147}
+  currentHealth: 0
+--- !u!114 &9087972901608918499
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6632103567391244552}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e75287059d38cb348829dbb0a55d41ef, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Controller: {fileID: -4834135758706282089}
 --- !u!1 &6935877998683302304
 GameObject:
   m_ObjectHideFlags: 0
