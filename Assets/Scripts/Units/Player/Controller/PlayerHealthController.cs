@@ -31,12 +31,15 @@ public class PlayerHealthController : ViewRegister, IDamagable
     // Update is called once per frame
     void Update()
     {
-        //Pressed heal
-        if (input.actionHealing.action.WasPressedThisFrame() && potionAmount > 0
-                                                             && !_animator.GetBool("isHealing")
-                                                             && !_animator.GetBool("isAiming"))
+        if (input.enableInput)
         {
-            _animator.SetBool("isHealing", true);
+            //Pressed heal
+            if (input.actionHealing.action.WasPressedThisFrame() && potionAmount > 0
+                                                                 && !_animator.GetBool("isHealing")
+                                                                 && !_animator.GetBool("isAiming"))
+            {
+                _animator.SetBool("isHealing", true);
+            }
         }
     }
 

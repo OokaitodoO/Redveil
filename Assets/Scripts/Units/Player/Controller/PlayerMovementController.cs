@@ -1007,70 +1007,73 @@ public class PlayerMovementController : MonoBehaviour
 
     private void Update()
     {
-        Vector2 rawInput = input.actionMoveControl.action.ReadValue<Vector2>();
-        Vector3 direction = new Vector3(rawInput.x, 0, rawInput.y).normalized;
-        
-        //If on the ground
-        if (_isGrounded && canMove)
+        if (input.enableInput)
         {
-            //Jumping
-            if (input.actionJumping.action.WasPressedThisFrame() && !_animator.GetBool("isRolling")
-                                                                 && !_animator.GetBool("isHealing"))
+            Vector2 rawInput = input.actionMoveControl.action.ReadValue<Vector2>();
+            Vector3 direction = new Vector3(rawInput.x, 0, rawInput.y).normalized;
+        
+            //If on the ground
+            if (_isGrounded && canMove)
             {
-                if (_staminaController.GetModel().CheckStaminaEnough(jumpStaminaUsed))
+                //Jumping
+                if (input.actionJumping.action.WasPressedThisFrame() && !_animator.GetBool("isRolling")
+                                                                     && !_animator.GetBool("isHealing"))
                 {
-                    movementModel.Jump(_rb, transform);
-                    _isJumping = true;
-                    //Decrease stamina
-                    _staminaController.DecreaseStamina(jumpStaminaUsed);
-                }
-            }
-
-            //Walking and Running
-            if (rawInput.magnitude >= 0.1)
-            {
-                if (input.actionRunning.action.IsInProgress() && _canRunning
-                                                              && !_animator.GetBool("isRolling") 
-                                                              && !_animator.GetBool("isHealing")
-                                                              && !_animator.GetBool("isAiming"))
-                {
-                    if (_staminaController.GetModel().CheckStaminaEnough(runningStaminaUsed))
+                    if (_staminaController.GetModel().CheckStaminaEnough(jumpStaminaUsed))
                     {
-                        movementModel.ChangeSpeed(movementModel.runningSpeed);
-                        movementModel.CharacterRun(direction, Camera.main.transform, transform, _rb);
+                        movementModel.Jump(_rb, transform);
+                        _isJumping = true;
                         //Decrease stamina
-                        _staminaController.DecreaseStamina(runningStaminaUsed, Time.deltaTime);
+                        _staminaController.DecreaseStamina(jumpStaminaUsed);
+                    }
+                }
+
+                //Walking and Running
+                if (rawInput.magnitude >= 0.1)
+                {
+                    if (input.actionRunning.action.IsInProgress() && _canRunning
+                                                                  && !_animator.GetBool("isRolling") 
+                                                                  && !_animator.GetBool("isHealing")
+                                                                  && !_animator.GetBool("isAiming"))
+                    {
+                        if (_staminaController.GetModel().CheckStaminaEnough(runningStaminaUsed))
+                        {
+                            movementModel.ChangeSpeed(movementModel.runningSpeed);
+                            movementModel.CharacterRun(direction, Camera.main.transform, transform, _rb);
+                            //Decrease stamina
+                            _staminaController.DecreaseStamina(runningStaminaUsed, Time.deltaTime);
+                        }
+                        else
+                        {
+                            _canRunning = false;
+                            StartCoroutine(DelayRun(_delayRunningTime));
+                        }
                     }
                     else
                     {
-                        _canRunning = false;
-                        StartCoroutine(DelayRun(_delayRunningTime));
+                        movementModel.ChangeSpeed(movementModel.walkingSpeed);
+                        movementModel.CharacterWalk(direction, Camera.main.transform, transform);
                     }
                 }
-                else
-                {
-                    movementModel.ChangeSpeed(movementModel.walkingSpeed);
-                    movementModel.CharacterWalk(direction, Camera.main.transform, transform);
-                }
-            }
             
-            //Rolling
-            if (input.actionRolling.action.WasPressedThisFrame() && !_animator.GetBool("isRolling") 
-                                                                 && !_animator.GetBool("isHealing")
-                                                                 && !_animator.GetBool("isAiming"))
-            {
-                if (_staminaController.GetModel().CheckStaminaEnough(rollingStaminaUsed))
+                //Rolling
+                if (input.actionRolling.action.WasPressedThisFrame() && !_animator.GetBool("isRolling") 
+                                                                     && !_animator.GetBool("isHealing")
+                                                                     && !_animator.GetBool("isAiming"))
                 {
-                    _animator.SetBool("isRolling", true);
-                    _rb.linearVelocity = Vector3.zero;
-                    _rb.AddForce(transform.forward * movementModel.rollingForce, ForceMode.Impulse);
-                    //Decrease stamina
-                    _staminaController.DecreaseStamina(rollingStaminaUsed);
+                    if (_staminaController.GetModel().CheckStaminaEnough(rollingStaminaUsed))
+                    {
+                        _animator.SetBool("isRolling", true);
+                        _rb.linearVelocity = Vector3.zero;
+                        _rb.AddForce(transform.forward * movementModel.rollingForce, ForceMode.Impulse);
+                        //Decrease stamina
+                        _staminaController.DecreaseStamina(rollingStaminaUsed);
+                    }
                 }
+                //Update animator blend character move speed
+                _animator.SetFloat("Y", _rb.linearVelocity.magnitude);
+                _animator.SetFloat("X", rawInput.x);
             }
-            //Update animator blend character move speed
-            _animator.SetFloat("Y", _rb.linearVelocity.magnitude);
-            _animator.SetFloat("X", rawInput.x);
         }
     }
 

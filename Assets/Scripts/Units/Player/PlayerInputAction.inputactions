@@ -291,6 +291,17 @@
                 },
                 {
                     "name": "",
+                    "id": "77185ebd-a1fd-4e80-9046-cc182d790b11",
+                    "path": "<Mouse>/leftButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "LightAtk",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "41ec1698-092a-46b7-8204-7fcb5f47075d",
                     "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
@@ -379,8 +390,30 @@
                 },
                 {
                     "name": "",
+                    "id": "4c1860f3-3b2f-4da5-8007-d4c70ec72d54",
+                    "path": "<Mouse>/rightButton",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Aim",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "39da89b2-9096-40bf-87f2-a9f613b250a5",
                     "path": "<Gamepad>/rightTrigger",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Shoot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "8fa954d6-278a-4777-9846-15153b3dd85c",
+                    "path": "<Mouse>/leftButton",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
