@@ -1543,7 +1543,7 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 701135855}
         m_TargetAssemblyTypeName: LevelLoader, Assembly-CSharp
-        m_MethodName: LoadScene
+        m_MethodName: LoadSceneWithoutTransition
         m_Mode: 5
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
