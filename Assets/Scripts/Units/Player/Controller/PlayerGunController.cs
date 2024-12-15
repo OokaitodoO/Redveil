@@ -19,6 +19,7 @@ public class PlayerGunController : MonoBehaviour
     public float gunShootRange;
     public int MAXAMMO;
     public int ammo;
+    public LayerMask enemyLayer;
     
     [Header("Character rig")] 
     public MultiAimConstraint MultiAimConstraint;
@@ -39,32 +40,35 @@ public class PlayerGunController : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //Gun shooting
-        if (input.actionAim.action.IsPressed() && !_animator.GetBool("isHealing"))
+        if (input.enableInput)
         {
-            //Aim
-            cameraStateController.ChangeState("aimGun", true);
-            _animator.SetBool("isAiming", true);
-            _movement.RotateFollowCamera();
-            MultiAimConstraint.weight = 1;
-            //Shoot
-            if (input.actionShoot.action.WasPressedThisFrame())
+            //Gun shooting
+            if (input.actionAim.action.IsPressed() && !_animator.GetBool("isHealing"))
             {
-                //Perform
-                if (ammo > 0)
+                //Aim
+                cameraStateController.ChangeState("aimGun", true);
+                _animator.SetBool("isAiming", true);
+                _movement.RotateFollowCamera();
+                MultiAimConstraint.weight = 1;
+                //Shoot
+                if (input.actionShoot.action.WasPressedThisFrame())
                 {
-                    GunShooting();
+                    //Perform
+                    if (ammo > 0)
+                    {
+                        GunShooting();
+                    }
+                    //Decrease ammo
+                    DecreaseAmmo();
                 }
-                //Decrease ammo
-                DecreaseAmmo();
             }
-        }
-        else if(input.actionAim.action.WasReleasedThisFrame())
-        {
-            //Cancel aim
-            cameraStateController.ChangeState("aimGun", false);
-            _animator.SetBool("isAiming", false);
-            MultiAimConstraint.weight = 0;
+            else if(input.actionAim.action.WasReleasedThisFrame())
+            {
+                //Cancel aim
+                cameraStateController.ChangeState("aimGun", false);
+                _animator.SetBool("isAiming", false);
+                MultiAimConstraint.weight = 0;
+            }
         }
     }
     
@@ -73,7 +77,7 @@ public class PlayerGunController : MonoBehaviour
         var cameraTransform = Camera.main.transform;
         RaycastHit hit;
         //Cast ray to obj
-        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, gunShootRange))
+        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, gunShootRange, enemyLayer))
         {
             var go = hit.transform.gameObject;
             if (go.GetComponent<IDamagable>() != null)
@@ -95,6 +99,11 @@ public class PlayerGunController : MonoBehaviour
         {
             ammo--;
         }
+        UpdateAmmoText();
+    }
+
+    private void UpdateAmmoText()
+    {
         ammoText.SetText(ammo.ToString());
     }
 

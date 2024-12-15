@@ -17,6 +17,15 @@ public class LevelLoader : MonoBehaviour
             transition.SetTrigger("Start");
         StartCoroutine(WaitTransitionScene(sceneName));
     }
+
+    /// <summary>
+    /// Load scene without transition object
+    /// </summary>
+    /// <param name="sceneName"></param>
+    public void LoadSceneWithoutTransition(string sceneName)
+    {
+        SceneManager.LoadScene(sceneName);
+    }
     
 
     public void LoadSaveScene(int slotOrder)

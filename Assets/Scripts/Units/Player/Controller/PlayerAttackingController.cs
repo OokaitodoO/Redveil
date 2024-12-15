@@ -57,16 +57,14 @@ public class PlayerAttackingController : MonoBehaviour
 
     private void Update()
     {
-        //Perform attack
-        if (input.actionLightAtk.action.WasPressedThisFrame() && !_animator.GetBool("isAttacking")
-                                                              && !_animator.GetBool("isAiming")
-                                                              && _animator.GetBool("isGrounded")
-                                                              && !_animator.GetBool("isHealing"))
+        if (input.enableInput)
         {
-                //Start timer to check out of combo yet?
-                _timer.StopTime();
-                _animator.SetBool("isAttacking", true);
-                _movement.PushCharacter(pushCharacterForce);
+            //Perform attack
+            if (input.actionLightAtk.action.WasPressedThisFrame() && !_animator.GetBool("isAttacking")
+                                                                  && !_animator.GetBool("isAiming")
+                                                                  && _animator.GetBool("isGrounded")
+                                                                  && !_animator.GetBool("isHealing"))
+            {
                 switch (_currentWeapon)
                 {
                     case WeaponType.Sword:
@@ -76,6 +74,12 @@ public class PlayerAttackingController : MonoBehaviour
                             _animator.runtimeAnimatorController = swordCombo[_comboCounter].animation;
                             //Decrease stamina
                             _staminaController.DecreaseStamina(swordCombo[_comboCounter].staminaUsed);
+                            
+                            _animator.SetBool("isAttacking", true);
+                            _movement.PushCharacter(pushCharacterForce);
+                            
+                            //Start timer to check out of combo yet?
+                            _timer.StopTime();
                         }
                         break;
                     case WeaponType.Axe:
@@ -85,51 +89,58 @@ public class PlayerAttackingController : MonoBehaviour
                             _animator.runtimeAnimatorController = axeCombo[_comboCounter].animation;
                             //Decrease stamina
                             _staminaController.DecreaseStamina(axeCombo[_comboCounter].staminaUsed);
+                            
+                            _animator.SetBool("isAttacking", true);
+                            _movement.PushCharacter(pushCharacterForce);
+                            
+                            //Start timer to check out of combo yet?
+                            _timer.StopTime();
                         }
                         break;
                 }
-        }
-        
-        //Apply damage
-        if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
-        {
-            switch (_currentWeapon)
-            {
-                case WeaponType.Sword:
-                    ApplyDamage(swordCombo[_comboCounter].damage, swordCombo[_comboCounter].timeToDamage);
-                    break;
-                case WeaponType.Axe:
-                    ApplyDamage(axeCombo[_comboCounter].damage, axeCombo[_comboCounter].timeToDamage);
-                    break;
             }
-        }
         
-        //Change weapon
-        if (input.actionChangeWeapon.action.WasPressedThisFrame() && !_animator.GetBool("isAiming")
-                                                                  && !_animator.GetBool("isHealing")
-                                                                  && !_animator.GetBool("isAttacking"))
-        {
-            _timer.StopTime();
-            _comboCounter = 0;
-            _animator.SetTrigger("changeWeapon");
-            weaponAnimator.SetBool("isSword", !weaponAnimator.GetBool("isSword"));
-            switch (_currentWeapon)
+            //Apply damage
+            if (_animator.GetCurrentAnimatorStateInfo(0).IsName("Attack"))
             {
-                case WeaponType.Sword:
-                    _currentWeapon = WeaponType.Axe;
-                    _comboCount = axeCombo.Count;
-                    break;
-                case WeaponType.Axe:
-                    _currentWeapon = WeaponType.Sword;
-                    _comboCount = swordCombo.Count;
-                    break;
+                switch (_currentWeapon)
+                {
+                    case WeaponType.Sword:
+                        ApplyDamage(swordCombo[_comboCounter].damage, swordCombo[_comboCounter].timeToDamage);
+                        break;
+                    case WeaponType.Axe:
+                        ApplyDamage(axeCombo[_comboCounter].damage, axeCombo[_comboCounter].timeToDamage);
+                        break;
+                }
             }
+        
+            //Change weapon
+            if (input.actionChangeWeapon.action.WasPressedThisFrame() && !_animator.GetBool("isAiming")
+                                                                      && !_animator.GetBool("isHealing")
+                                                                      && !_animator.GetBool("isAttacking"))
+            {
+                _timer.StopTime();
+                _comboCounter = 0;
+                _animator.SetTrigger("changeWeapon");
+                weaponAnimator.SetBool("isSword", !weaponAnimator.GetBool("isSword"));
+                switch (_currentWeapon)
+                {
+                    case WeaponType.Sword:
+                        _currentWeapon = WeaponType.Axe;
+                        _comboCount = axeCombo.Count;
+                        break;
+                    case WeaponType.Axe:
+                        _currentWeapon = WeaponType.Sword;
+                        _comboCount = swordCombo.Count;
+                        break;
+                }
+            }
+        
+        
+        
+            _timer.UpdateTimer(Time.deltaTime);
+            _movement.canMove = !_animator.GetBool("isAttacking");
         }
-        
-        
-        
-        _timer.UpdateTimer(Time.deltaTime);
-        _movement.canMove = !_animator.GetBool("isAttacking");
     }
 
     private void ApplyDamage(float damage, float timeToDamage)
