@@ -65,10 +65,6 @@ public class PlayerAttackingController : MonoBehaviour
                                                                   && _animator.GetBool("isGrounded")
                                                                   && !_animator.GetBool("isHealing"))
             {
-                //Start timer to check out of combo yet?
-                _timer.StopTime();
-                _animator.SetBool("isAttacking", true);
-                _movement.PushCharacter(pushCharacterForce);
                 switch (_currentWeapon)
                 {
                     case WeaponType.Sword:
@@ -78,6 +74,12 @@ public class PlayerAttackingController : MonoBehaviour
                             _animator.runtimeAnimatorController = swordCombo[_comboCounter].animation;
                             //Decrease stamina
                             _staminaController.DecreaseStamina(swordCombo[_comboCounter].staminaUsed);
+                            
+                            _animator.SetBool("isAttacking", true);
+                            _movement.PushCharacter(pushCharacterForce);
+                            
+                            //Start timer to check out of combo yet?
+                            _timer.StopTime();
                         }
                         break;
                     case WeaponType.Axe:
@@ -87,6 +89,12 @@ public class PlayerAttackingController : MonoBehaviour
                             _animator.runtimeAnimatorController = axeCombo[_comboCounter].animation;
                             //Decrease stamina
                             _staminaController.DecreaseStamina(axeCombo[_comboCounter].staminaUsed);
+                            
+                            _animator.SetBool("isAttacking", true);
+                            _movement.PushCharacter(pushCharacterForce);
+                            
+                            //Start timer to check out of combo yet?
+                            _timer.StopTime();
                         }
                         break;
                 }

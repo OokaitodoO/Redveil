@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 1489459352989544402}
   - component: {fileID: 1510737991285172268}
   - component: {fileID: 3397300920144045222}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Effect
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -85,7 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3529630055091984483}
   - component: {fileID: 1471704310593253147}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: HealthContainer
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -142,7 +142,7 @@ GameObject:
   - component: {fileID: 3836860114393964997}
   - component: {fileID: 9463363205699203}
   - component: {fileID: 4444626130425817747}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: TestMonster
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -287,7 +287,7 @@ GameObject:
   - component: {fileID: 7243074231615557306}
   - component: {fileID: 5832990135489728510}
   - component: {fileID: 7813915036195690425}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -388,7 +388,7 @@ GameObject:
   - component: {fileID: 3941016360791857169}
   - component: {fileID: 1505340837838030739}
   - component: {fileID: 963751071832010516}
-  m_Layer: 0
+  m_Layer: 8
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}

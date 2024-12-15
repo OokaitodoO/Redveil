@@ -3084,9 +3084,12 @@ MonoBehaviour:
   ammoText: {fileID: 0}
   cameraStateController: {fileID: 0}
   gunDamage: 35
-  gunShootRange: 50
+  gunShootRange: Infinity
   MAXAMMO: 4
   ammo: 0
+  enemyLayer:
+    serializedVersion: 2
+    m_Bits: 256
   MultiAimConstraint: {fileID: 4285739635713862711}
 --- !u!114 &7848565659204945279
 MonoBehaviour:

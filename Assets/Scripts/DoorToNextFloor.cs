@@ -9,7 +9,7 @@ public class DoorToNextFloor : MonoBehaviour
     {
         if (other.gameObject.CompareTag("Player"))
         {
-            gameplayManager.GoNextFloor();
+            gameplayManager.GoNextFloor(1f);
         }
     }
 

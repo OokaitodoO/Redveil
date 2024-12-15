@@ -64,6 +64,19 @@ public class Spawner : MonoBehaviour
             _gameplayManager.AddMonsterRemaining(1);
         }
     }
+    
+    /// <summary>
+    /// Spawn unit tester with delay time
+    /// </summary>
+    public void TestSpawner(float delay)
+    {
+        Vector3 result;
+        if (RandomPoint(transform.position, range, out result))
+        {
+            Instantiate(monsterPrefabs, result, Quaternion.identity);
+            _gameplayManager.AddMonsterRemaining(1);
+        }
+    }
 
     /// <summary>
     /// Logic used to random point in circle implement in vector3 for game world space.

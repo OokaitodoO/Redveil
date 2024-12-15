@@ -19,6 +19,7 @@ public class PlayerGunController : MonoBehaviour
     public float gunShootRange;
     public int MAXAMMO;
     public int ammo;
+    public LayerMask enemyLayer;
     
     [Header("Character rig")] 
     public MultiAimConstraint MultiAimConstraint;
@@ -76,7 +77,7 @@ public class PlayerGunController : MonoBehaviour
         var cameraTransform = Camera.main.transform;
         RaycastHit hit;
         //Cast ray to obj
-        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, gunShootRange))
+        if (Physics.Raycast(cameraTransform.position, cameraTransform.forward, out hit, gunShootRange, enemyLayer))
         {
             var go = hit.transform.gameObject;
             if (go.GetComponent<IDamagable>() != null)
@@ -98,6 +99,11 @@ public class PlayerGunController : MonoBehaviour
         {
             ammo--;
         }
+        UpdateAmmoText();
+    }
+
+    private void UpdateAmmoText()
+    {
         ammoText.SetText(ammo.ToString());
     }
 

@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.EventSystems;
 
 public class RogueCardController : MonoBehaviour
@@ -10,6 +11,7 @@ public class RogueCardController : MonoBehaviour
 
     [Header("Cards")] 
     [SerializeField] GameObject[] cards;
+    public UnityEvent onSelectedCard;
     private void OnEnable()
     {
         input.DisableInput();
@@ -19,6 +21,7 @@ public class RogueCardController : MonoBehaviour
     public void SelectedCard()
     {
         StartCoroutine(DelayDisableGO());
+        onSelectedCard.Invoke();
     }
 
     private IEnumerator DelayDisableGO()

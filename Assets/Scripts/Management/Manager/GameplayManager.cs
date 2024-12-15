@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -42,7 +43,7 @@ public class GameplayManager : MonoBehaviour
             //reset player pos.
             // CallResetPositionObject();
             //Open rogue-card.
-            Invoke(nameof(CallOpenRogueCard), 1.5f);
+            //Invoke(nameof(CallOpenRogueCard), 1.5f);
             //Invoke clear floor event
             OnClearFloor.Invoke();
         }
@@ -73,5 +74,23 @@ public class GameplayManager : MonoBehaviour
         spawner.TestSpawner();
         //Invoke unity event when enter new floor
         OnEnterNextFloor.Invoke();
+    }
+    
+    public void GoNextFloor(float delay)
+    {
+        StartCoroutine(DelayNextFloor(delay));
+    }
+
+    /// <summary>
+    /// 
+    /// </summary>
+    /// <param name="delay"></param>
+    /// <returns></returns>
+    private IEnumerator DelayNextFloor(float delay)
+    {
+        OnEnterNextFloor.Invoke();
+        yield return new WaitForSeconds(delay);
+        CallResetPositionObject();
+        spawner.TestSpawner();
     }
 }
