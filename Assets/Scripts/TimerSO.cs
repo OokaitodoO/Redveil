@@ -23,6 +23,7 @@ public class TimerSO
         if (_timer >= _timeToAction)
         {
             Execute();
+            Debug.Log("Execute");
         }
     }
 
@@ -62,5 +63,10 @@ public class TimerSO
     {
         _isTimer = false;
         _timer = 0;
+    }
+
+    public void SetTimeToAction(float Time)
+    {
+        _timeToAction = Time;
     }
 }

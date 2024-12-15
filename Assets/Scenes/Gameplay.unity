@@ -3618,7 +3618,7 @@ MonoBehaviour:
   range: 40
   spawnMonsterAmount: 1
   navMeshSurface: {fileID: 2086476148}
-  monsterPrefabs: {fileID: 6632103567391244552, guid: 99dfc18b8bf1c76449607f8de0ab33f3, type: 3}
+  monsterPrefabs: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
 --- !u!4 &2126676990
 Transform:
   m_ObjectHideFlags: 0
@@ -3634,6 +3634,65 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &2509906395158523462
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 6.8015966
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.06
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -21.7548
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+      propertyPath: m_Name
+      value: Monster1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects:
+    - {fileID: 5606332319525809396, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+    - {fileID: 1885270127626068493, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3661,3 +3720,4 @@ SceneRoots:
   - {fileID: 701135854}
   - {fileID: 1536781697}
   - {fileID: 1033528174}
+  - {fileID: 2509906395158523462}
