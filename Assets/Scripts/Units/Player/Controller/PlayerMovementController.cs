@@ -1003,6 +1003,8 @@ public class PlayerMovementController : MonoBehaviour
         canMove = true;
         _canRunning = true;
         movementModel.ChangeSpeed(movementModel.walkingSpeed);
+        
+        input.EnableInput();
     }
 
     private void Update()
@@ -1114,5 +1116,11 @@ public class PlayerMovementController : MonoBehaviour
     {
         yield return new WaitForSeconds(delayTime);
         _canRunning = true;
+    }
+
+    public void CancelWalkingAnimation()
+    {
+        _animator.SetFloat("Y", 0);
+        _animator.SetFloat("X", 0);
     }
 }

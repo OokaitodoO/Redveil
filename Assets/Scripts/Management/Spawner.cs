@@ -25,16 +25,15 @@ public class Spawner : MonoBehaviour
 
     private void Start()
     {
-        for (int a = 0; a < spawnMonsterAmount; a++)
-        {
-            TestSpawner();
-        }
+        TestSpawner();
     }
 
     private void Update()
     {
         //For testing spawn system
+#if UNITY_EDITOR
         TestSpawnerWithKeyboard();
+#endif
     }
     
     /// <summary>
@@ -57,12 +56,17 @@ public class Spawner : MonoBehaviour
     /// </summary>
     public void TestSpawner()
     {
-        Vector3 result;
-        if (RandomPoint(transform.position, range, out result))
+        for (int a = 0; a < spawnMonsterAmount; a++)
         {
-            Instantiate(monsterPrefabs, result, Quaternion.identity);
-            _gameplayManager.AddMonsterRemaining(1);
+            Vector3 result;
+            if (RandomPoint(transform.position, range, out result))
+            {
+            
+                Instantiate(monsterPrefabs, result, Quaternion.identity);
+                //_gameplayManager.AddMonsterRemaining(1);
+            }
         }
+        
     }
     
     /// <summary>

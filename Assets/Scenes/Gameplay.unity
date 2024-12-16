@@ -1856,6 +1856,28 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6008058302272221456, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
   m_PrefabInstance: {fileID: 938513468}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &938513471 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 925254328953482954, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+  m_PrefabInstance: {fileID: 938513468}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ed75481dcb1a0d2468bc9888b2657c19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &938513476 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2348674597397257147, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+  m_PrefabInstance: {fileID: 938513468}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d8fdb88172fb2cb45a9f194204f8aac3, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1033528171
 GameObject:
   m_ObjectHideFlags: 0
@@ -2472,6 +2494,30 @@ MonoBehaviour:
       - m_Target: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
         m_TargetAssemblyTypeName: PlayerInputModel, Assembly-CSharp
         m_MethodName: DisableInput
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 938513471}
+        m_TargetAssemblyTypeName: PlayerGunController, Assembly-CSharp
+        m_MethodName: CancelAiming
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 1
+        m_CallState: 2
+      - m_Target: {fileID: 938513476}
+        m_TargetAssemblyTypeName: PlayerMovementController, Assembly-CSharp
+        m_MethodName: CancelWalkingAnimation
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3616,7 +3662,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   range: 40
-  spawnMonsterAmount: 1
+  spawnMonsterAmount: 3
   navMeshSurface: {fileID: 2086476148}
   monsterPrefabs: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
 --- !u!4 &2126676990
@@ -3634,65 +3680,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!1001 &2509906395158523462
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 0}
-    m_Modifications:
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 6.8015966
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 12.06
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -21.7548
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 3200608966682666263, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-      propertyPath: m_Name
-      value: Monster1
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects:
-    - {fileID: 5606332319525809396, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-    - {fileID: 1885270127626068493, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -3720,4 +3707,3 @@ SceneRoots:
   - {fileID: 701135854}
   - {fileID: 1536781697}
   - {fileID: 1033528174}
-  - {fileID: 2509906395158523462}

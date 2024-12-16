@@ -65,9 +65,7 @@ public class PlayerGunController : MonoBehaviour
             else if(input.actionAim.action.WasReleasedThisFrame())
             {
                 //Cancel aim
-                cameraStateController.ChangeState("aimGun", false);
-                _animator.SetBool("isAiming", false);
-                MultiAimConstraint.weight = 0;
+                CancelAiming();
             }
         }
     }
@@ -111,5 +109,15 @@ public class PlayerGunController : MonoBehaviour
     {
         var cameraTransform = Camera.main.transform;
         Debug.DrawRay(cameraTransform.position, cameraTransform.forward * gunShootRange, Color.red);
+    }
+
+    public void CancelAiming()
+    {
+        if (_animator.GetBool("isAiming"))
+        {
+            cameraStateController.ChangeState("aimGun", false);
+            _animator.SetBool("isAiming", false);
+            MultiAimConstraint.weight = 0;    
+        }
     }
 }

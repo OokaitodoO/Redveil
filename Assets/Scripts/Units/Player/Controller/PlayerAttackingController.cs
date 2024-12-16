@@ -156,10 +156,9 @@ public class PlayerAttackingController : MonoBehaviour
                     {
                         obj.GetComponent<IDamagable>().TakeDamage(damage);
                     }
-                    _canDamange = false;
                 }
             } 
-            
+            _canDamange = false;
         }
     }
 

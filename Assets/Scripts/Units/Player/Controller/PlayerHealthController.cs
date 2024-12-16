@@ -65,7 +65,7 @@ public class PlayerHealthController : ViewRegister, IDamagable
         return model;
     }
 
-#if true
+#if UNITY_EDITOR
     private void OnGUI()
     {
         if (GUI.Button(new Rect(new Vector2(10, 60), new Vector2(250, 20)), "Damage player"))

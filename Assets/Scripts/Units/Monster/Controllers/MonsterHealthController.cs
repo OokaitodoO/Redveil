@@ -10,9 +10,16 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     [Header("Individual")] 
     [SerializeField] private float currentHealth;
 
+    private GameplayManager _gameplayManager;
+    private void Awake()
+    {
+        _gameplayManager = GameObject.Find("GameplayManager").GetComponent<GameplayManager>();
+    }
+
     private void Start()
     {
         currentHealth = model.GetMaxHealth();
+        _gameplayManager.AddMonsterRemaining(1);
     }
 
     private void Update()
