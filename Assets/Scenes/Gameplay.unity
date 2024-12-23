@@ -1856,28 +1856,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 6008058302272221456, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
   m_PrefabInstance: {fileID: 938513468}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &938513471 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 925254328953482954, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
-  m_PrefabInstance: {fileID: 938513468}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ed75481dcb1a0d2468bc9888b2657c19, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
---- !u!114 &938513476 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 2348674597397257147, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
-  m_PrefabInstance: {fileID: 938513468}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 0}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d8fdb88172fb2cb45a9f194204f8aac3, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1 &1033528171
 GameObject:
   m_ObjectHideFlags: 0
@@ -2494,30 +2472,6 @@ MonoBehaviour:
       - m_Target: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
         m_TargetAssemblyTypeName: PlayerInputModel, Assembly-CSharp
         m_MethodName: DisableInput
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 938513471}
-        m_TargetAssemblyTypeName: PlayerGunController, Assembly-CSharp
-        m_MethodName: CancelAiming
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 938513476}
-        m_TargetAssemblyTypeName: PlayerMovementController, Assembly-CSharp
-        m_MethodName: CancelWalkingAnimation
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -3662,9 +3616,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   range: 40
-  spawnMonsterAmount: 3
+  spawnMonsterAmount: 5
   navMeshSurface: {fileID: 2086476148}
-  monsterPrefabs: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+  monsterPrefabs: {fileID: 8196762819407910511, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
 --- !u!4 &2126676990
 Transform:
   m_ObjectHideFlags: 0
