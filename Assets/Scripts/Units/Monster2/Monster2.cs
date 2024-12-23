@@ -1,0 +1,112 @@
+using UnityEngine;
+using System.Collections;
+
+public class Monster2 : MonoBehaviour
+{
+    [Header("Attributes")]
+    [SerializeField] private Transform MonsterPos;
+    [SerializeField] private Transform PlayerPos;
+    private TimerSO Delaytimer;
+    private TimerSO Spawntimer;
+    [Header("Bullet")] 
+    [SerializeField] private Transform Spawnpoint;
+    [SerializeField] private GameObject BulletPrefab;
+    [SerializeField] private float minSpawnTime = 4f;
+    [SerializeField] private float maxSpawnTime = 7f;
+    private bool finishDelay;
+    private bool spawned;
+    [Header("State")]
+    public MonsterState monsterState;
+    public enum MonsterState
+    {
+        Idle = 0,
+        Attack = 1,
+        Spawn = 2,
+        Delay = 3,
+    }
+    void Start()
+    {
+        monsterState = MonsterState.Attack;
+        PlayerPos = GameObject.FindWithTag("Player").transform;
+        Delaytimer = new TimerSO(2f);
+        Delaytimer.Register(FinishDelay);
+        Spawntimer = new TimerSO(2f);
+        Spawntimer.Register(FinishCooldownSpawn);
+    }
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        MonsterPos.LookAt(PlayerPos);
+        Delaytimer.UpdateTimer(Time.deltaTime);
+        Spawntimer.UpdateTimer(Time.deltaTime);
+        switch (monsterState)
+        {
+            case MonsterState.Idle:
+                Idle();
+                break;
+            case MonsterState.Attack:
+                Attack();
+                break;
+            case MonsterState.Spawn:
+                SpawnPrefab();
+                break;
+            case MonsterState.Delay:
+                Delay();
+                break;
+        }
+    }
+
+    public void Idle()
+    {
+        
+    }
+    public void Attack()
+    {
+        Transition(MonsterState.Spawn);
+    }
+    public void Delay()
+    {
+        if (finishDelay)
+        {
+            Transition(MonsterState.Attack);
+            finishDelay = false;
+        }
+    }
+    
+    public void SpawnPrefab()
+    {
+        if (Spawnpoint != null && spawned)
+        {
+            Instantiate(BulletPrefab, Spawnpoint.position, Spawnpoint.rotation);
+            spawned = false;
+            Transition(MonsterState.Delay);
+        }
+    }
+    private void FinishDelay()
+    {
+        finishDelay = true;
+    }
+
+    private void FinishCooldownSpawn()
+    {
+        spawned = true;
+    }
+    public void Transition(MonsterState NewState)
+    {
+        switch (NewState)
+        {
+            case MonsterState.Attack:
+                break;
+            case MonsterState.Delay:
+                Delaytimer.StartTime();
+                break;
+            case MonsterState.Spawn:
+                Spawntimer.SetTimeToAction(Random.Range(minSpawnTime, maxSpawnTime));
+                Spawntimer.StartTime();
+                break;
+        }
+        monsterState = NewState;
+    }
+    
+}
