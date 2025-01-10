@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class PlayerHealthController : ViewRegister, IDamagable
+public class PlayerHealthController : SubjectObserve, IDamagable
 {
     [Header("Models")] 
     public HealthModel model;

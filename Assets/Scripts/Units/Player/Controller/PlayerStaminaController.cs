@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-public class PlayerStaminaController : ViewRegister
+public class PlayerStaminaController : SubjectObserve
 {
     [Header("Models")] 
     public PlayerStaminaModel model;

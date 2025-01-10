@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class ViewRegister : MonoBehaviour
+public abstract class SubjectObserve : MonoBehaviour
 {
     // protected IView View;
     private readonly List<IView> _views = new List<IView>();
