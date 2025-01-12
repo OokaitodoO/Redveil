@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 2665387120808850022}
   - component: {fileID: 2907756634573073144}
   m_Layer: 8
-  m_Name: Monster2Bullet
+  m_Name: MiniMageBullet
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

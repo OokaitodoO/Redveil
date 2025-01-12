@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Monster2 : MonoBehaviour
+public class MiniMage : MonoBehaviour
 {
     [Header("Attributes")]
     [SerializeField] private Transform MonsterPos;
