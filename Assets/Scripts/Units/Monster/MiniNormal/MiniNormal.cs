@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public class Monster1 : MonoBehaviour
+public class MiniNormal : MonoBehaviour
 {
     [Header("Attributes")]
     [SerializeField] private Transform MonsterPos;
