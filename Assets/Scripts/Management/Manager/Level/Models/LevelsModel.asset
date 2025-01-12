@@ -12,5 +12,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6db46070470dde4ba2ff0a643321abb, type: 3}
   m_Name: LevelsModel
   m_EditorClassIdentifier: 
-  monsterData:
-  - {fileID: 11400000, guid: ea1628601b3fce949965cef74d240280, type: 2}
+  _currentFloor: 1
+  data:
+  - Level: 1
+    monsterData: {fileID: 11400000, guid: ea1628601b3fce949965cef74d240280, type: 2}
+  - Level: 2
+    monsterData: {fileID: 11400000, guid: 0c144fbbe8324024a9ea1c7f1866e756, type: 2}
+  - Level: 3
+    monsterData: {fileID: 11400000, guid: 94a15cebeba6151469bb66811e4b8feb, type: 2}
+  - Level: 4
+    monsterData: {fileID: 11400000, guid: 8dfa193b0cb4e0d41818b6b8f523fbc8, type: 2}
+  - Level: 5
+    monsterData: {fileID: 11400000, guid: 4253861bf1c50264e95be04d1a13a728, type: 2}

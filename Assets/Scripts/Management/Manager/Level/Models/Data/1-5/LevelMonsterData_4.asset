@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 6c7ffd52f5bb40b428f721eff4fe7253, type: 3}
-  m_Name: LevelMonsterData_1
+  m_Name: LevelMonsterData_4
   m_EditorClassIdentifier: 
   data:
-  - amount: 2
-    monsterPrefab: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
   - amount: 3
+    monsterPrefab: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+  - amount: 2
     monsterPrefab: {fileID: 8196762819407910511, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}

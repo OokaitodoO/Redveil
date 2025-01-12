@@ -14,6 +14,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   name: Sword1
   animation: {fileID: 22100000, guid: 315666df77f9adf4797dbc663f1b8286, type: 2}
-  damage: 10
+  damage: 20
   staminaUsed: 10
   timeToDamage: 0.4

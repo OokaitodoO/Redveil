@@ -72,6 +72,13 @@ public class LevelsModel : ScriptableObject
 
     public LevelMonsterData GetMonsterData()
     {
-        return data[CurrentFloor - 1].monsterData;
+        if (CurrentFloor > data.Count)
+        {
+            return data[data.Count].monsterData;
+        }
+        else
+        {
+            return data[CurrentFloor - 1].monsterData;
+        }
     }
 }

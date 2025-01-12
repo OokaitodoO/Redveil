@@ -1,0 +1,19 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7ffd52f5bb40b428f721eff4fe7253, type: 3}
+  m_Name: LevelMonsterData_9
+  m_EditorClassIdentifier: 
+  data:
+  - amount: 3
+    monsterPrefab: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+  - amount: 2
+    monsterPrefab: {fileID: 8196762819407910511, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}

@@ -3083,7 +3083,7 @@ MonoBehaviour:
   input: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
   ammoText: {fileID: 0}
   cameraStateController: {fileID: 0}
-  gunDamage: 35
+  gunDamage: 60
   gunShootRange: Infinity
   MAXAMMO: 4
   ammo: 0

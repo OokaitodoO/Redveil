@@ -65,24 +65,18 @@ public class Spawner : MonoBehaviour
     /// </summary>
     public void TestSpawner()
     {
-        for (int a = 0; a < spawnMonsterAmount; a++)
+        Vector3 result;
+        //Spawn monster
+        foreach (MonsterData data in levelModel.GetMonsterData().data)
         {
-            Vector3 result;
-            //Spawn monster
-            foreach (MonsterData data in levelModel.GetMonsterData().data)
+            for (int i = 0; i  < data.Amount; i ++)
             {
-                Debug.Log($"Spawn");
-                for (int i = 0; a < data.Amount; a++)
+                if (RandomPoint(transform.position, range, out result))
                 {
-                    if (RandomPoint(transform.position, range, out result))
-                    {
-                        Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
-                    }
+                    Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
                 }
             }
-            
         }
-        
     }
     
     /// <summary>

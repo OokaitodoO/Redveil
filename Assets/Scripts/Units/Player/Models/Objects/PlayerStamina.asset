@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: PlayerStamina
   m_EditorClassIdentifier: 
   MAXSTAMINA: 100
-  currentStamina: 67.23009
-  regenRate: 2.8
+  currentStamina: 75.223656
+  regenRate: 5
