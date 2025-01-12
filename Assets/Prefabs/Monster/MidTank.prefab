@@ -217,7 +217,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4369394108717016007}
   m_Layer: 8
-  m_Name: ArmorSpawn
+  m_Name: ArmorPos
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -502,6 +502,7 @@ MonoBehaviour:
   ArmorPos: {fileID: 4369394108717016007}
   SeeAreaPos: {fileID: 6006125775165361175}
   MonsterSpeed: 3
+  ArmorOn: 0
   playerLayer:
     serializedVersion: 2
     m_Bits: 64

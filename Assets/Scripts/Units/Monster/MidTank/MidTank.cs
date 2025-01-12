@@ -1,3 +1,4 @@
+using UnityEditor.UI;
 using UnityEngine;
 
 public class MidTank : MonoBehaviour
@@ -6,9 +7,10 @@ public class MidTank : MonoBehaviour
     [SerializeField] private Transform MonsterPos;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private UnityEngine.AI.NavMeshAgent navMeshAgent;
-    [SerializeField] private Transform ArmorPos;
+    public Transform ArmorPos;
     [SerializeField] private Transform SeeAreaPos;
     [SerializeField] private int MonsterSpeed = 3;
+    [SerializeField] private bool ArmorOn;
     public LayerMask playerLayer;
     [SerializeField] private GameObject ArmorPrefab;
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
@@ -69,23 +71,31 @@ public class MidTank : MonoBehaviour
     }
     public void Attack()
     {
-        
+        SetSpeed();
+        Transition(MonsterState.Delay);
     }
 
     public void Armor()
     {
-        
+        if (!ArmorOn)
+        {
+            Instantiate(ArmorPrefab, ArmorPos.position, ArmorPos.rotation,transform);
+            ArmorOn = true;
+            Transition(MonsterState.Attack);
+        }
     }
     public void Delay()
     {
-        
+        SetSpeed();
     }
 
     public void Transition(MonsterState NewState)
     {
         switch (NewState)
         {
-            
+            case MonsterState.Attack:
+                ArmorOn = false;
+                break;
         }
         monsterState = NewState;
     }
@@ -99,6 +109,14 @@ public class MidTank : MonoBehaviour
             MonsterSpeed = 3;
         }
         else if (monsterState == MonsterState.Idle)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Attack)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Delay)
         {
             MonsterSpeed = 0;
         }
