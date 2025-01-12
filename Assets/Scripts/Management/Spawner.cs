@@ -2,10 +2,14 @@ using System;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class Spawner : MonoBehaviour
 {
+    [Header("Models")] 
+    [SerializeField] private LevelsModel levelModel;
+    
     [Header("Settings")] 
     [SerializeField] private float range;
     [SerializeField] private int spawnMonsterAmount;
@@ -26,6 +30,11 @@ public class Spawner : MonoBehaviour
     private void Start()
     {
         TestSpawner();
+
+        if (levelModel.CurrentFloor == 0)
+        {
+            levelModel.SetFloor(1);
+        }
     }
 
     private void Update()
@@ -59,12 +68,19 @@ public class Spawner : MonoBehaviour
         for (int a = 0; a < spawnMonsterAmount; a++)
         {
             Vector3 result;
-            if (RandomPoint(transform.position, range, out result))
+            //Spawn monster
+            foreach (MonsterData data in levelModel.GetMonsterData().data)
             {
-            
-                Instantiate(monsterPrefabs, result, Quaternion.identity);
-                //_gameplayManager.AddMonsterRemaining(1);
+                Debug.Log($"Spawn");
+                for (int i = 0; a < data.Amount; a++)
+                {
+                    if (RandomPoint(transform.position, range, out result))
+                    {
+                        Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
+                    }
+                }
             }
+            
         }
         
     }

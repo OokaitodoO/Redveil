@@ -1,10 +1,39 @@
+using System;
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-[CreateAssetMenu(fileName = "LevelsModel", menuName = "Scriptable Objects/LevelsModel")]
+[CreateAssetMenu(fileName = "LevelsModel", menuName = "Scriptable Objects/Level/LevelsModel")]
 public class LevelsModel : ScriptableObject
 {
-    public int CurrentFloor { get; private set;}
+    [SerializeField] private int _currentFloor;
+    public int CurrentFloor
+    {
+        get { return _currentFloor;}
+    }
     public int EnemyCount { get; private set;}
+
+    [Tooltip("Sort by Level")]
+    public List<LevelMonsterDataStruct> data;
+
+    [Serializable]
+    public class LevelMonsterDataStruct
+    {
+        public int Level;
+        public LevelMonsterData monsterData;
+    }
+    private void OnValidate()
+    {
+        _currentFloor = 1;
+        
+        if (data != null)
+        {
+            for (int i = 0; i < data.Count; i++)
+            {
+                data[i].Level = i + 1;
+            }
+        }
+    }
 
     public void DecreaseEnemyCount()
     {
@@ -28,16 +57,21 @@ public class LevelsModel : ScriptableObject
     
     public void ResetFloor()
     {
-        CurrentFloor = 0;
+        _currentFloor = 0;
     }
     
     public void NextFloor()
     {
-        CurrentFloor += 1;
+        _currentFloor += 1;
     }
 
     public void SetFloor(int destination)
     {
-        CurrentFloor = destination;
+        _currentFloor = destination;
+    }
+
+    public LevelMonsterData GetMonsterData()
+    {
+        return data[CurrentFloor - 1].monsterData;
     }
 }

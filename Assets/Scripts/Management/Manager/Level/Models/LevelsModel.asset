@@ -12,3 +12,5 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6db46070470dde4ba2ff0a643321abb, type: 3}
   m_Name: LevelsModel
   m_EditorClassIdentifier: 
+  monsterData:
+  - {fileID: 11400000, guid: ea1628601b3fce949965cef74d240280, type: 2}
