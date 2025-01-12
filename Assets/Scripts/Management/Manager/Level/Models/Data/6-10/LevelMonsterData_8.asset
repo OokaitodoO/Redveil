@@ -13,5 +13,7 @@ MonoBehaviour:
   m_Name: LevelMonsterData_8
   m_EditorClassIdentifier: 
   data:
-  - amount: 2
+  - amount: 5
+    monsterPrefab: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+  - amount: 1
     monsterPrefab: {fileID: 8196762819407910511, guid: ba9f624b2891d4942a011abeb3b7c68d, type: 3}

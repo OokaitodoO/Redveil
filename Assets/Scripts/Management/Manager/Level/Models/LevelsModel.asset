@@ -24,3 +24,13 @@ MonoBehaviour:
     monsterData: {fileID: 11400000, guid: 8dfa193b0cb4e0d41818b6b8f523fbc8, type: 2}
   - Level: 5
     monsterData: {fileID: 11400000, guid: 4253861bf1c50264e95be04d1a13a728, type: 2}
+  - Level: 6
+    monsterData: {fileID: 11400000, guid: 01def822cee8b544086fd663b9507dca, type: 2}
+  - Level: 7
+    monsterData: {fileID: 11400000, guid: 249a10cae7a091b47b38ec370a48a790, type: 2}
+  - Level: 8
+    monsterData: {fileID: 11400000, guid: 66aa2349b880b97478d5a277d6be80d5, type: 2}
+  - Level: 9
+    monsterData: {fileID: 11400000, guid: 71af01ec09c024d429f118f8d007baa0, type: 2}
+  - Level: 10
+    monsterData: {fileID: 11400000, guid: cd1cf3b203be3824b81ae2ad88744370, type: 2}

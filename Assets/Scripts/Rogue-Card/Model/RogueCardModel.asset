@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3d03c1e50056f2248ade29e421d92443, type: 3}
+  m_Name: RogueCardModel
+  m_EditorClassIdentifier: 
+  data:
+  - {fileID: 11400000, guid: 777527f834c2d92479abf8836ea9305e, type: 2}
+  - {fileID: 11400000, guid: b0fd216648dc9ad428db7083b024e53a, type: 2}
+  - {fileID: 11400000, guid: d929a0122971b2e438234fdb857dd62f, type: 2}
+  - {fileID: 11400000, guid: 9a0f52f1fcb7c18449c4e2124a7f240e, type: 2}
+  - {fileID: 11400000, guid: c5db7fe7d32c7bd4397d5a0c0fc93f88, type: 2}
+  - {fileID: 11400000, guid: 271cb5311fdb4b44ab2c3227cbe4006c, type: 2}
+  - {fileID: 11400000, guid: 31abf28b128aabf4e931d2e3da5f94b9, type: 2}
+  - {fileID: 11400000, guid: 14e6e3acb1a0ad6439719f62251c8321, type: 2}
+  - {fileID: 11400000, guid: 5f9cb208407d88c4d875286db2e17558, type: 2}
+  - {fileID: 11400000, guid: 01dfad8192081f84fac6f862788e9a1e, type: 2}
+  - {fileID: 11400000, guid: 05464e725e10eaf429d3f49ca2fc697d, type: 2}
+  - {fileID: 11400000, guid: 56e4d7e27e98f514bad9da96f2e9dc02, type: 2}
+  - {fileID: 11400000, guid: a8aec73da12eab04bbcb96d519abc1b9, type: 2}
+  - {fileID: 11400000, guid: 51a27eac501e79741956720205b8b0d1, type: 2}
+  - {fileID: 11400000, guid: c6962c3d9f6f2e24ea4449ed617a8f36, type: 2}
