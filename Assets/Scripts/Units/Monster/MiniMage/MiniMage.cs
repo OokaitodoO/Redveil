@@ -1,7 +1,7 @@
 using UnityEngine;
 using System.Collections;
 
-public class Monster2 : MonoBehaviour
+public class MiniMage : MonoBehaviour
 {
     [Header("Attributes")]
     [SerializeField] private Transform MonsterPos;
@@ -65,14 +65,6 @@ public class Monster2 : MonoBehaviour
     {
         Transition(MonsterState.Spawn);
     }
-    public void Delay()
-    {
-        if (finishDelay)
-        {
-            Transition(MonsterState.Attack);
-            finishDelay = false;
-        }
-    }
     
     public void SpawnPrefab()
     {
@@ -81,6 +73,14 @@ public class Monster2 : MonoBehaviour
             Instantiate(BulletPrefab, Spawnpoint.position, Spawnpoint.rotation);
             spawned = false;
             Transition(MonsterState.Delay);
+        }
+    }
+    public void Delay()
+    {
+        if (finishDelay)
+        {
+            Transition(MonsterState.Attack);
+            finishDelay = false;
         }
     }
     private void FinishDelay()
