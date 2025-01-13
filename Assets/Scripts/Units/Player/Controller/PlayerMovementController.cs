@@ -1018,7 +1018,7 @@ public class PlayerMovementController : MonoBehaviour
             if (_isGrounded && canMove)
             {
                 //Jumping
-                if (input.actionJumping.action.WasPressedThisFrame() && !_animator.GetBool("isRolling")
+                /*if (input.actionJumping.action.WasPressedThisFrame() && !_animator.GetBool("isRolling")
                                                                      && !_animator.GetBool("isHealing"))
                 {
                     if (_staminaController.GetModel().CheckStaminaEnough(jumpStaminaUsed))
@@ -1028,7 +1028,7 @@ public class PlayerMovementController : MonoBehaviour
                         //Decrease stamina
                         _staminaController.DecreaseStamina(jumpStaminaUsed);
                     }
-                }
+                }*/
 
                 //Walking and Running
                 if (rawInput.magnitude >= 0.1)

@@ -9,6 +9,7 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
 
     [Header("Individual")] 
     [SerializeField] private float currentHealth;
+    private bool _canDamage; 
 
     private GameplayManager _gameplayManager;
     private void Awake()
@@ -20,6 +21,8 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     {
         currentHealth = model.GetMaxHealth();
         _gameplayManager.AddMonsterRemaining(1);
+
+        _canDamage = true;
     }
 
     private void Update()
@@ -32,7 +35,7 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
 
     public void TakeDamage(float damage)
     {
-        if (model.IsAlive(currentHealth))
+        if (model.IsAlive(currentHealth) && _canDamage)
         {
             currentHealth -= damage;
         }
@@ -45,5 +48,14 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     public float GetCurrentHealth()
     {
         return currentHealth;
+    }
+
+    /// <summary>
+    /// Use for set monster can take damage or not.
+    /// </summary>
+    /// <param name="value">Ture, can take damage. False, can not take damage</param>
+    public void SetCanDamage(bool value)
+    {
+        _canDamage = value;
     }
 }

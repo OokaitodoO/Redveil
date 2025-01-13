@@ -19,7 +19,7 @@ public class LevelsModel : ScriptableObject
     [Serializable]
     public class LevelMonsterDataStruct
     {
-        public int Level;
+        public int Floor;
         public LevelMonsterData monsterData;
     }
     private void OnValidate()
@@ -30,7 +30,7 @@ public class LevelsModel : ScriptableObject
         {
             for (int i = 0; i < data.Count; i++)
             {
-                data[i].Level = i + 1;
+                data[i].Floor = i + 1;
             }
         }
     }
