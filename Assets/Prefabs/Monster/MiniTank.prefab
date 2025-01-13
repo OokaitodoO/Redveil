@@ -401,7 +401,7 @@ CapsuleCollider:
   m_Radius: 0.54
   m_Height: 2.36
   m_Direction: 1
-  m_Center: {x: 0, y: 0.92, z: 0}
+  m_Center: {x: 0, y: 0.41, z: 0}
 --- !u!195 &1787214237090739608
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -522,6 +522,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: -7511558181221131132, guid: f5832f567d14348448a6fc7168261c36, type: 3}
+      propertyPath: 'm_Materials.Array.data[0]'
+      value: 
+      objectReference: {fileID: 2100000, guid: f85831352ff3c70469cc8cd8a658cdde, type: 2}
     - target: {fileID: 919132149155446097, guid: f5832f567d14348448a6fc7168261c36, type: 3}
       propertyPath: m_Name
       value: Dev4_minion1_norig

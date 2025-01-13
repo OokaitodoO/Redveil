@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Armor : MonoBehaviour
 {
-    
+    public float ArmorHp;
     void Start()
     {
         
@@ -11,6 +11,9 @@ public class Armor : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-       
+        if (ArmorHp <= 0)
+        {
+            Destroy(gameObject);
+        }
     }
 }
