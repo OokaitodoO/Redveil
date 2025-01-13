@@ -1792,6 +1792,10 @@ PrefabInstance:
       propertyPath: cameraStateController
       value: 
       objectReference: {fileID: 180417736}
+    - target: {fileID: 2348674597397257147, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: runningStaminaUsed
+      value: 6.6
+      objectReference: {fileID: 0}
     - target: {fileID: 5066691249108019863, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: m_Name
       value: Player
