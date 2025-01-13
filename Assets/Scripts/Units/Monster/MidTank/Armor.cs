@@ -15,5 +15,10 @@ public class Armor : MonoBehaviour
         {
             Destroy(gameObject);
         }
+
+        if (Input.GetKeyDown(KeyCode.M))
+        {
+            ArmorHp = 0;
+        }
     }
 }
