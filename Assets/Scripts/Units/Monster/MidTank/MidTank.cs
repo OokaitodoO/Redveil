@@ -1,3 +1,4 @@
+using UnityEditor.UI;
 using UnityEngine;
 
 public class MidTank : MonoBehaviour
@@ -6,12 +7,28 @@ public class MidTank : MonoBehaviour
     [SerializeField] private Transform MonsterPos;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private UnityEngine.AI.NavMeshAgent navMeshAgent;
-    [SerializeField] private Transform ArmorPos;
+    public Transform ArmorPos;
     [SerializeField] private Transform SeeAreaPos;
     [SerializeField] private int MonsterSpeed = 3;
-    public LayerMask playerLayer;
-    [SerializeField] private GameObject ArmorPrefab;
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
+    public LayerMask playerLayer;
+    [Header("Armor")]
+    [SerializeField] private GameObject ArmorPrefab;
+    [SerializeField] private bool ArmorOn;
+    [SerializeField] private float HpArmor;
+    private Armor ArmorScript;
+    [Header("Attack")]
+    [SerializeField] private GameObject AtkWave;
+    private Vector3 scale = new Vector3(0.5f,0.5f,0.5f);
+    private bool stop;
+    private float timer;
+    [Header("Timer")]
+    //Delay
+    private TimerSO Delaytimer;
+    private bool FinishDelay;
+    //Armorbreak
+    private TimerSO DelayArmor;
+    private bool FinishDelayArmor;
     [Header("State")]
     public MonsterState monsterState;
     public enum MonsterState
@@ -24,9 +41,14 @@ public class MidTank : MonoBehaviour
     }
     void Start()
     {
+        FinishDelayArmor = true;
         PlayerPos = GameObject.FindWithTag("Player").transform;
         monsterState = MonsterState.Chasing;
         SetSpeed();
+        Delaytimer = new TimerSO(4f);
+        Delaytimer.Register(Finishdelay);
+        DelayArmor = new TimerSO(20f);
+        DelayArmor.Register(FinishdelayArmor);
     }
 
     // Update is called once per frame
@@ -34,6 +56,17 @@ public class MidTank : MonoBehaviour
     {
         navMeshAgent.destination = PlayerPos.position;
         Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, CubeHalf, Quaternion.identity ,playerLayer);
+        Delaytimer.UpdateTimer(Time.deltaTime);
+        DelayArmor.UpdateTimer(Time.deltaTime);
+        if (ArmorOn && ArmorScript != null)
+        {
+            HpArmor = ArmorScript.ArmorHp;
+            if (HpArmor <= 0)
+            {
+                ArmorOn = false;
+                DelayArmor.StartTime();
+            }
+        }
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -64,28 +97,73 @@ public class MidTank : MonoBehaviour
         SetSpeed();
         if (player.Length != 0)
         {
-            Transition(MonsterState.Armor);
+            if (!ArmorOn && FinishDelayArmor)
+            {
+                Transition(MonsterState.Armor);
+                FinishDelayArmor = false;
+            }
+            else 
+            {
+                Transition(MonsterState.Attack);
+            }
         }
     }
     public void Attack()
     {
-        
+        SetSpeed();
+        if (!stop)
+        {
+            timer += Time.deltaTime * 0.5f;
+            if (timer <= 0.2f)
+            {
+                AtkWave.transform.localScale += scale;
+            }
+            else if(timer > 0.2f && timer <= 0.4f)
+            {
+                AtkWave.transform.localScale -= scale;
+            }
+            else
+            {
+                stop = true;
+            }
+        }
+        else if (stop)
+        {
+            Transition(MonsterState.Delay);
+        }
     }
 
     public void Armor()
     {
-        
+        if (!ArmorOn)
+        {
+            GameObject armorInstance = Instantiate(ArmorPrefab, ArmorPos.position, ArmorPos.rotation,transform);
+            ArmorScript = armorInstance.GetComponent<Armor>();
+            ArmorOn = true;
+            Transition(MonsterState.Chasing);
+        }
     }
     public void Delay()
     {
-        
+        SetSpeed();
+        if (FinishDelay)
+        {
+            Transition(MonsterState.Chasing);
+            FinishDelay = false;
+        }
     }
 
     public void Transition(MonsterState NewState)
     {
         switch (NewState)
         {
-            
+            case MonsterState.Attack:
+                break;
+            case MonsterState.Delay:
+                Delaytimer.StartTime();
+                stop = false;
+                timer = 0;
+                break;
         }
         monsterState = NewState;
     }
@@ -102,10 +180,26 @@ public class MidTank : MonoBehaviour
         {
             MonsterSpeed = 0;
         }
+        else if (monsterState == MonsterState.Attack)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Delay)
+        {
+            MonsterSpeed = 0;
+        }
     }
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireCube(SeeAreaPos.position,CubeHalf * 2);
     }
-    
+    public void Finishdelay()
+    {
+        FinishDelay = true;
+    }
+
+    public void FinishdelayArmor()
+    {
+        FinishDelayArmor = true;
+    }
 }

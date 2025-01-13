@@ -1,0 +1,177 @@
+using UnityEngine;
+
+public class MiniTank : MonoBehaviour
+{
+    [Header("Attributes")]
+    [SerializeField] private Transform MonsterPos;
+    [SerializeField] private Transform PlayerPos;
+    [SerializeField] private UnityEngine.AI.NavMeshAgent navMeshAgent;
+    [SerializeField] private Transform SeeAreaPos;
+    [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
+    [SerializeField] private int MonsterSpeed = 1;
+    public LayerMask playerLayer;
+    //prepare
+    private TimerSO Preparetimer;
+    private bool FinishPrepare;
+    private int[] RotateDirectionArray = {-1,1};
+    private int RotateDirection;
+    //delay
+    private TimerSO Delaytimer;
+    private bool FinishDelay;
+    //Idle
+    private TimerSO Idletimer;
+    public enum MonsterState
+    {
+        Idle = 0,
+        Chasing = 1,
+        Attack = 2,
+        Delay = 3,
+        Prepare = 4,
+    }
+    [Header("State")]
+    public MonsterState monsterState;
+    void Start()
+    {
+        PlayerPos = GameObject.FindWithTag("Player").transform;
+        monsterState = MonsterState.Chasing;
+        SetSpeed();
+        Preparetimer = new TimerSO(2f);
+        Preparetimer.Register(Finishprepare);
+        Delaytimer = new TimerSO(2f);
+        Delaytimer.Register(Finishdelay);
+        Idletimer = new TimerSO(2f);
+        Idletimer.Register(Finishidle);
+    }
+
+    // Update is called once per frame
+    void FixedUpdate()
+    {
+        navMeshAgent.destination = PlayerPos.position;
+        Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, CubeHalf, Quaternion.identity ,playerLayer);
+        Preparetimer.UpdateTimer(Time.deltaTime);
+        Delaytimer.UpdateTimer(Time.deltaTime);
+        Idletimer.UpdateTimer(Time.deltaTime);
+        switch (monsterState)
+        {
+            case MonsterState.Idle:
+                Idle(Player);
+                break;
+            case MonsterState.Chasing:
+                Chasing(Player);
+                break;
+            case MonsterState.Attack:
+                Attack();
+                break;
+            case MonsterState.Delay:
+                Delay();
+                break;
+            case MonsterState.Prepare:
+                Prepare();
+                break;
+        }
+    }
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.DrawWireCube(SeeAreaPos.position,CubeHalf * 2);
+    }
+
+    public void Idle(Collider[] player)
+    {
+        SetSpeed();
+    }
+    public void Chasing(Collider[] player)
+    {
+        SetSpeed();
+        if (player.Length != 0)
+        {
+            Transition(MonsterState.Prepare);
+        }
+    }
+
+    public void Prepare()
+    {
+        SetSpeed();
+        if (!FinishPrepare)
+        {
+            MonsterPos.RotateAround(PlayerPos.position,MonsterPos.up,RotateDirection);
+            MonsterPos.LookAt(PlayerPos);
+        }
+        else if (FinishPrepare)
+        {
+            Transition(MonsterState.Attack);
+            FinishPrepare = false;
+        }
+        
+    }
+    public void Attack()
+    {
+        Transition(MonsterState.Delay);
+    }
+    
+    public void Delay()
+    {
+        if (!FinishDelay)
+        {
+            MonsterPos.position += MonsterPos.forward * -1f * Time.deltaTime;
+        }
+        else if (FinishDelay)
+        {
+            Transition(MonsterState.Idle);
+            FinishDelay = false;
+        }
+    }
+    
+
+    public void SetSpeed()
+    {
+        navMeshAgent.speed = MonsterSpeed;
+        if (monsterState == MonsterState.Chasing)
+        {
+            MonsterSpeed = 1;
+        }
+        else if (monsterState == MonsterState.Idle)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Prepare)
+        {
+            MonsterSpeed = 0;
+        }
+    }
+
+    public void Finishprepare()
+    {
+        FinishPrepare = true;
+    }
+
+    public void Finishdelay()
+    {
+        FinishDelay = true;
+    }
+
+    public void Finishidle()
+    {
+        Transition(MonsterState.Chasing);
+    }
+
+    public void Transition(MonsterState NewState)
+    {
+        switch (NewState)
+        {
+            case MonsterState.Prepare:
+                Preparetimer.SetTimeToAction(Random.Range(0, 4));
+                Preparetimer.StartTime();
+                RotateDirection = RotateDirectionArray[Random.Range((int)0, (int)2)];
+                break;
+            case MonsterState.Delay:
+                MonsterPos.LookAt(PlayerPos);
+                Delaytimer.StartTime();
+                break;
+            case MonsterState.Idle:
+                Idletimer.StartTime();
+                break;
+            
+        }
+        monsterState = NewState;
+    }
+}
