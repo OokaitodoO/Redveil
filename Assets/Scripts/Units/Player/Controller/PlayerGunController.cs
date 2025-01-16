@@ -16,8 +16,10 @@ public class PlayerGunController : MonoBehaviour
     
     [Header("Properties")]
     public float gunDamage;
+    private float originGunDamage;
     public float gunShootRange;
     public int MAXAMMO;
+    private float originMaxAmmo;
     public int ammo;
     public LayerMask enemyLayer;
     
@@ -35,6 +37,10 @@ public class PlayerGunController : MonoBehaviour
         //Init ammo
         ammo = MAXAMMO;
         ammoText.SetText(ammo.ToString());
+
+        //Rogue-Card init
+        originGunDamage = gunDamage;
+        originMaxAmmo = MAXAMMO;
     }
 
     // Update is called once per frame
@@ -119,5 +125,10 @@ public class PlayerGunController : MonoBehaviour
             _animator.SetBool("isAiming", false);
             MultiAimConstraint.weight = 0;    
         }
+    }
+
+    public void ATKUp(float value)
+    {
+        gunDamage += value;
     }
 }

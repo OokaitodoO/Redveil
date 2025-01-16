@@ -5,4 +5,5 @@ public class RogueCardData : ScriptableObject
 {
     public RogueCardType title;
     public string description;
+    public RogueCardAbility ability;
 }

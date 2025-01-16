@@ -140,9 +140,37 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1929410233}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 630832305}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 14758265}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: TakeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: RogueCardView, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -249,6 +277,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2090693740407588435, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
   m_PrefabInstance: {fileID: 14758261}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &14758265 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+  m_PrefabInstance: {fileID: 14758261}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14758264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b21f027fc475bce4bba5a290e1fbb8fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &56650800
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2865,6 +2904,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1733085329 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+  m_PrefabInstance: {fileID: 807817908362765143}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733085324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b21f027fc475bce4bba5a290e1fbb8fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1785328776
 GameObject:
   m_ObjectHideFlags: 0
@@ -3058,9 +3108,37 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1733085328}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 630832305}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1929410235}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: TakeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: RogueCardView, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3095,7 +3173,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 500
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_LocalPosition.y
@@ -3167,6 +3245,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 2090693740407588435, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
   m_PrefabInstance: {fileID: 1929410231}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1929410235 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+  m_PrefabInstance: {fileID: 1929410231}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929410234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b21f027fc475bce4bba5a290e1fbb8fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &2019229840
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3558,9 +3647,37 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 14758262}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 630832305}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Target
+      value: 
+      objectReference: {fileID: 1733085329}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
+      value: TakeCard
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
+      value: RogueCardView, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -3595,7 +3712,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -500
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_LocalPosition.y

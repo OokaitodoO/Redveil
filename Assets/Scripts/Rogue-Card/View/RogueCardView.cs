@@ -39,4 +39,9 @@ public class RogueCardView : MonoBehaviour
     {
         return data;
     }
+
+    public void TakeCard()
+    {
+        data.ability.PowerUp();
+    }
 }
