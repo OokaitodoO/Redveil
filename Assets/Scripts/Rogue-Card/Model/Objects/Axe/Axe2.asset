@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: 2
   description: Break ammor +1%
+  ability: {fileID: 11400000, guid: 27ef49f9796848e47b455428bb45aba4, type: 2}

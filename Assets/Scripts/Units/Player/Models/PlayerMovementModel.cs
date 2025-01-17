@@ -14,6 +14,9 @@ public class PlayerMovementModel : ScriptableObject
     public float rollingForce = 10f;
     public float turnSmoothTime = 0.25f;
     private float turnSmoothVelocity;
+    
+    //Rogue-Card 
+    private float _increaseMoveSpeed;
 
     public void ChangeSpeed(float speed)
     {
@@ -32,7 +35,7 @@ public class PlayerMovementModel : ScriptableObject
 
         if (rb.linearVelocity.magnitude <= maxWalkVelocity)
         {
-            rb.linearVelocity += moveDir.normalized * (currentSpeed * Time.deltaTime);
+            rb.linearVelocity += moveDir.normalized * ((currentSpeed + _increaseMoveSpeed) * Time.deltaTime);
         }
     }
     
@@ -46,7 +49,7 @@ public class PlayerMovementModel : ScriptableObject
 
         if (rb.linearVelocity.magnitude <= maxRunVelocity)
         {
-            rb.linearVelocity += moveDir.normalized * (currentSpeed * Time.deltaTime);
+            rb.linearVelocity += moveDir.normalized * ((currentSpeed + _increaseMoveSpeed) * Time.deltaTime);
         }
     }
 
@@ -54,6 +57,10 @@ public class PlayerMovementModel : ScriptableObject
     {
         rb.AddForce(player.up * jumpingForce, ForceMode.Impulse);
     }
-    
+
+    public void IncreaseMoveSpeed(float value)
+    {
+        _increaseMoveSpeed = value;
+    }
 
 }

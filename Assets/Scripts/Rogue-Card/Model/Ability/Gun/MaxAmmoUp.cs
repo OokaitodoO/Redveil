@@ -7,7 +7,8 @@ namespace PowerUp.Gun
     {
         public override void PowerUp()
         {
-            throw new System.NotImplementedException();
+            var player = GameObject.FindWithTag("Player").GetComponent<PlayerGunController>();
+            player.MaxAmmoUp(1);
         }
     }
 }

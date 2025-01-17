@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class PlayerHealthController : SubjectObserve, IDamagable
 {
@@ -8,8 +9,14 @@ public class PlayerHealthController : SubjectObserve, IDamagable
     public PlayerInputModel input;
     private PlayerHealthView _view;
 
+    [FormerlySerializedAs("MAXPOTION")]
     [Header("Potion")] 
-    public readonly int MAXPOTION = 4;
+    [SerializeField] private int _maxPotion = 4;
+    public int MaxPotion
+    {
+        get { return _maxPotion; }
+        private set { _maxPotion = value; }
+    }
     public int potionAmount;
     public float efficiency;
     
@@ -19,7 +26,7 @@ public class PlayerHealthController : SubjectObserve, IDamagable
     {
         model.Init();
         
-        potionAmount = MAXPOTION;
+        potionAmount = _maxPotion;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -53,6 +60,26 @@ public class PlayerHealthController : SubjectObserve, IDamagable
     {
         potionAmount--;
     }
+    
+    public void IncreasePotion(int value)
+    {
+        int possible = potionAmount + value;
+        if (possible < _maxPotion)
+        {
+            potionAmount += value;
+        }
+    }
+
+    public void Recovery()
+    {
+        model.IncreaseHP(model.MAXHP);
+        NotifyObserver();
+    }
+
+    public void IncreaseMaxPotion(int value)
+    {
+        _maxPotion += value;
+    }
 
     public void TakeDamage(float damage)
     {
@@ -64,6 +91,8 @@ public class PlayerHealthController : SubjectObserve, IDamagable
     {
         return model;
     }
+
+    
 
 #if UNITY_EDITOR
     private void OnGUI()

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: 2
   description: ATK +5%
+  ability: {fileID: 11400000, guid: 4678890c603c754489061e54de74b1c9, type: 2}

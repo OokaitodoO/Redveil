@@ -18,8 +18,8 @@ public class UIPotion : MonoBehaviour, IView
         _controller.Register(this);
 
         //Set max value
-        potionBar.maxValue = _controller.MAXPOTION;
-        easePotionBar.maxValue = _controller.MAXPOTION;
+        potionBar.maxValue = _controller.MaxPotion;
+        easePotionBar.maxValue = _controller.MaxPotion;
         
         //Set value
         potionBar.value = _controller.potionAmount;

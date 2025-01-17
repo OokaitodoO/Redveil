@@ -24,6 +24,10 @@ public class PlayerAttackingController : MonoBehaviour
     public Animator weaponAnimator;
     public float pushCharacterForce;
     public float timeToResetCombo;
+
+    [Header("Power Up")]
+    private float _swordDamageIncrease;
+    private float _axeDamageIncrease;
     
 
     private enum WeaponType
@@ -106,10 +110,10 @@ public class PlayerAttackingController : MonoBehaviour
                 switch (_currentWeapon)
                 {
                     case WeaponType.Sword:
-                        ApplyDamage(swordCombo[_comboCounter].damage, swordCombo[_comboCounter].timeToDamage);
+                        ApplyDamage(swordCombo[_comboCounter].damage + _swordDamageIncrease, swordCombo[_comboCounter].timeToDamage);
                         break;
                     case WeaponType.Axe:
-                        ApplyDamage(axeCombo[_comboCounter].damage, axeCombo[_comboCounter].timeToDamage);
+                        ApplyDamage(axeCombo[_comboCounter].damage + _axeDamageIncrease, axeCombo[_comboCounter].timeToDamage);
                         break;
                 }
             }
@@ -183,6 +187,24 @@ public class PlayerAttackingController : MonoBehaviour
         {
             _comboCounter = 0;
         }
+    }
+
+    /// <summary>
+    /// Use for Rogue-Card system to power up weapon damage.
+    /// </summary>
+    /// <param name="weaponType">String "sword" or "axe"</param>
+    /// <param name="damage">Damage value for increase base damage</param>
+    public void IncreaseDamage(string weaponType, float damage)
+    {
+        switch (weaponType)
+        {
+            case "sword":
+                _swordDamageIncrease = damage;
+                break;
+            case "axe":
+                _axeDamageIncrease = damage;
+                break;
+        }    
     }
 
 #if UNITY_EDITOR

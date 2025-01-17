@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: 3
   description: Potion +1
+  ability: {fileID: 11400000, guid: c306dbcfd127f0541a15052f557b79d4, type: 2}

@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: 1
   description: Crit +25%
+  ability: {fileID: 11400000, guid: 3ec699becbc35f9479ec4f4f0cee19b7, type: 2}

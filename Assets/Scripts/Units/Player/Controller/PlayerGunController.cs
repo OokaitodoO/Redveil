@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 
-public class PlayerGunController : MonoBehaviour
+public class PlayerGunController : MonoBehaviour, IResetPowerUp
 {
     [Header("Model")] 
     public PlayerInputModel input;
@@ -19,7 +19,7 @@ public class PlayerGunController : MonoBehaviour
     private float originGunDamage;
     public float gunShootRange;
     public int MAXAMMO;
-    private float originMaxAmmo;
+    private int originMaxAmmo;
     public int ammo;
     public LayerMask enemyLayer;
     
@@ -130,5 +130,16 @@ public class PlayerGunController : MonoBehaviour
     public void ATKUp(float value)
     {
         gunDamage += value;
+    }
+
+    public void MaxAmmoUp(int value)
+    {
+        MAXAMMO += value;
+    }
+
+    public void ResetPowerUp()
+    {
+        gunDamage = originGunDamage;
+        MAXAMMO = originMaxAmmo;
     }
 }
