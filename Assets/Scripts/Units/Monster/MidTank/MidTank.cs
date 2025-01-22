@@ -47,7 +47,7 @@ public class MidTank : MonoBehaviour
         SetSpeed();
         Delaytimer = new TimerSO(4f);
         Delaytimer.Register(Finishdelay);
-        DelayArmor = new TimerSO(20f);
+        DelayArmor = new TimerSO(10f);
         DelayArmor.Register(FinishdelayArmor);
     }
 

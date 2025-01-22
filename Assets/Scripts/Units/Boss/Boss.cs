@@ -373,8 +373,8 @@ public class Boss : MonsterStats
 
     public void RotateToPlayer()
     {
-        RotationTarget = Quaternion.LookRotation(playerpos.position - this.transform.position);
-        this.transform.rotation = Quaternion.RotateTowards(this.transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        RotationTarget = Quaternion.LookRotation(playerpos.position - transform.position);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
     }
 
     public override void Reset()

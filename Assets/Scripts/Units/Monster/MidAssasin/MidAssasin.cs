@@ -1,0 +1,200 @@
+using UnityEngine;
+
+public class MidAssasin : MonoBehaviour
+{
+    [Header("Attributes")]
+    [SerializeField] private Transform MonsterPos;
+    [SerializeField] private Transform PlayerPos;
+    [SerializeField] private UnityEngine.AI.NavMeshAgent navMeshAgent;
+    [SerializeField] private Transform SeeAreaPos;
+    [SerializeField] private Vector3 SeeZone = new Vector3(0,0,0);
+    [SerializeField] private Vector3 DashZone = new Vector3(0,0,0);
+    [SerializeField] private int MonsterSpeed = 3;
+    public LayerMask playerLayer;
+    [Header("Dash")]
+    [SerializeField] private float DashSpeed;
+    [SerializeField] private float DashDuration;
+    private Vector3 dashDirection;
+    private TimerSO Dashtimer;
+    private bool DashChange;
+    private float DashTime;
+    private int RandomDashandAtk;
+    
+    //delay
+    private TimerSO Delaytimer;
+    private bool FinishDelay;
+    //rotate
+    private float rotatespd = 200f;
+    private Quaternion RotationTarget;
+
+
+    public enum MonsterState
+    {
+        Idle = 0,
+        Chasing = 1,
+        Attack = 2,
+        Delay = 3,
+        Dash = 4,
+    }
+    [Header("State")]
+    public MonsterState monsterState;
+    void Start()
+    {
+        PlayerPos = GameObject.FindWithTag("Player").transform;
+        monsterState = MonsterState.Chasing;
+        SetSpeed();
+        Dashtimer = new TimerSO(1f);
+        Dashtimer.Register(FinishDashCharge);
+        Delaytimer = new TimerSO(2f);
+        Delaytimer.Register(Finishdelay);
+    }
+
+    // Update is called once per frame
+    void Update()
+    {
+        navMeshAgent.destination = PlayerPos.position;
+        Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, SeeZone, Quaternion.identity ,playerLayer);
+        Collider[] DashBox = Physics.OverlapBox(SeeAreaPos.position, DashZone, Quaternion.identity ,playerLayer);
+        Dashtimer.UpdateTimer(Time.deltaTime);
+        Delaytimer.UpdateTimer(Time.deltaTime);
+        switch (monsterState)
+        {
+            case MonsterState.Idle:
+                Idle(Player);
+                break;
+            case MonsterState.Chasing:
+                Chasing(Player,DashBox);
+                break;
+            case MonsterState.Attack:
+                Attack();
+                break;
+            case MonsterState.Delay:
+                Delay();
+                break;
+            case MonsterState.Dash:
+                Dash();
+                break;
+        }
+    }
+    public void Idle(Collider[] player)
+    {
+        SetSpeed();
+    }
+    public void Chasing(Collider[] player , Collider[] DashZone)
+    {
+        SetSpeed();
+        if (player.Length != 0)
+        {
+            Transition(MonsterState.Attack);
+        }
+        else if (player.Length == 0 && DashZone.Length != 0)
+        {
+            Transition(MonsterState.Dash);
+        }
+    }
+    public void Attack()
+    {
+        SetSpeed();
+        if (RandomDashandAtk == 0)
+        {
+            Transition(MonsterState.Delay);
+        }
+        else if (RandomDashandAtk == 1)
+        {
+            Transition(MonsterState.Dash);
+        }
+    }
+
+    public void Delay()
+    {
+        SetSpeed();
+        if (FinishDelay)
+        {
+            Transition(MonsterState.Chasing);
+            FinishDelay = false;
+        }
+    }
+
+    public void Dash()
+    {
+        SetSpeed();
+        if (DashChange)
+        {
+            if (DashTime < DashDuration)
+            {
+                DashTime += Time.deltaTime;
+                transform.position += dashDirection * DashSpeed * Time.deltaTime;
+            }
+            else if (DashTime >= DashDuration)
+            {
+                Transition(MonsterState.Delay);
+            }
+        }
+        else if (!DashChange)
+        {
+            RotateToPlayer();
+            dashDirection = (PlayerPos.position - transform.position).normalized;
+        }
+    }
+    public void Transition(MonsterState NewState)
+    {
+        switch (NewState)
+        {
+            case MonsterState.Attack:
+                RandomDashandAtk = Random.Range(0,2);
+                break;
+            case MonsterState.Dash:
+                Dashtimer.StartTime();
+                break;
+            case MonsterState.Delay:
+                Delaytimer.StartTime();
+                DashTime = 0;
+                DashChange = false;
+                break;
+        }
+        monsterState = NewState;
+    }
+
+    public void FinishDashCharge()
+    {
+        DashChange = true;
+    }
+    public void Finishdelay()
+    {
+        FinishDelay = true;
+    }
+    private void OnDrawGizmosSelected()
+    {
+        Gizmos.DrawWireCube(SeeAreaPos.position,SeeZone * 2);
+        Gizmos.DrawWireCube(SeeAreaPos.position,DashZone * 2);
+    }
+    public void SetSpeed()
+    {
+        navMeshAgent.speed = MonsterSpeed;
+        if (monsterState == MonsterState.Chasing)
+        {
+            MonsterSpeed = 3;
+        }
+        else if (monsterState == MonsterState.Idle)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Attack)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Delay)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Dash)
+        {
+            MonsterSpeed = 0;
+        }
+    }
+    public void RotateToPlayer()
+    {
+        RotationTarget = Quaternion.LookRotation(PlayerPos.position - transform.position);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+    }
+}
