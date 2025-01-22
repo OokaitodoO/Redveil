@@ -5,7 +5,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "LevelMonsterData", menuName = "Scriptable Objects/Level/LevelMonsterData")]
 public class LevelMonsterData : ScriptableObject
 {
-    public List<MonsterData> data;
+    [HideInInspector] public List<MonsterData> data;
+    public List<MonsterWave> waves;
 }
 
 [Serializable]
@@ -30,4 +31,10 @@ public class MonsterData
             return monsterPrefab;
         }
     }
+}
+
+[Serializable]
+public class MonsterWave
+{
+    public List<MonsterData> data;
 }

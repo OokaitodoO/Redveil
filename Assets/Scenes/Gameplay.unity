@@ -2367,33 +2367,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   monsterRemaining: 0
   spawner: {fileID: 2126676989}
-  rogueCardCanvas: {fileID: 630832300}
+  rogueCardCanvas: {fileID: 132192163}
   OnClearFloor:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 132192163}
-        m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
-        m_MethodName: SetActive
-        m_Mode: 6
+      - m_Target: {fileID: 2126676989}
+        m_TargetAssemblyTypeName: Spawner, Assembly-CSharp
+        m_MethodName: CheckLeftMonsterWave
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 132192163}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.GameObject, UnityEngine
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 
-          m_BoolArgument: 1
-        m_CallState: 2
-      - m_Target: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
-        m_TargetAssemblyTypeName: PlayerInputModel, Assembly-CSharp
-        m_MethodName: DisableInput
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 1
+          m_BoolArgument: 0
         m_CallState: 2
   OnEnterNextFloor:
     m_PersistentCalls:
@@ -3597,7 +3585,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!114 &2126676989
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3611,6 +3599,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   levelModel: {fileID: 11400000, guid: b8869bb090d020e48882bf0069fd4bb4, type: 2}
+  inputModel: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
   range: 40
   spawnMonsterAmount: 5
   navMeshSurface: {fileID: 2086476148}

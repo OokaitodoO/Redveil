@@ -9,6 +9,7 @@ public class Spawner : MonoBehaviour
 {
     [Header("Models")] 
     [SerializeField] private LevelsModel levelModel;
+    [SerializeField] private PlayerInputModel inputModel;
     
     [Header("Settings")] 
     [SerializeField] private float range;
@@ -22,6 +23,12 @@ public class Spawner : MonoBehaviour
 
     private GameplayManager _gameplayManager;
 
+    private int _waveCount;
+    public int WaveCount
+    {
+        set { _waveCount = value; }
+    }
+
     private void Awake()
     {
         _gameplayManager = GameObject.Find("GameplayManager").GetComponent<GameplayManager>();
@@ -29,7 +36,7 @@ public class Spawner : MonoBehaviour
 
     private void Start()
     {
-        TestSpawner();
+        SpawnMonster();
 
         if (levelModel.CurrentFloor == 0)
         {
@@ -63,11 +70,11 @@ public class Spawner : MonoBehaviour
     /// <summary>
     /// Spawn unit tester
     /// </summary>
-    public void TestSpawner()
+    public void SpawnMonster()
     {
         Vector3 result;
         //Spawn monster
-        foreach (MonsterData data in levelModel.GetMonsterData().data)
+        /*foreach (MonsterData data in levelModel.GetMonsterData().data)
         {
             for (int i = 0; i  < data.Amount; i ++)
             {
@@ -76,6 +83,49 @@ public class Spawner : MonoBehaviour
                     Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
                 }
             }
+        }*/
+        
+        foreach (var data in levelModel.GetMonsterData().waves[_waveCount].data)
+        {
+            Debug.Log($"Spawn");
+            for (int i=0; i < data.Amount; i++)
+            {
+                if (RandomPoint(transform.position, range, out result))
+                {
+                    Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
+                }
+            }
+        }
+        _waveCount++;
+    }
+
+    public void CheckLeftMonsterWave(GameObject canvas)
+    {
+        Vector3 result;
+        var waveData = levelModel.GetMonsterData().waves;
+        
+        if (_waveCount < waveData.Count)
+        {
+            foreach (var data in levelModel.GetMonsterData().waves[_waveCount].data)
+            {
+                Debug.Log($"Spawn");
+                for (int i=0; i < data.Amount; i++)
+                {
+                    if (RandomPoint(transform.position, range, out result))
+                    {
+                        Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
+                    }
+                }
+            }
+            _waveCount++;
+        }
+        else
+        {
+            //Open door
+            Debug.Log($"No wave left");
+            canvas.SetActive(true);
+            inputModel.DisableInput();
+            _waveCount = 0;
         }
     }
     
