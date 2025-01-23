@@ -6,6 +6,7 @@ public class MiniMage : MonoBehaviour
     [Header("Attributes")]
     [SerializeField] private Transform MonsterPos;
     [SerializeField] private Transform PlayerPos;
+    [SerializeField] private Animator Animator;
     private TimerSO Delaytimer;
     private TimerSO Spawntimer;
     [Header("Bullet")] 
@@ -32,6 +33,7 @@ public class MiniMage : MonoBehaviour
         Delaytimer.Register(FinishDelay);
         Spawntimer = new TimerSO(2f);
         Spawntimer.Register(FinishCooldownSpawn);
+        Animator.GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -70,6 +72,7 @@ public class MiniMage : MonoBehaviour
     {
         if (Spawnpoint != null && spawned)
         {
+            Animator.SetTrigger("Attack");
             Instantiate(BulletPrefab, Spawnpoint.position, Spawnpoint.rotation);
             spawned = false;
             Transition(MonsterState.Delay);

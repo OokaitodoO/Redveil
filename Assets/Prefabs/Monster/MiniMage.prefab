@@ -413,6 +413,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   MonsterPos: {fileID: 3200608966682666263}
   PlayerPos: {fileID: 0}
+  Animator: {fileID: 7910279855189137111}
   Spawnpoint: {fileID: 4365370399337906405}
   BulletPrefab: {fileID: 6896973713817595130, guid: 7cf762fd97f5aff4ab97fe52c14d416a, type: 3}
   minSpawnTime: 4
@@ -427,8 +428,8 @@ Animator:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8196762819407910511}
   m_Enabled: 1
-  m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 0}
+  m_Avatar: {fileID: 9000000, guid: 2886c57edeb885246b9f0ca72310df32, type: 3}
+  m_Controller: {fileID: 9100000, guid: 30ee3a9bc8030044cae0fe781033f034, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0

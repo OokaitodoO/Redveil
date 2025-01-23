@@ -5,7 +5,9 @@ public class MiniNormal : MonoBehaviour
     [Header("Attributes")]
     [SerializeField] private Transform MonsterPos;
     [SerializeField] private Transform PlayerPos;
+    private Transform LastPlayerPos;
     [SerializeField] private UnityEngine.AI.NavMeshAgent navMeshAgent;
+    [SerializeField] private Animator Animator;
     [SerializeField] private Transform SeeAreaPos;
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     [SerializeField] private int MonsterSpeed = 3;
@@ -20,6 +22,9 @@ public class MiniNormal : MonoBehaviour
     private bool FinishDelay;
     //Idle
     private TimerSO Idletimer;
+    //Attack
+    private TimerSO Attacktimer;
+    private bool Attacked;
     public enum MonsterState
     {
         Idle = 0,
@@ -41,6 +46,9 @@ public class MiniNormal : MonoBehaviour
         Delaytimer.Register(Finishdelay);
         Idletimer = new TimerSO(2f);
         Idletimer.Register(Finishidle);
+        Attacktimer = new TimerSO(1f);
+        Attacktimer.Register(FinishAttack);
+        Animator.GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -51,6 +59,7 @@ public class MiniNormal : MonoBehaviour
         Preparetimer.UpdateTimer(Time.deltaTime);
         Delaytimer.UpdateTimer(Time.deltaTime);
         Idletimer.UpdateTimer(Time.deltaTime);
+        Attacktimer.UpdateTimer(Time.deltaTime);
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -93,7 +102,7 @@ public class MiniNormal : MonoBehaviour
         SetSpeed();
         if (!FinishPrepare)
         {
-            MonsterPos.RotateAround(PlayerPos.position,MonsterPos.up,RotateDirection);
+            MonsterPos.RotateAround(LastPlayerPos.position,MonsterPos.up,RotateDirection);
             MonsterPos.LookAt(PlayerPos);
         }
         else if (FinishPrepare)
@@ -105,7 +114,11 @@ public class MiniNormal : MonoBehaviour
     }
     public void Attack()
     {
-        Transition(MonsterState.Delay);
+        if (Attacked)
+        {
+            Transition(MonsterState.Delay);
+            Attacked = false;
+        }
     }
     
     public void Delay()
@@ -154,6 +167,11 @@ public class MiniNormal : MonoBehaviour
         Transition(MonsterState.Chasing);
     }
 
+    public void FinishAttack()
+    {
+        Attacked = true;
+    }
+
     public void Transition(MonsterState NewState)
     {
         switch (NewState)
@@ -162,6 +180,7 @@ public class MiniNormal : MonoBehaviour
                 Preparetimer.SetTimeToAction(Random.Range(0, 4));
                 Preparetimer.StartTime();
                 RotateDirection = RotateDirectionArray[Random.Range((int)0, (int)2)];
+                LastPlayerPos = PlayerPos;
                 break;
             case MonsterState.Delay:
                 MonsterPos.LookAt(PlayerPos);
@@ -169,6 +188,10 @@ public class MiniNormal : MonoBehaviour
                 break;
             case MonsterState.Idle:
                 Idletimer.StartTime();
+                break;
+            case MonsterState.Attack:
+                Animator.SetTrigger("Attack");
+                Attacktimer.StartTime();
                 break;
             
         }
