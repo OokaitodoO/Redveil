@@ -415,7 +415,7 @@ MonoBehaviour:
   PlayerPos: {fileID: 0}
   Animator: {fileID: 7910279855189137111}
   Spawnpoint: {fileID: 4365370399337906405}
-  BulletPrefab: {fileID: 6896973713817595130, guid: 7cf762fd97f5aff4ab97fe52c14d416a, type: 3}
+  BulletPrefab: {fileID: 2508344104307641892, guid: f869825752b39a44c8d042718bf22f43, type: 3}
   minSpawnTime: 4
   maxSpawnTime: 8
   monsterState: 0
