@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 64cb3a697cdc8e447a12880c8a4ebe8c, type: 3}
   m_Name: ATKSPD
   m_EditorClassIdentifier: 
+  percents: 20

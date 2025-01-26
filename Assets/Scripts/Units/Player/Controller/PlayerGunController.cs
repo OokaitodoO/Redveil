@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
@@ -63,6 +64,10 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
                     if (ammo > 0)
                     {
                         GunShooting();
+                        if (TryGetComponent(out DoubleShotAbility doubleShot))
+                        {
+                            StartCoroutine(doubleShot.Double(0.5f));
+                        }
                     }
                     //Decrease ammo
                     DecreaseAmmo();
@@ -129,7 +134,7 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
 
     public void ATKUp(float value)
     {
-        gunDamage += value;
+        gunDamage += gunDamage * (value/100);
     }
 
     public void MaxAmmoUp(int value)
@@ -141,5 +146,6 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     {
         gunDamage = originGunDamage;
         MAXAMMO = originMaxAmmo;
+        Destroy(GetComponent<DoubleShotAbility>());
     }
 }

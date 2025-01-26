@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c7d4417cf11cdb64ba58e88df7101d85, type: 3}
   m_Name: ATKUp
   m_EditorClassIdentifier: 
-  atk: 30
+  percent: 5

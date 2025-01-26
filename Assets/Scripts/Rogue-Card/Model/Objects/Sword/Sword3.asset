@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Sword3
   m_EditorClassIdentifier: 
   title: 1
-  description: Crit +25%
+  description: Get hp 7% when monster killed
   ability: {fileID: 11400000, guid: 3ec699becbc35f9479ec4f4f0cee19b7, type: 2}
