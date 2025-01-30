@@ -13,5 +13,5 @@ MonoBehaviour:
   m_Name: Character3
   m_EditorClassIdentifier: 
   title: 4
-  description: Max HP +3%
+  description: Max HP +25%
   ability: {fileID: 11400000, guid: e852d37a5f8316949a39649fb7047dc1, type: 2}

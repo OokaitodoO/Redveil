@@ -10,7 +10,7 @@ namespace PowerUp.Utility
         public override void PowerUp()
         {
             var player = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>();
-            player.IncreasePotion(potionAmount);
+            player.TakePotion(potionAmount);
         }
     }
 }

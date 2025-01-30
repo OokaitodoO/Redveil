@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 843f548abc2ed8b419f2992c31e1b0dd, type: 3}
   m_Name: IncreasePotion
   m_EditorClassIdentifier: 
-  potionAmount: 1
+  potionAmount: 3

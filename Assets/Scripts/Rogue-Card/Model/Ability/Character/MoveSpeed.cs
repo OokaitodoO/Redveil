@@ -9,7 +9,7 @@ namespace PowerUp.Character
         public override void PowerUp()
         {
             var player = GameObject.FindWithTag("Player").GetComponent<PlayerMovementController>();
-            player.movementModel.IncreaseMoveSpeed(speed);
+            player.movementModel.IncreaseMoveSpeedPercents(speed);
         }
     }
 }

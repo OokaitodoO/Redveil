@@ -30,9 +30,9 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private float _axeDamageIncrease;
     private bool _isSwordSpeedUp;
     private float _swordSpeedUp;
-    
 
-    private enum WeaponType
+
+    public enum WeaponType
     {
         Sword,
         Axe,
@@ -239,6 +239,11 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         {
             Destroy(lifeSteal);
         }
+    }
+
+    public WeaponType GetCurrentWeapon()
+    {
+        return _currentWeapon;
     }
 
 #if UNITY_EDITOR

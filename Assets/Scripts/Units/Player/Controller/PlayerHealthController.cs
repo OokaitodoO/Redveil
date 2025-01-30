@@ -2,7 +2,7 @@ using System;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class PlayerHealthController : SubjectObserve, IDamagable
+public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
 {
     [Header("Models")] 
     public HealthModel model;
@@ -48,6 +48,8 @@ public class PlayerHealthController : SubjectObserve, IDamagable
                 _animator.SetBool("isHealing", true);
             }
         }
+
+        Debug.Log($"MaxHp : {model.GetMaxHP()} = {model.MAXHP} + {model.GetExtendMaxHP()}");
     }
 
     public void HealHP()
@@ -61,24 +63,30 @@ public class PlayerHealthController : SubjectObserve, IDamagable
         potionAmount--;
     }
     
-    public void IncreasePotion(int value)
+    public void TakePotion(int value)
     {
         int possible = potionAmount + value;
-        if (possible < _maxPotion)
+        if (possible <= _maxPotion)
         {
             potionAmount += value;
         }
-    }
-
-    public void Recovery()
-    {
-        model.IncreaseHP(model.MAXHP);
+        else
+        {
+            potionAmount = _maxPotion;
+        }
         NotifyObserver();
     }
-
+    
     public void IncreaseMaxPotion(int value)
     {
         _maxPotion += value;
+        NotifyObserver();
+    }
+    
+    public void Recovery()
+    {
+        model.IncreaseHP(model.GetMaxHP());
+        NotifyObserver();
     }
 
     public void TakeDamage(float damage)
@@ -92,7 +100,23 @@ public class PlayerHealthController : SubjectObserve, IDamagable
         return model;
     }
 
+    public void IncreaseMaxHP(float percents)
+    {
+        model.SetIncreaseMaxHP(ConvertPercents(percents));
+        NotifyObserver();
+    }
     
+    public void ResetPowerUp()
+    {
+        model.SetIncreaseMaxHP(0);
+        _maxPotion = 4;
+        NotifyObserver();
+    }
+
+    private float ConvertPercents(float percents)
+    {
+        return model.MAXHP * (percents / 100);
+    }
 
 #if UNITY_EDITOR
     private void OnGUI()
@@ -104,5 +128,5 @@ public class PlayerHealthController : SubjectObserve, IDamagable
         }
     }
 #endif
-    
+
 }

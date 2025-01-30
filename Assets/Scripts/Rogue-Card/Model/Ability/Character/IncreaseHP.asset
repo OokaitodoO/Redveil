@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: bf472190d3c88c24290c3925f152d298, type: 3}
   m_Name: IncreaseHP
   m_EditorClassIdentifier: 
-  increaseHP: 25
+  percents: 25

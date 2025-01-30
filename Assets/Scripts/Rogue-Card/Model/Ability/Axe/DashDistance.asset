@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 157c6c917c860b74c9c01b943eb993ff, type: 3}
   m_Name: DashDistance
   m_EditorClassIdentifier: 
+  perccents: 10

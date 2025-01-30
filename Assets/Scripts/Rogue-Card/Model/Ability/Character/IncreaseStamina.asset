@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9c74276001a1cf449d89ca5ed8db2bd, type: 3}
   m_Name: IncreaseStamina
   m_EditorClassIdentifier: 
-  increaseStamina: 5
+  percents: 15

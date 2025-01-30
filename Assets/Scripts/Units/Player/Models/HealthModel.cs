@@ -7,9 +7,13 @@ public class HealthModel : ScriptableObject
     public float MAXHP;
     public float currentHP;
 
+    private float _increaseMaxHP;
+    private float _maxHP;
+
     public void Init()
     {
-        currentHP = MAXHP;
+        _maxHP = MAXHP + _increaseMaxHP;
+        currentHP = _maxHP;
         isAlive = true;
     }
     
@@ -30,13 +34,34 @@ public class HealthModel : ScriptableObject
     public void IncreaseHP(float value)
     {
         var possibleHP = currentHP + value; 
-        if (possibleHP >= MAXHP)
+        if (possibleHP >= _maxHP)
         {
-            currentHP = MAXHP;
+            currentHP = _maxHP;
         }
         else
         {
             currentHP += value;
         }
+    }
+
+    public float GetExtendMaxHP()
+    {
+        return _increaseMaxHP;
+    }
+
+    public float GetMaxHP()
+    {
+        return _maxHP;
+    }
+
+    public void SetIncreaseMaxHP(float value)
+    {
+        _increaseMaxHP = value;
+        UpdateMaxHP();
+    }
+
+    private void UpdateMaxHP()
+    {
+        _maxHP = MAXHP + _increaseMaxHP;
     }
 }

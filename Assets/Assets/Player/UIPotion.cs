@@ -33,5 +33,12 @@ public class UIPotion : MonoBehaviour, IView
     public void Notify()
     {
         potionBar.value = _controller.potionAmount;
+        
+        //Set max value
+        potionBar.maxValue = _controller.MaxPotion;
+        easePotionBar.maxValue = _controller.MaxPotion;
+        
+        //Set value
+        potionBar.value = _controller.potionAmount;
     }
 }

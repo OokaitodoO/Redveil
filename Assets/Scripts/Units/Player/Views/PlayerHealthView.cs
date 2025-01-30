@@ -21,7 +21,7 @@ public class PlayerHealthView : MonoBehaviour, IView
         var viewRegister = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>();
         viewRegister.Register(this);
 
-        _normalHP = _model.currentHP / _model.MAXHP;
+        _normalHP = _model.currentHP / _model.GetMaxHP();
         hpBar.fillAmount = _normalHP;
         hpBarParticle.fillAmount = _normalHP; 
     }
@@ -34,6 +34,6 @@ public class PlayerHealthView : MonoBehaviour, IView
 
     public void Notify()
     {
-        _normalHP = _model.currentHP / _model.MAXHP;
+        _normalHP = _model.currentHP / _model.GetMaxHP();
     }
 }
