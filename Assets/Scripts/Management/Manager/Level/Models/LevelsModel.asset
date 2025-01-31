@@ -14,23 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _currentFloor: 1
   data:
-  - Level: 1
+  - Floor: 1
     monsterData: {fileID: 11400000, guid: ea1628601b3fce949965cef74d240280, type: 2}
-  - Level: 2
+  - Floor: 2
     monsterData: {fileID: 11400000, guid: 0c144fbbe8324024a9ea1c7f1866e756, type: 2}
-  - Level: 3
+  - Floor: 3
     monsterData: {fileID: 11400000, guid: 94a15cebeba6151469bb66811e4b8feb, type: 2}
-  - Level: 4
+  - Floor: 4
     monsterData: {fileID: 11400000, guid: 8dfa193b0cb4e0d41818b6b8f523fbc8, type: 2}
-  - Level: 5
+  - Floor: 5
     monsterData: {fileID: 11400000, guid: 4253861bf1c50264e95be04d1a13a728, type: 2}
-  - Level: 6
+  - Floor: 6
     monsterData: {fileID: 11400000, guid: 01def822cee8b544086fd663b9507dca, type: 2}
-  - Level: 7
+  - Floor: 7
     monsterData: {fileID: 11400000, guid: 249a10cae7a091b47b38ec370a48a790, type: 2}
-  - Level: 8
+  - Floor: 8
     monsterData: {fileID: 11400000, guid: 66aa2349b880b97478d5a277d6be80d5, type: 2}
-  - Level: 9
+  - Floor: 9
     monsterData: {fileID: 11400000, guid: 71af01ec09c024d429f118f8d007baa0, type: 2}
-  - Level: 10
+  - Floor: 10
     monsterData: {fileID: 11400000, guid: cd1cf3b203be3824b81ae2ad88744370, type: 2}

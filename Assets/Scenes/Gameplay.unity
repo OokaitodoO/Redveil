@@ -141,11 +141,15 @@ PrefabInstance:
       objectReference: {fileID: 1929410233}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -156,7 +160,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 14758265}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 630832305}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
@@ -164,12 +176,28 @@ PrefabInstance:
       value: TakeCard
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: AddListCardSelected
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: RogueCardView, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: RogueCardController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 14758265}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: RogueCardView, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_Pivot.x
@@ -1246,6 +1274,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   input: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
   model: {fileID: 11400000, guid: de08cbeee2c92ac44bc71c09fe60aae1, type: 2}
+  levelModel: {fileID: 0}
   cards:
   - {fileID: 1733085324}
   - {fileID: 14758264}
@@ -2422,6 +2451,18 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+      - m_Target: {fileID: 630832305}
+        m_TargetAssemblyTypeName: RogueCardController, Assembly-CSharp
+        m_MethodName: ResetAllRogueCardAbility
+        m_Mode: 1
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!4 &1384367642
 Transform:
   m_ObjectHideFlags: 0
@@ -3101,11 +3142,15 @@ PrefabInstance:
       objectReference: {fileID: 1733085328}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -3116,7 +3161,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1929410235}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 630832305}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
@@ -3124,12 +3177,28 @@ PrefabInstance:
       value: TakeCard
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: AddListCardSelected
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: RogueCardView, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: RogueCardController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 1929410235}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: RogueCardView, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_Pivot.x
@@ -3641,11 +3710,15 @@ PrefabInstance:
       objectReference: {fileID: 14758262}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Mode
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Mode
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -3656,7 +3729,15 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1733085329}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Target
+      value: 
+      objectReference: {fileID: 630832305}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_CallState
       value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
@@ -3664,12 +3745,28 @@ PrefabInstance:
       value: TakeCard
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
+      value: AddListCardSelected
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_TargetAssemblyTypeName
       value: RogueCardView, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_TargetAssemblyTypeName
+      value: RogueCardController, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgument
+      value: 
+      objectReference: {fileID: 1733085329}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[1].m_Arguments.m_ObjectArgumentAssemblyTypeName
       value: UnityEngine.Object, UnityEngine
+      objectReference: {fileID: 0}
+    - target: {fileID: 3328501804051929338, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[2].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: RogueCardView, Assembly-CSharp
       objectReference: {fileID: 0}
     - target: {fileID: 7467250785178805630, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: m_Pivot.x
