@@ -16,6 +16,9 @@ public class MidAssasin : MonoBehaviour
     [SerializeField] private float DashDuration;
     private Vector3 dashDirection;
     private TimerSO Dashtimer;
+    private TimerSO DashCooldowntimer;
+    [SerializeField] private float DashCooldown;
+    private bool FinishDashcooldown;
     private bool DashChange;
     private float DashTime;
     private int RandomDashandAtk;
@@ -49,6 +52,8 @@ public class MidAssasin : MonoBehaviour
         Dashtimer.Register(FinishDashCharge);
         Delaytimer = new TimerSO(2f);
         Delaytimer.Register(Finishdelay);
+        DashCooldowntimer = new TimerSO(DashCooldown);
+        DashCooldowntimer.Register(FinishDashCooldown);
     }
 
     // Update is called once per frame
@@ -59,6 +64,7 @@ public class MidAssasin : MonoBehaviour
         Collider[] DashBox = Physics.OverlapBox(SeeAreaPos.position, DashZone, Quaternion.identity ,playerLayer);
         Dashtimer.UpdateTimer(Time.deltaTime);
         Delaytimer.UpdateTimer(Time.deltaTime);
+        DashCooldowntimer.UpdateTimer(Time.deltaTime);
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -91,7 +97,14 @@ public class MidAssasin : MonoBehaviour
         }
         else if (player.Length == 0 && DashZone.Length != 0)
         {
-            Transition(MonsterState.Dash);
+            if (!FinishDashcooldown)
+            {
+                Transition(MonsterState.Dash);
+            }
+            else if (FinishDashcooldown)
+            {
+                Transition(MonsterState.Chasing);
+            }
         }
     }
     public void Attack()
@@ -103,7 +116,14 @@ public class MidAssasin : MonoBehaviour
         }
         else if (RandomDashandAtk == 1)
         {
-            Transition(MonsterState.Dash);
+            if (!FinishDashcooldown)
+            {
+                Transition(MonsterState.Dash);
+            }
+            else if (FinishDashcooldown)
+            {
+                Transition(MonsterState.Attack);
+            }
         }
     }
 
@@ -151,9 +171,14 @@ public class MidAssasin : MonoBehaviour
                 break;
             case MonsterState.Delay:
                 Delaytimer.StartTime();
-                DashTime = 0;
-                DashChange = false;
-                ParticleSystem.SetActive(false);
+                if (!FinishDashcooldown)
+                {
+                    DashCooldowntimer.StartTime();
+                    FinishDashcooldown = true;
+                    DashTime = 0;
+                    DashChange = false;
+                    ParticleSystem.SetActive(false);
+                }
                 break;
         }
         monsterState = NewState;
@@ -166,6 +191,11 @@ public class MidAssasin : MonoBehaviour
     public void Finishdelay()
     {
         FinishDelay = true;
+    }
+
+    public void FinishDashCooldown()
+    {
+        FinishDashcooldown = false;
     }
     private void OnDrawGizmosSelected()
     {

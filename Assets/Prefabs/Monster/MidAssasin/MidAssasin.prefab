@@ -10294,6 +10294,7 @@ MonoBehaviour:
     m_Bits: 64
   DashSpeed: 40
   DashDuration: 1
+  DashCooldown: 3
   ParticleSystem: {fileID: 5132112464423520499}
   monsterState: 0
 --- !u!1 &8634830815215852292
