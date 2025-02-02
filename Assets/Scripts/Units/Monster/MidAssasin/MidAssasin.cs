@@ -19,6 +19,8 @@ public class MidAssasin : MonoBehaviour
     private bool DashChange;
     private float DashTime;
     private int RandomDashandAtk;
+    [Header("Particle")] 
+    [SerializeField] private GameObject ParticleSystem;
     
     //delay
     private TimerSO Delaytimer;
@@ -145,11 +147,13 @@ public class MidAssasin : MonoBehaviour
                 break;
             case MonsterState.Dash:
                 Dashtimer.StartTime();
+                ParticleSystem.SetActive(true);
                 break;
             case MonsterState.Delay:
                 Delaytimer.StartTime();
                 DashTime = 0;
                 DashChange = false;
+                ParticleSystem.SetActive(false);
                 break;
         }
         monsterState = NewState;
