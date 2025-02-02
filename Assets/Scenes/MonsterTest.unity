@@ -1013,22 +1013,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 119104136319596993, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startLifetime.scalar
-      value: 2.38
-      objectReference: {fileID: 0}
     - target: {fileID: 675462975795059161, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
       propertyPath: PlayerPos
       value: 
       objectReference: {fileID: 1029146186}
-    - target: {fileID: 675462975795059161, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: BulletPrefab
-      value: 
-      objectReference: {fileID: 2508344104307641892, guid: 1c44d8ca0a5296e489a88d9e6063a404, type: 3}
-    - target: {fileID: 1763167019982748876, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startLifetime.scalar
-      value: 2.25
-      objectReference: {fileID: 0}
     - target: {fileID: 3200608966682666263, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
       propertyPath: m_LocalPosition.x
       value: 5.853368
@@ -1069,33 +1057,9 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 6034906087338267318, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startSize.scalar
-      value: 2.5
-      objectReference: {fileID: 0}
-    - target: {fileID: 6034906087338267318, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startLifetime.scalar
-      value: 7
-      objectReference: {fileID: 0}
-    - target: {fileID: 6034906087338267318, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startColor.maxColor.b
-      value: 0.07136336
-      objectReference: {fileID: 0}
-    - target: {fileID: 6034906087338267318, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startColor.maxColor.g
-      value: 0.14857373
-      objectReference: {fileID: 0}
-    - target: {fileID: 6034906087338267318, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startColor.maxColor.r
-      value: 0.96981126
-      objectReference: {fileID: 0}
     - target: {fileID: 8196762819407910511, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
       propertyPath: m_Name
       value: MiniMage
-      objectReference: {fileID: 0}
-    - target: {fileID: 8484704082356224847, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
-      propertyPath: InitialModule.startLifetime.scalar
-      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

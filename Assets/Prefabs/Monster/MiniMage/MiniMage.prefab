@@ -416,7 +416,7 @@ MonoBehaviour:
   PlayerPos: {fileID: 0}
   Animator: {fileID: 7910279855189137111}
   Spawnpoint: {fileID: 4365370399337906405}
-  BulletPrefab: {fileID: 2508344104307641892, guid: f869825752b39a44c8d042718bf22f43, type: 3}
+  BulletPrefab: {fileID: 2508344104307641892, guid: 1c44d8ca0a5296e489a88d9e6063a404, type: 3}
   minSpawnTime: 4
   maxSpawnTime: 8
   ParticleSystem: {fileID: 6034906087338267318}
@@ -482,6 +482,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3200608966682666263}
     m_Modifications:
+    - target: {fileID: 450037722382120914, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 2.25
+      objectReference: {fileID: 0}
     - target: {fileID: 902906153295178857, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
       propertyPath: m_Name
       value: MagicCircleSimpleYellow
@@ -542,9 +546,33 @@ PrefabInstance:
       propertyPath: m_ConstrainProportionsScale
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 2297391510196728543, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 2.38
+      objectReference: {fileID: 0}
+    - target: {fileID: 5586318276742224296, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 2.5
+      objectReference: {fileID: 0}
     - target: {fileID: 5586318276742224296, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
       propertyPath: InitialModule.startLifetime.scalar
-      value: 5
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5586318276742224296, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.b
+      value: 0.07136336
+      objectReference: {fileID: 0}
+    - target: {fileID: 5586318276742224296, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.g
+      value: 0.14857373
+      objectReference: {fileID: 0}
+    - target: {fileID: 5586318276742224296, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
+      propertyPath: InitialModule.startColor.maxColor.r
+      value: 0.96981126
+      objectReference: {fileID: 0}
+    - target: {fileID: 7780360418194327633, guid: 8aa6e78d659067e48a271c0bc87050a3, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
