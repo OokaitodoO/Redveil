@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Gun1
   m_EditorClassIdentifier: 
   title: 0
-  description: ATK +10%
+  description: ATK +5%
+  ability: {fileID: 11400000, guid: b4c86bb63c8956346b79905e8d7b9431, type: 2}

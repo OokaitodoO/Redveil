@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Sword1
   m_EditorClassIdentifier: 
   title: 1
-  description: ATK +5%
+  description: ATK +15%
+  ability: {fileID: 11400000, guid: e38698627cfab474b8ea3313d2afc4c6, type: 2}

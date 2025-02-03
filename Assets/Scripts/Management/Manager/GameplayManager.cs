@@ -71,7 +71,7 @@ public class GameplayManager : MonoBehaviour
         //Reset position gameobject attached reset position component.
         CallResetPositionObject();
         //Respawn monster
-        spawner.TestSpawner();
+        spawner.SpawnMonster();
         //Invoke unity event when enter new floor
         OnEnterNextFloor.Invoke();
     }
@@ -91,6 +91,6 @@ public class GameplayManager : MonoBehaviour
         OnEnterNextFloor.Invoke();
         yield return new WaitForSeconds(delay);
         CallResetPositionObject();
-        spawner.TestSpawner();
+        spawner.SpawnMonster();
     }
 }

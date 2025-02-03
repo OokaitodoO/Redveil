@@ -1,9 +1,10 @@
 using System;
+using System.Collections;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 
-public class PlayerGunController : MonoBehaviour
+public class PlayerGunController : MonoBehaviour, IResetPowerUp
 {
     [Header("Model")] 
     public PlayerInputModel input;
@@ -16,8 +17,10 @@ public class PlayerGunController : MonoBehaviour
     
     [Header("Properties")]
     public float gunDamage;
+    private float originGunDamage;
     public float gunShootRange;
     public int MAXAMMO;
+    private int originMaxAmmo;
     public int ammo;
     public LayerMask enemyLayer;
     
@@ -35,6 +38,10 @@ public class PlayerGunController : MonoBehaviour
         //Init ammo
         ammo = MAXAMMO;
         ammoText.SetText(ammo.ToString());
+
+        //Rogue-Card init
+        originGunDamage = gunDamage;
+        originMaxAmmo = MAXAMMO;
     }
 
     // Update is called once per frame
@@ -57,6 +64,10 @@ public class PlayerGunController : MonoBehaviour
                     if (ammo > 0)
                     {
                         GunShooting();
+                        if (TryGetComponent(out DoubleShotAbility doubleShot))
+                        {
+                            StartCoroutine(doubleShot.Double(0.5f));
+                        }
                     }
                     //Decrease ammo
                     DecreaseAmmo();
@@ -119,5 +130,22 @@ public class PlayerGunController : MonoBehaviour
             _animator.SetBool("isAiming", false);
             MultiAimConstraint.weight = 0;    
         }
+    }
+
+    public void ATKUp(float value)
+    {
+        gunDamage += gunDamage * (value/100);
+    }
+
+    public void MaxAmmoUp(int value)
+    {
+        MAXAMMO += value;
+    }
+
+    public void ResetPowerUp()
+    {
+        gunDamage = originGunDamage;
+        MAXAMMO = originMaxAmmo;
+        Destroy(GetComponent<DoubleShotAbility>());
     }
 }

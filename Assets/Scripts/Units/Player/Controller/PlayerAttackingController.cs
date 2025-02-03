@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.Serialization;
 
-public class PlayerAttackingController : MonoBehaviour
+public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
 {
     [Header("Models")] 
     public PlayerInputModel input; 
@@ -24,9 +24,15 @@ public class PlayerAttackingController : MonoBehaviour
     public Animator weaponAnimator;
     public float pushCharacterForce;
     public float timeToResetCombo;
-    
 
-    private enum WeaponType
+    [Header("Power Up")]
+    private float _swordDamageIncrease;
+    private float _axeDamageIncrease;
+    private bool _isSwordSpeedUp;
+    private float _swordSpeedUp;
+
+
+    public enum WeaponType
     {
         Sword,
         Axe,
@@ -57,6 +63,7 @@ public class PlayerAttackingController : MonoBehaviour
 
     private void Update()
     {
+        Debug.Log($"Animator speed : {_animator.speed}");
         if (input.enableInput)
         {
             //Perform attack
@@ -106,10 +113,11 @@ public class PlayerAttackingController : MonoBehaviour
                 switch (_currentWeapon)
                 {
                     case WeaponType.Sword:
-                        ApplyDamage(swordCombo[_comboCounter].damage, swordCombo[_comboCounter].timeToDamage);
+                        ApplyDamage(swordCombo[_comboCounter].damage + CalculateDamagePercent(swordCombo[_comboCounter].damage,_swordDamageIncrease), swordCombo[_comboCounter].timeToDamage);
+                        _animator.speed = _isSwordSpeedUp ? 1 + _swordSpeedUp : 1;
                         break;
                     case WeaponType.Axe:
-                        ApplyDamage(axeCombo[_comboCounter].damage, axeCombo[_comboCounter].timeToDamage);
+                        ApplyDamage(axeCombo[_comboCounter].damage + CalculateDamagePercent(axeCombo[_comboCounter].damage,_axeDamageIncrease), axeCombo[_comboCounter].timeToDamage);
                         break;
                 }
             }
@@ -154,6 +162,14 @@ public class PlayerAttackingController : MonoBehaviour
                 {
                     if (!obj.CompareTag("Player"))
                     {
+                        if (_currentWeapon == WeaponType.Sword && TryGetComponent(out LifeStealAbility lifeSteal))
+                        {
+                            var _currentHealth = obj.GetComponent<MonsterHealthController>().GetCurrentHealth();
+                            if (_currentHealth - damage <= 0)
+                            {
+                                lifeSteal.LifeSteal();
+                            }
+                        }
                         obj.GetComponent<IDamagable>().TakeDamage(damage);
                     }
                 }
@@ -162,7 +178,10 @@ public class PlayerAttackingController : MonoBehaviour
         }
     }
 
-    
+    private float CalculateDamagePercent(float baseDamage, float damageIncreasePercents)
+    {
+        return baseDamage * (damageIncreasePercents / 100);
+    }
 
     private void OnDrawGizmosSelected()
     {
@@ -179,10 +198,52 @@ public class PlayerAttackingController : MonoBehaviour
         _comboCounter++;
         _timer.StartTime();
         _canDamange = true;
+        _animator.speed = 1;
         if (_comboCounter >= _comboCount)
         {
             _comboCounter = 0;
         }
+    }
+
+    /// <summary>
+    /// Use for Rogue-Card system to power up weapon damage.
+    /// </summary>
+    /// <param name="weaponType">String "sword" or "axe"</param>
+    /// <param name="damagePercent">Damage value for increase base damage</param>
+    public void IncreaseDamage(string weaponType, float damagePercent)
+    {
+        switch (weaponType)
+        {
+            case "sword":
+                _swordDamageIncrease = damagePercent;
+                break;
+            case "axe":
+                _axeDamageIncrease = damagePercent;
+                break;
+        }    
+    }
+
+    public void ATKSPDUp(float percents)
+    {
+        _isSwordSpeedUp = true;
+        _swordSpeedUp = percents / 100;
+    }
+    
+    public void ResetPowerUp()
+    {
+        _swordDamageIncrease = 0;
+        _axeDamageIncrease = 0;
+        _isSwordSpeedUp = false;
+        _swordSpeedUp = 0;
+        if (TryGetComponent(out LifeStealAbility lifeSteal))
+        {
+            Destroy(lifeSteal);
+        }
+    }
+
+    public WeaponType GetCurrentWeapon()
+    {
+        return _currentWeapon;
     }
 
 #if UNITY_EDITOR
@@ -193,5 +254,6 @@ public class PlayerAttackingController : MonoBehaviour
     }
 
 #endif
+
     
 }

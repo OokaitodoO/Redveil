@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   title: 3
   description: Recovery HP
+  ability: {fileID: 11400000, guid: 7508b03601bd2f543b7e474d9352f9b8, type: 2}

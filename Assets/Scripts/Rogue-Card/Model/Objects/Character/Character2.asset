@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Character2
   m_EditorClassIdentifier: 
   title: 4
-  description: Max Stamina +3%
+  description: Max Stamina +15%
+  ability: {fileID: 11400000, guid: 584b6de01bb5494458630b88440c9ff1, type: 2}

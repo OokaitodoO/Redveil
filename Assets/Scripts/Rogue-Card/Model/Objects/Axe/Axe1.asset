@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Axe1
   m_EditorClassIdentifier: 
   title: 2
-  description: ATK +5%
+  description: ATK +15%
+  ability: {fileID: 11400000, guid: 3265bf730831e074780281bd60d940d8, type: 2}

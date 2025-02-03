@@ -16,7 +16,7 @@ using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using Vector3 = UnityEngine.Vector3;
 
-public class PlayerMovementController : MonoBehaviour
+public class PlayerMovementController : MonoBehaviour, IResetPowerUp
 {
     /*[Header("CameraRef")]
     public CinemachineVirtualCamera norCamera;
@@ -1067,7 +1067,15 @@ public class PlayerMovementController : MonoBehaviour
                     {
                         _animator.SetBool("isRolling", true);
                         _rb.linearVelocity = Vector3.zero;
-                        _rb.AddForce(transform.forward * movementModel.rollingForce, ForceMode.Impulse);
+                        //Check if player got rogue card increase dash distance when holding axe
+                        if (TryGetComponent(out DashDistanceAbility ability))
+                        {
+                            _rb.AddForce(transform.forward * (movementModel.rollingForce + ability.PowerUpDashing()), ForceMode.Impulse);
+                        }
+                        else
+                        {
+                            _rb.AddForce(transform.forward * (movementModel.rollingForce), ForceMode.Impulse);
+                        }
                         //Decrease stamina
                         _staminaController.DecreaseStamina(rollingStaminaUsed);
                     }
@@ -1122,5 +1130,14 @@ public class PlayerMovementController : MonoBehaviour
     {
         _animator.SetFloat("Y", 0);
         _animator.SetFloat("X", 0);
+    }
+    
+    public void ResetPowerUp()
+    {
+        movementModel.IncreaseMoveSpeedPercents(0);
+        if (TryGetComponent(out DashDistanceAbility Dashability))
+        {
+            Destroy(Dashability);
+        }
     }
 }

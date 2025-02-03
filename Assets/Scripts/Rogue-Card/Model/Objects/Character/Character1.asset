@@ -13,4 +13,5 @@ MonoBehaviour:
   m_Name: Character1
   m_EditorClassIdentifier: 
   title: 4
-  description: Move SPD +5%
+  description: Move SPD +15%
+  ability: {fileID: 11400000, guid: f62eae7e013e8fb40a778cba175bdc81, type: 2}

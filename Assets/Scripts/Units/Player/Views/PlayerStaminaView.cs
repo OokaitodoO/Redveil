@@ -22,7 +22,7 @@ public class PlayerStaminaView : MonoBehaviour, IView
         var viewRegister = GameObject.FindWithTag("Player").GetComponent<PlayerStaminaController>();
         viewRegister.Register(this);
 
-        _normalSP = _model.currentStamina / _model.MAXSTAMINA;
+        _normalSP = _model.currentStamina / _model.GetMaxStamina();
         staminaBar.fillAmount = _normalSP;
         staminaParticle.fillAmount = _normalSP;
     }
@@ -35,6 +35,6 @@ public class PlayerStaminaView : MonoBehaviour, IView
 
     public void Notify()
     {
-        _normalSP = _model.currentStamina / _model.MAXSTAMINA;
+        _normalSP = _model.currentStamina / _model.GetMaxStamina();
     }
 }

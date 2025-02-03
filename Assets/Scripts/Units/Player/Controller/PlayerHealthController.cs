@@ -1,15 +1,22 @@
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
-public class PlayerHealthController : SubjectObserve, IDamagable
+public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
 {
     [Header("Models")] 
     public HealthModel model;
     public PlayerInputModel input;
     private PlayerHealthView _view;
 
+    [FormerlySerializedAs("MAXPOTION")]
     [Header("Potion")] 
-    public readonly int MAXPOTION = 4;
+    [SerializeField] private int _maxPotion = 4;
+    public int MaxPotion
+    {
+        get { return _maxPotion; }
+        private set { _maxPotion = value; }
+    }
     public int potionAmount;
     public float efficiency;
     
@@ -19,7 +26,7 @@ public class PlayerHealthController : SubjectObserve, IDamagable
     {
         model.Init();
         
-        potionAmount = MAXPOTION;
+        potionAmount = _maxPotion;
     }
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -41,6 +48,8 @@ public class PlayerHealthController : SubjectObserve, IDamagable
                 _animator.SetBool("isHealing", true);
             }
         }
+
+        Debug.Log($"MaxHp : {model.GetMaxHP()} = {model.MAXHP} + {model.GetExtendMaxHP()}");
     }
 
     public void HealHP()
@@ -52,6 +61,32 @@ public class PlayerHealthController : SubjectObserve, IDamagable
     public void DecreasePotion()
     {
         potionAmount--;
+    }
+    
+    public void TakePotion(int value)
+    {
+        int possible = potionAmount + value;
+        if (possible <= _maxPotion)
+        {
+            potionAmount += value;
+        }
+        else
+        {
+            potionAmount = _maxPotion;
+        }
+        NotifyObserver();
+    }
+    
+    public void IncreaseMaxPotion(int value)
+    {
+        _maxPotion += value;
+        NotifyObserver();
+    }
+    
+    public void Recovery()
+    {
+        model.IncreaseHP(model.GetMaxHP());
+        NotifyObserver();
     }
 
     public void TakeDamage(float damage)
@@ -65,6 +100,24 @@ public class PlayerHealthController : SubjectObserve, IDamagable
         return model;
     }
 
+    public void IncreaseMaxHP(float percents)
+    {
+        model.SetIncreaseMaxHP(ConvertPercents(percents));
+        NotifyObserver();
+    }
+    
+    public void ResetPowerUp()
+    {
+        model.SetIncreaseMaxHP(0);
+        _maxPotion = 4;
+        NotifyObserver();
+    }
+
+    private float ConvertPercents(float percents)
+    {
+        return model.MAXHP * (percents / 100);
+    }
+
 #if UNITY_EDITOR
     private void OnGUI()
     {
@@ -75,5 +128,5 @@ public class PlayerHealthController : SubjectObserve, IDamagable
         }
     }
 #endif
-    
+
 }

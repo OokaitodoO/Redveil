@@ -74,11 +74,14 @@ public class LevelsModel : ScriptableObject
     {
         if (CurrentFloor > data.Count)
         {
+            //Get monster data in last data
             return data[data.Count].monsterData;
         }
         else
         {
+            //Get monster in current level
             return data[CurrentFloor - 1].monsterData;
         }
     }
+    
 }
