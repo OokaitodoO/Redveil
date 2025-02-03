@@ -16,6 +16,9 @@ public class MiniMage : MonoBehaviour
     [SerializeField] private float maxSpawnTime = 7f;
     private bool finishDelay;
     private bool spawned;
+    [Header("Particle")] 
+    [SerializeField] private ParticleSystem ParticleSystem;
+    private bool Particleactive;
     [Header("State")]
     public MonsterState monsterState;
     public enum MonsterState
@@ -105,8 +108,11 @@ public class MiniMage : MonoBehaviour
                 Delaytimer.StartTime();
                 break;
             case MonsterState.Spawn:
-                Spawntimer.SetTimeToAction(Random.Range(minSpawnTime, maxSpawnTime));
+                var time = Random.Range(minSpawnTime, maxSpawnTime);
+                Spawntimer.SetTimeToAction(time);
                 Spawntimer.StartTime();
+                ParticleSystem.startLifetime = time;
+                ParticleSystem.Play();
                 break;
         }
         monsterState = NewState;
