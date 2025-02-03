@@ -68,7 +68,7 @@ public class Spawner : MonoBehaviour
     }
     
     /// <summary>
-    /// Spawn unit tester
+    /// Spawn monster
     /// </summary>
     public void SpawnMonster()
     {
