@@ -1,5 +1,5 @@
 fileFormatVersion: 2
-guid: 47f8b6c61d2e7eb4f97dc82436bc69f3
+guid: 935dee307fb24ba4483284b73c3264e4
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
@@ -7,83 +7,53 @@ ModelImporter:
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: AttackTree
-    second: {fileID: 2100000, guid: 4e58832e3e20bde44bc0de7e9145a120, type: 2}
+      name: Body
+    second: {fileID: 2100000, guid: 7e555ec0b63e04647bbdc32d65ebf8e2, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: GlassCrystal
-    second: {fileID: 2100000, guid: ea7c65014e9e0dc4788f41fca4d80633, type: 2}
+      name: Face
+    second: {fileID: 2100000, guid: 495d56c0d41597548a4ba9c3404bee34, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: InnerMid
-    second: {fileID: 2100000, guid: 0aa1d5e681a1ade4495e76b1d0ccf117, type: 2}
+      name: Horn
+    second: {fileID: 2100000, guid: 024e0a4a3a5a05c4a8d47b84e0b56871, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: LegMidTank
-    second: {fileID: 2100000, guid: a3907a21814c64e4baa6bd9a22cb6661, type: 2}
+      name: Lace
+    second: {fileID: 2100000, guid: 4d58b8c69ed9bd44795cca07d6499ebb, type: 2}
   - first:
       type: UnityEngine:Material
       assembly: UnityEngine.CoreModule
-      name: MidTankCrown
-    second: {fileID: 2100000, guid: 1f5a206c0dd2ea5439277166da8e483c, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: MidTankCrownMini
-    second: {fileID: 2100000, guid: 0486d1b24d6860d41bb06fabc2966760, type: 2}
-  - first:
-      type: UnityEngine:Material
-      assembly: UnityEngine.CoreModule
-      name: ShieldCrystal
-    second: {fileID: 2100000, guid: 9353a735b6ac05d4aaf12ea2ebbca87a, type: 2}
+      name: Wand
+    second: {fileID: 2100000, guid: 2cb99139745dd8348a19333529e95757, type: 2}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: MidtankColorr_AttackTree_BaseMap
-    second: {fileID: 2800000, guid: c5bd3f207ce0d90438a7c4fb57165b0f, type: 3}
+      name: TR_mageForPaint_Body_BaseMap
+    second: {fileID: 2800000, guid: 432958d7635fb834897f293f652386c5, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: MidtankColorr_AttackTree_Normal
-    second: {fileID: 2800000, guid: 04e93f99fa8462947a907fb218cdfd70, type: 3}
+      name: TR_mageForPaint_Face_BaseMap
+    second: {fileID: 2800000, guid: 109c4988178a1364e91d85901f15d01f, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: MidtankColorr_InnerMid_BaseMap
-    second: {fileID: 2800000, guid: aada0e8164b2c614296eb19eac4f7cf3, type: 3}
+      name: TR_mageForPaint_Horn_BaseMap
+    second: {fileID: 2800000, guid: 7d8ac49100b9716469212ff730d69e88, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: MidtankColorr_InnerMid_Normal
-    second: {fileID: 2800000, guid: f872e5921e734774894af778098e06f5, type: 3}
+      name: TR_mageForPaint_Lace_BaseMap
+    second: {fileID: 2800000, guid: 9dc8fa14a72e2c94aaccc3f2e0d08bf8, type: 3}
   - first:
       type: UnityEngine:Texture2D
       assembly: UnityEngine.CoreModule
-      name: MidtankColorr_LegMidTank_BaseMap
-    second: {fileID: 2800000, guid: 64fb797404896a347a739e13e168b4ed, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: MidtankColorr_MidTankCrownMini_BaseMap
-    second: {fileID: 2800000, guid: aaf54ab24cf8d2d4c8defb51c9237574, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: MidtankColorr_MidTankCrown_BaseMap
-    second: {fileID: 2800000, guid: a5bc110e69cd0e9408c1b03288c82f0f, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: MidtankColorr_ShieldCrystal_BaseMap
-    second: {fileID: 2800000, guid: 7936bf066be124540b7d271dca66b45c, type: 3}
-  - first:
-      type: UnityEngine:Texture2D
-      assembly: UnityEngine.CoreModule
-      name: MidtankColorr_ShieldCrystal_Normal
-    second: {fileID: 2800000, guid: ed228696b4817644a856a3bdc7a7c202, type: 3}
+      name: TR_mageForPaint_Wand_BaseMap
+    second: {fileID: 2800000, guid: c54b542f2e4b15c45b1744a3209a2fe9, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -177,7 +147,7 @@ ModelImporter:
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
