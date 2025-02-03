@@ -19,6 +19,7 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
     }
     public int potionAmount;
     public float efficiency;
+    private bool _canDamage;
     
     private Animator _animator;
 
@@ -33,6 +34,7 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
     void Start()
     {
         _animator = GetComponent<Animator>();
+        _canDamage = true;
     }
 
     // Update is called once per frame
@@ -91,8 +93,12 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
 
     public void TakeDamage(float damage)
     {
-        model.DecreaseHP(damage);
-        NotifyObserver();
+        if (_canDamage)
+        {
+            model.DecreaseHP(damage);
+            NotifyObserver();
+            Debug.Log($"Player get {damage} damage");
+        }
     }
 
     public HealthModel GetModel()
@@ -116,6 +122,11 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
     private float ConvertPercents(float percents)
     {
         return model.MAXHP * (percents / 100);
+    }
+
+    public void SetCanDamage(bool value)
+    {
+        _canDamage = value;
     }
 
 #if UNITY_EDITOR

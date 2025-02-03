@@ -83,5 +83,10 @@ public class LevelsModel : ScriptableObject
             return data[CurrentFloor - 1].monsterData;
         }
     }
+
+    public int GetCurrentFloor()
+    {
+        return _currentFloor;
+    }
     
 }

@@ -59,6 +59,10 @@ public class GameplayManager : MonoBehaviour
         {
             go.ResetPos();
         }
+
+        //Reset player camera
+        var cam = GameObject.FindAnyObjectByType<CameraNormal>();
+        cam.RecenterCamera();
     }
 
     private void CallOpenRogueCard()

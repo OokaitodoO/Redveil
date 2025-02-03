@@ -85,12 +85,15 @@ public class RogueCardController : MonoBehaviour
     public void ResetAllRogueCardAbility()
     {
         //Reset ability every 5 level
-        if (levelModel.CurrentFloor % 5 == 0)
+        if (levelModel.GetCurrentFloor() % 5 == 0 && levelModel.GetCurrentFloor() != 1)
         {
             var resetAble = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<IResetPowerUp>();
-            foreach (var obj in resetAble)
+            if (resetAble.Count() != 0)
             {
-                obj.ResetPowerUp();
+                foreach (var obj in resetAble)
+                {
+                    obj.ResetPowerUp();
+                }    
             }
         }
     }
@@ -99,6 +102,7 @@ public class RogueCardController : MonoBehaviour
     {
         //Reset ability every 5 level
         var resetAble = FindObjectsByType<MonoBehaviour>(FindObjectsSortMode.None).OfType<IResetPowerUp>();
+        Debug.Log($"Reset ability : {resetAble.Count()}");
         foreach (var obj in resetAble)
         {
             obj.ResetPowerUp();

@@ -25,4 +25,11 @@ public class CameraStateController : MonoBehaviour
     {
         cameraState.SetBool(name, value);
     }
+
+    public void ResetCameraState()
+    {
+        aimingUI.SetActive(false);
+        cameraState.SetBool("aimGun", false);
+    }
+    
 }

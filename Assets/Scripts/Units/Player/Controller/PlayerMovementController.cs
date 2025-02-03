@@ -1,16 +1,6 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
-using Unity.Cinemachine;
-using TMPro;
-using UnityEditor.Rendering;
-using Unity;
-using Unity.Mathematics;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.InputSystem;
-using UnityEngine.InputSystem.Interactions;
-using UnityEngine.Serialization;
 using Quaternion = UnityEngine.Quaternion;
 using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
@@ -970,7 +960,9 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
     [Header("Model")] 
     public PlayerMovementModel movementModel;
     public PlayerInputModel input;
+    [Header("Controllers")]
     private PlayerStaminaController _staminaController;
+    private PlayerHealthController _healthController;
 
     [Header("Animator")]
     private Animator _animator;
@@ -999,6 +991,7 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
         _rb = GetComponent<Rigidbody>();
         _animator = GetComponent<Animator>();
         _staminaController = GetComponent<PlayerStaminaController>();
+        _healthController = GetComponent<PlayerHealthController>();
 
         canMove = true;
         _canRunning = true;
@@ -1067,6 +1060,8 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
                     {
                         _animator.SetBool("isRolling", true);
                         _rb.linearVelocity = Vector3.zero;
+                        //Cant take any damage from monster
+                        _healthController.SetCanDamage(false);
                         //Check if player got rogue card increase dash distance when holding axe
                         if (TryGetComponent(out DashDistanceAbility ability))
                         {
@@ -1139,5 +1134,10 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
         {
             Destroy(Dashability);
         }
+    }
+
+    public void EndRolling()
+    {
+        _healthController.SetCanDamage(true);
     }
 }

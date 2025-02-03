@@ -23,6 +23,7 @@ TagManager:
   - DoorTrigger
   - DeathCount
   - BossNavMesh
+  - CamStateController
   layers:
   - Default
   - TransparentFX

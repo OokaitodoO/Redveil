@@ -1,5 +1,6 @@
 using System;
 using Unity.AI.Navigation;
+using UnityEditor.Rendering.LookDev;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
@@ -121,11 +122,20 @@ public class Spawner : MonoBehaviour
         }
         else
         {
-            //Open door
-            Debug.Log($"No wave left");
+            //**Clear current floor**
+            //Active rogue-card canvas
             canvas.SetActive(true);
+            //Disable player input (movement)
             inputModel.DisableInput();
+            //Reset waves counter
             _waveCount = 0;
+            //Cancel player walking animation
+            var player = GameObject.FindWithTag("Player");
+            player.GetComponent<PlayerMovementController>().CancelWalkingAnimation();
+            player.GetComponent<PlayerGunController>().CancelAiming();
+            //Reset all camera state to default state
+            var camStateController = GameObject.FindWithTag("CamStateController");
+            camStateController.GetComponent<CameraStateController>().ResetCameraState();
         }
     }
     

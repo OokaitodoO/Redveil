@@ -22,6 +22,8 @@ public class ResetAnimation : StateMachineBehaviour
         if (stateInfo.IsName("Rolling"))
         {
             animator.SetBool("isRolling", false);
+            var player = GameObject.FindWithTag("Player").GetComponent<PlayerMovementController>();
+            player.EndRolling();
         }
         else if (stateInfo.IsName("Attack"))
         {

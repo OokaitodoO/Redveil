@@ -324,34 +324,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 4620968234495287973, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: -0.42933884
-      objectReference: {fileID: 0}
-    - target: {fileID: 4620968234495287973, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 13.469718
-      objectReference: {fileID: 0}
-    - target: {fileID: 4620968234495287973, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -46.12524
-      objectReference: {fileID: 0}
     - target: {fileID: 5644747488945979535, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
       propertyPath: aimingUI
       value: 
       objectReference: {fileID: 1167328988}
-    - target: {fileID: 5647318333646999686, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0.07066116
-      objectReference: {fileID: 0}
-    - target: {fileID: 5647318333646999686, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 13.104025
-      objectReference: {fileID: 0}
-    - target: {fileID: 5647318333646999686, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: -45.52524
-      objectReference: {fileID: 0}
     - target: {fileID: 5754872410031167959, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
       propertyPath: crossHair
       value: 
@@ -721,6 +697,17 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: df13badf7e3b60a4a90242f3be3955bb, type: 3}
+--- !u!114 &429870764 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7904443350921156733, guid: 8afa3857e660ff5498ff2937dfe19ddb, type: 3}
+  m_PrefabInstance: {fileID: 56650800}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9409597c697917c459b8ab0fdbf74bce, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &456479362
 GameObject:
   m_ObjectHideFlags: 0
@@ -780,7 +767,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4876890730859866507, guid: 85c1158608a782a45a8ca3092d193322, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0
+      value: -19.51675
       objectReference: {fileID: 0}
     - target: {fileID: 5202285176730736726, guid: 85c1158608a782a45a8ca3092d193322, type: 3}
       propertyPath: m_Pivot.x
@@ -1868,6 +1855,10 @@ PrefabInstance:
       propertyPath: runningStaminaUsed
       value: 6.6
       objectReference: {fileID: 0}
+    - target: {fileID: 4537573523709044189, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5066691249108019863, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: m_Name
       value: Player
@@ -2451,9 +2442,9 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
-      - m_Target: {fileID: 630832305}
-        m_TargetAssemblyTypeName: RogueCardController, Assembly-CSharp
-        m_MethodName: ResetAllRogueCardAbility
+      - m_Target: {fileID: 429870764}
+        m_TargetAssemblyTypeName: CameraNormal, Assembly-CSharp
+        m_MethodName: RecenterCamera
         m_Mode: 1
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2855,7 +2846,7 @@ MeshRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648080454}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 1
   m_ReceiveShadows: 1
   m_DynamicOccludee: 1
@@ -2871,7 +2862,7 @@ MeshRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: 73c176f402d2c2f4d929aa5da7585d17, type: 2}
+  - {fileID: 239378781582670930, guid: 446648e11dc37c4458f9af0b19ebb9d1, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -2909,13 +2900,13 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1648080454}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 1.7016678, y: 11.582121, z: -48.16}
-  m_LocalScale: {x: 6.2191, y: 0.25618, z: 4.9311}
+  m_LocalRotation: {x: 0.7071068, y: -0, z: -0, w: 0.7071068}
+  m_LocalPosition: {x: -0.01, y: 13.72, z: -51.58}
+  m_LocalScale: {x: 22.585283, y: 0.2561801, z: 4.931102}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 90, y: 0, z: 0}
 --- !u!1 &1733085324 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 2090693740407588435, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}

@@ -31,6 +31,10 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private bool _isSwordSpeedUp;
     private float _swordSpeedUp;
 
+    [FormerlySerializedAs("weaponParticle")]
+    [Header("Particle")] 
+    [SerializeField] private List<ParticleSystem> weaponParticles;
+
 
     public enum WeaponType
     {
@@ -43,7 +47,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private Animator _animator;
     private int _comboCounter = 0;
     private TimerSO _timer;
-    private bool _canDamange;
+    private bool _canDamage;
 
     private void Start()
     {
@@ -54,11 +58,13 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         weaponAnimator.SetBool("isSword", true);
         _currentWeapon = WeaponType.Sword;
         _comboCount = swordCombo.Count;
+        
+        StopWeaponParticle();
 
         _timer = new TimerSO(timeToResetCombo);
         _timer.Register(ResetCombo);
 
-        _canDamange = true;
+        _canDamage = true;
     }
 
     private void Update()
@@ -105,6 +111,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                         }
                         break;
                 }
+               PlayWeaponParticle();
             }
         
             //Apply damage
@@ -158,7 +165,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
             var objs = Physics.OverlapSphere(attackPointTransform.position, radius);
             foreach (var obj in objs)
             {
-                if (obj.GetComponent<IDamagable>() != null && _canDamange)
+                if (obj.GetComponent<IDamagable>() != null && _canDamage)
                 {
                     if (!obj.CompareTag("Player"))
                     {
@@ -174,7 +181,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                     }
                 }
             } 
-            _canDamange = false;
+            _canDamage = false;
         }
     }
 
@@ -197,8 +204,9 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     {
         _comboCounter++;
         _timer.StartTime();
-        _canDamange = true;
+        _canDamage = true;
         _animator.speed = 1;
+        StopWeaponParticle();
         if (_comboCounter >= _comboCount)
         {
             _comboCounter = 0;
@@ -244,6 +252,22 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     public WeaponType GetCurrentWeapon()
     {
         return _currentWeapon;
+    }
+
+    private void PlayWeaponParticle()
+    {
+        foreach (var particle in weaponParticles)
+        {
+            particle.Play();
+        }
+    }
+
+    private void StopWeaponParticle()
+    {
+        foreach (var particle in weaponParticles)
+        {
+            particle.Stop();
+        }
     }
 
 #if UNITY_EDITOR

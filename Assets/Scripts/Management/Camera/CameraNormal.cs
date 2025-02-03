@@ -1,60 +1,39 @@
 using System;
 using System.Collections;
-using System.Collections.Generic;
 using Unity.Cinemachine;
 using UnityEngine;
 
 public class CameraNormal : MonoBehaviour
 {
-    /*private CinemachineVirtualCamera _vCam;
-    public PlayerController player;
+    private CinemachinePanTilt _self;
 
-    [Range(60, 100)] 
-    public float runningFOV;
-    [Range(1, 50)] 
-    public float rateZoomFOV = 10;
-    private float _normalFOV = 60;
-    private float _currentFOV;
-    
     private void Start()
     {
-        if (!_vCam)
-            _vCam = GetComponent<CinemachineVirtualCamera>();
-        _currentFOV = _normalFOV;
-
-        _normalFOV = _vCam.m_Lens.FieldOfView;
-        
-        if (!player)
-        {
-            player = GameObject.FindWithTag("Player").GetComponent<PlayerController>();
-        }
+        _self = GetComponent<CinemachinePanTilt>();
     }
 
     private void Update()
     {
-        if (player.isRunning)
+#if UNITY_EDITOR
+        if (Input.GetKeyDown(KeyCode.Keypad1))
         {
-            if (_currentFOV < runningFOV)
-            {
-                _currentFOV += Time.deltaTime * rateZoomFOV;
-            }
-            else
-            {
-                _currentFOV = runningFOV;
-            }
+            Debug.Log($"Recen cam");
+            RecenterCamera();
         }
-        else
-        {
-            if (_currentFOV > _normalFOV)
-            {
-                _currentFOV -= Time.deltaTime * rateZoomFOV;
-            }
-            else
-            {
-                _currentFOV = _normalFOV;
-            }
-        }
+#endif
+    }
 
-        _vCam.m_Lens.FieldOfView = _currentFOV;
-    }*/
+    public void RecenterCamera()
+    {
+        StartCoroutine(nameof(ReCentering));
+    }
+
+    private IEnumerator ReCentering()
+    {
+        _self.TiltAxis.TriggerRecentering();
+        _self.PanAxis.TriggerRecentering();
+        yield return new WaitForSeconds(0.5f);
+        _self.PanAxis.CancelRecentering();
+        _self.TiltAxis.CancelRecentering();
+    }
 }

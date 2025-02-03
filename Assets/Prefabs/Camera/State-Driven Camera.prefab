@@ -14,7 +14,7 @@ GameObject:
   - component: {fileID: 8667464835974027400}
   m_Layer: 0
   m_Name: State-Driven Camera
-  m_TagString: Untagged
+  m_TagString: CamStateController
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -27,7 +27,7 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 7357191284909675612}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: -0, z: -0.000000014901161, w: 1}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: -4.6209784, y: 3.0405731, z: -13.453583}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
@@ -138,21 +138,29 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 7797821314653438010}
     m_Modifications:
+    - target: {fileID: 842049894942683861, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
+      propertyPath: PanAxis.Recentering.Time
+      value: 0.25
+      objectReference: {fileID: 0}
+    - target: {fileID: 842049894942683861, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
+      propertyPath: TiltAxis.Recentering.Time
+      value: 0.25
+      objectReference: {fileID: 0}
     - target: {fileID: 1139197808380428670, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_Name
       value: Camera_3rdPerson_Normal
       objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -252.33902
+      value: -0.42933884
       objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.074888356
+      value: 13.469718
       objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -93.34641
+      value: -46.12524
       objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalRotation.w
@@ -221,15 +229,15 @@ PrefabInstance:
       objectReference: {fileID: 8667464835974027400}
     - target: {fileID: 2682655478973066487, guid: 4d9dce33d685ee845ab1d908d30be120, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -251.83902
+      value: 0.07066116
       objectReference: {fileID: 0}
     - target: {fileID: 2682655478973066487, guid: 4d9dce33d685ee845ab1d908d30be120, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.44058073
+      value: 13.104025
       objectReference: {fileID: 0}
     - target: {fileID: 2682655478973066487, guid: 4d9dce33d685ee845ab1d908d30be120, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -92.746414
+      value: -45.52524
       objectReference: {fileID: 0}
     - target: {fileID: 2682655478973066487, guid: 4d9dce33d685ee845ab1d908d30be120, type: 3}
       propertyPath: m_LocalRotation.w
