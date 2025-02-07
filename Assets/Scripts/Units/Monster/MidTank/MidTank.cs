@@ -59,7 +59,7 @@ public class MidTank : MonoBehaviour
         DelayArmor.UpdateTimer(Time.deltaTime);
         if (ArmorOn && ArmorScript != null)
         {
-            HpArmor = ArmorScript.ArmorHp;
+            HpArmor = ArmorScript.GetArmorHP();
             if (HpArmor <= 0)
             {
                 ArmorOn = false;
@@ -138,6 +138,8 @@ public class MidTank : MonoBehaviour
         {
             GameObject armorInstance = Instantiate(ArmorPrefab, ArmorPos.position, ArmorPos.rotation,transform);
             ArmorScript = armorInstance.GetComponent<Armor>();
+            var armor = armorInstance.GetComponent<Armor>();
+            armor.SetSubject(gameObject);
             ArmorOn = true;
             Transition(MonsterState.Chasing);
         }
