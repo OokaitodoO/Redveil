@@ -138,8 +138,8 @@ public class MidTank : MonoBehaviour
         {
             GameObject armorInstance = Instantiate(ArmorPrefab, ArmorPos.position, ArmorPos.rotation,transform);
             ArmorScript = armorInstance.GetComponent<Armor>();
-            var armor = armorInstance.GetComponent<Armor>();
-            armor.SetSubject(gameObject);
+            // var armor = armorInstance.GetComponent<Armor>();
+            // armor.SetSubject(gameObject);
             ArmorOn = true;
             Transition(MonsterState.Chasing);
         }
