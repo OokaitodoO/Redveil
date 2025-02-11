@@ -5268,7 +5268,8 @@ Transform:
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 2713767500221784084}
   m_Father: {fileID: 8438617345536016158}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7700238562814205969
@@ -6287,6 +6288,68 @@ Transform:
 GameObject:
   m_CorrespondingSourceObject: {fileID: 4780749523193087893, guid: 20a02b5749fa7054ca14703f5cad0a08, type: 3}
   m_PrefabInstance: {fileID: 81065123523969517}
+  m_PrefabAsset: {fileID: 0}
+--- !u!1001 &326068807283463651
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 3682369443324348052}
+    m_Modifications:
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 18.11
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5531557064177914789, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: m_Name
+      value: vfx_Lightning_Boss
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+--- !u!4 &2713767500221784084 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+  m_PrefabInstance: {fileID: 326068807283463651}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &2072574877559412272
 PrefabInstance:
