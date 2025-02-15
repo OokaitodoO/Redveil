@@ -8,9 +8,11 @@ public class Monster2bullet : MonoBehaviour
     [SerializeField] private Rigidbody rb;
     [SerializeField] private float forceAmount = 10f;
     [SerializeField] private Transform self;
+    private AudioSource Audio;
     void Start()
     {
-        
+        Audio = GetComponent<AudioSource>();
+        Audio.Play();
     }
 
     // Update is called once per frame
