@@ -13,343 +13,117 @@ using UnityEngine.UI;
 
 public class CameraTargetLockingController : MonoBehaviour
 {
-    /*[FormerlySerializedAs("player")] 
-    [SerializeField] 
-    private GameObject playerObj;
-    public bool isLocking;
-    [HideInInspector] public UnityEvent triggerPlayerEvent;
-   
-    [FormerlySerializedAs("secCamera")]
-    [Header("Lock On")] 
-    [SerializeField] private CinemachineVirtualCamera CemeraTargetLocking;
-    [SerializeField] private float rayCastRadius = 10f;
-    [SerializeField] private float lockOnDistance = 20;
-    [SerializeField] private float maximumLockOnDistance = 20;
-    [SerializeField] private float minimumViewAngle = -50;
-    [SerializeField] private float maximumViewAngle = 50;
+    [Header("Models")] 
+    [SerializeField] private PlayerInputModel inputModel;
     
-    [FormerlySerializedAs("LockEnemy")]
-    [Header("Input")]
-    [SerializeField] private InputActionReference InputLockEnemy;
-    [FormerlySerializedAs("InputLoock")] [SerializeField] private InputActionReference InputLook;
-    private bool _changeTargetAble;
-
-    [Header("UI Locate target")] 
-    [SerializeField] private GameObject UIcanvas;
-    [SerializeField] private SimpleLockOn targetLocator;
-
-    private Transform originLookat;
-    private GameObject[] enemiesSorted;
-    private float[] enemiesDistance;
-    private EnemyDataFormat[] sortEnemies;
-
-    private GameObject lockingTarget;
-    public Transform Target
-    {
-        get => lockingTarget.transform;
-    }
-    private PlayerController player;
-
-    private void OnEnable()
-    {
-        UIcanvas.SetActive(false);
-        triggerPlayerEvent.AddListener(TriggerPlayerLockingTarget);
-    }
-
-    private void OnDisable()
-    {
-        triggerPlayerEvent.RemoveListener(TriggerPlayerLockingTarget);
-    }
-
-    private void Awake()
-    {
-        if (playerObj == null)
-        {
-            playerObj = GameObject.FindWithTag("Player");
-        }
-    }
-
-    // Start is called before the first frame update
-    void Start()
-    {
-        originLookat = CemeraTargetLocking.LookAt;
-        player = playerObj.GetComponent<PlayerController>();
-
-        _changeTargetAble = true;
-    }
+    [Header("Settings")]
+    [SerializeField] private LayerMask enemyLayer;        
+    [SerializeField] private float detectionRadius = 10f;
+    [SerializeField] private float fieldOfView = 60f;    
+    [SerializeField] private Transform lockedTarget; 
+    private Camera _playerCamera;         
     
-    
-    //++++Remind++++
-    //Fix decision to get target (OverlapSphere -> Ray cast with fixed angle value)
-    //Do change target while locking mechanic (move controller's right analog)
-    //Check if target die cancel locking
-    
-    // Update is called once per frame
+    [Header("Camera")] 
+    public CameraStateController cameraStateController;
+    private CinemachineCamera _VCamera;
+
+    [Header("UI")] 
+    [SerializeField] private GameObject uiTarget;
+
+    private void OnValidate()
+    {
+        _playerCamera = Camera.main;
+        lockedTarget = null;
+    }
+
+    private void Start()
+    {
+        _playerCamera = Camera.main;
+        _VCamera = GetComponent<CinemachineCamera>();
+        uiTarget.SetActive(false);
+    }
+
     void Update()
     {
-        //+++Get enemies
-        //Get enemies in overlap sphere shape (Overlaps)
-        // Collider[] enemies = Physics.OverlapSphere(playerObj.transform.position, maximumLockOnDistance, LayerManage.instance.GetEnemyLayer());
-        // if (enemies != null)
-        // {
-        //     sortEnemies = new EnemyDataFormat[enemies.Length];
-        //     for (int i=0; i<enemies.Length; i++)
-        //     {
-        //         var index = new EnemyDataFormat(enemies[i].gameObject, playerObj);
-        //         sortEnemies[i] = index;
-        //     }
-        //     Array.Sort(sortEnemies);
-        // }
-        
-        
-        //Check from ray cast
-        RaycastHit[] hits;
-        Ray ray = new Ray(Camera.main.transform.position + (Camera.main.transform.forward * rayCastRadius), Camera.main.transform.forward);
-        hits = Physics.SphereCastAll(ray, rayCastRadius, maximumLockOnDistance, LayerManager.instance.GetEnemyLayer());
-        
-        if (InputLockEnemy.action.triggered && !isLocking && hits.Length > 0)
+        if (inputModel.actionLockTarget.action.WasPressedThisFrame())
         {
-            lockingTarget = GetTargetLocking(hits, ray);
-            Debug.Log($"{GetTargetLocking(hits, ray).transform.GetChild(0)}");
-            
-            CemeraTargetLocking.LookAt = lockingTarget.transform.GetChild(0);
-            targetLocator.target = lockingTarget.transform.GetChild(0);
-            triggerPlayerEvent.Invoke();
-            UIcanvas.SetActive(true);
-            isLocking = true;
-            player.TriggerCamState();
-        }
-        else if (InputLockEnemy.action.triggered && isLocking)
-        {
-            ResetCam();
-        }
-        
-        //Changes target in ray cast
-        if (hits.Length > 0 && isLocking)
-        {
-            // Vector3 direction = lockingTarget.transform.position - transform.position;
-            // float angle = Mathf.Atan2(direction.z, direction.x) * Mathf.Rad2Deg;
-            // Debug.DrawRay(transform.position, direction, Color.green);
-            // Debug.Log($"angle : {Vector3.Angle(direction, transform.forward)}");
-            
-            Vector2 _lookDirection = InputLook.action.ReadValue<Vector2>();
-            RaycastHit _ray;
-            if (_lookDirection.x < 0 && _changeTargetAble) //left side
+            if (lockedTarget == null)
             {
-                //Change to left target
-                foreach (RaycastHit enemy in hits)
-                {
-                    //Same target
-                    if (enemy.transform.gameObject != lockingTarget)
-                    {
-                        Vector3 _direction = enemy.transform.position - transform.position;
-                        //Enemy left side
-                        if (Vector3.SignedAngle(_direction, Vector3.up, player.transform.forward) < 0)
-                        {
-                            Debug.Log($"Left target : {enemy.transform.name}\nCurrent target : {lockingTarget.name}");
-                            lockingTarget = enemy.transform.gameObject;
-                            targetLocator.target = lockingTarget.transform.GetChild(0);
-                            CemeraTargetLocking.LookAt = lockingTarget.transform.GetChild(0);
+                FindTarget();
+            }
+            else
+            {
+                lockedTarget = null;
+                uiTarget.transform.position = Vector3.zero;
+                uiTarget.SetActive(false);
+                cameraStateController.ChangeState("lockTarget", false);
+            }
+        }
 
-                            Debug.Log($"Changed left!!");
-                            break;
-                        }
-                    }
-                }
-                
-                //If doesn't have target just return
-                _changeTargetAble = false;
-            }
-            else if(_lookDirection.x > 0 && _changeTargetAble)
-            {
-                //Change to right target
-                foreach (RaycastHit enemy in hits)
-                {
-                    //Same target
-                    if (enemy.transform.gameObject != lockingTarget)
-                    {
-                        Vector3 _direction = enemy.transform.position - player.transform.position;
-                        //Enemy right side
-                        if (Vector3.SignedAngle(_direction, Vector3.up, transform.forward) > 0)
-                        {
-                            Debug.Log($"Right target : {enemy.transform.name}\nCurrent target : {lockingTarget.name}");
-                            lockingTarget = enemy.transform.gameObject;
-                            targetLocator.target = lockingTarget.transform.GetChild(0);
-                            CemeraTargetLocking.LookAt = lockingTarget.transform.GetChild(0);
-
-                            Debug.Log($"Changed right!!");
-                            break;
-                        }
-                    }
-                }
-                //If doesn't have target just return
-                _changeTargetAble = false;
-            }
-            else if(_lookDirection == Vector2.zero && !_changeTargetAble)
-            {
-                _changeTargetAble = true;
-            }
-        }
-        
-        //Check have enemy?
-        // if (sortEnemies.Length != 0)
-        // {
-        //     if (InputLockEnemy.action.triggered && !isLocking)
-        //     {
-        //         LockOnTarget();
-        //     }
-        //     else if (InputLockEnemy.action.triggered && isLocking)
-        //     {
-        //         ResetCam();
-        //     }
-        //
-        //     if (isLocking)
-        //     {
-        //         //out of range
-        //         if (Vector3.Distance(lockingTarget.transform.position, playerObj.transform.position) > maximumLockOnDistance)
-        //         {
-        //             ResetCam();
-        //             lockingTarget = null;
-        //         }
-        //     }
-        // }
-        
-        
-        
-        if (lockingTarget != null)
+        if (lockedTarget != null)
         {
-            //check target die
-            if (lockingTarget.TryGetComponent(out MonsterStats monsterStats))
-            {
-                if (!monsterStats.IsAlive)
-                {
-                    ResetCam();
-                }
-            }  
-            else if (lockingTarget.TryGetComponent(out BossPart bossPart))
-            {
-                if (!bossPart.Boss.IsAlive)
-                {
-                    ResetCam();
-                }
-            }
-            
-            //Check out of range
-            if (Vector3.Distance(player.transform.position, lockingTarget.transform.position) > maximumLockOnDistance)
-            {
-                ResetCam();
-            }
+            uiTarget.transform.position = lockedTarget.position;
+            var enemy = lockedTarget.GetComponent<MonsterHealthController>();
         }
     }
 
-    private GameObject FindNearestTarget(RaycastHit[] hits)
+    void FindTarget()
     {
-        GameObject nearestEnemy = hits[0].transform.gameObject;
-        foreach (RaycastHit enemy in hits)
-        {
-            if (Vector3.Distance(enemy.transform.position, player.transform.position) <
-                Vector3.Distance(nearestEnemy.transform.position, player.transform.position))
-            {
-                nearestEnemy = enemy.transform.gameObject;
-            }
-        }
-        return nearestEnemy;
-    }
-    
-    private GameObject GetTargetLocking(RaycastHit[] hits, Ray ray)
-    {
-        //ray cast to enemies
-        //get enemies who nearest player
-        if (hits.Length > 0)
-        {
-            GameObject nearestEnemy = hits[0].transform.gameObject;
-            foreach (RaycastHit enemy in hits)
-            {
-                GameObject _enemy = enemy.transform.gameObject;
-                if (Vector3.Distance(_enemy.transform.position, player.transform.position) 
-                    < Vector3.Distance(nearestEnemy.transform.position, player.transform.position))
-                {
-                    //Get 1st child transform (LockOnTransform)
-                    nearestEnemy = _enemy;
-                }
-            }
-            return nearestEnemy;
-        }
-        else
-        {
-            return null;
-        }
-    }
+        Collider[] enemies = Physics.OverlapSphere(transform.position, detectionRadius, enemyLayer);
+        List<Transform> validTargets = new List<Transform>();
 
-    public void LockOnTarget()
-    {
-        if (lockingTarget == null)
+        foreach (Collider enemy in enemies)
         {
-            triggerPlayerEvent.Invoke();
-            UIcanvas.SetActive(true);
-            lockingTarget = sortEnemies[0].targetTransform.gameObject;
-            targetLocator.target = lockingTarget.transform;
-            CemeraTargetLocking.LookAt = lockingTarget.transform;
-            isLocking = true;
-            player.TriggerCamState();
-        }
-    }
-    
-    private void ResetCam()
-    {
-        //reset cam when cancel lock on mode
-        triggerPlayerEvent.Invoke();
-        UIcanvas.SetActive(false);
-        lockingTarget = null;
-        targetLocator.target = null;
-        CemeraTargetLocking.LookAt = originLookat;
-        isLocking = false;
-        player.TriggerCamState();
-    }
-    
-    
-    private void OnDrawGizmos()
-    {
-        Gizmos.DrawWireSphere(Camera.main.transform.position + (Camera.main.transform.forward * rayCastRadius), rayCastRadius);
-    }
-    
-    public class EnemyDataFormat : IComparable<EnemyDataFormat>
-    {
-        public float distance;
-        public string name;
-        public Transform targetTransform;
-        
-        public EnemyDataFormat(GameObject enemy, GameObject player)
-        {
-            distance = Vector3.Distance(enemy.transform.position, player.transform.position);
-            name = enemy.name;
-            foreach (Transform child in enemy.transform)
+            Transform enemyTransform = enemy.transform;
+            Vector3 directionToEnemy = (enemyTransform.position - transform.position).normalized;
+
+            float angle = Vector3.Angle(_playerCamera.transform.forward, directionToEnemy);
+            if (angle < fieldOfView / 2)
             {
-                if (child.CompareTag("LockTarget"))
+                var rc = Physics.Raycast(transform.position, directionToEnemy, out RaycastHit hit, detectionRadius, enemyLayer);
+                if (rc)
                 {
-                    targetTransform = child;
-                    break;
+                    validTargets.Add(enemyTransform);
                 }
             }
         }
-        public int CompareTo(EnemyDataFormat other)
+
+        if (validTargets.Count > 0)
         {
-            return this.distance.CompareTo(other.distance);
+            lockedTarget = validTargets.OrderBy(enemy => Vector3.Distance(transform.position, enemy.position)).First();
+            _VCamera.LookAt = lockedTarget;
+            cameraStateController.ChangeState("lockTarget", true);
+            uiTarget.SetActive(true);
+            Debug.Log("Locked on: " + lockedTarget.name);
         }
     }
 
-    public void TriggerPlayerLockingTarget()
+    void LockOnTarget()
     {
-        Debug.Log($"did event");
-        if (!isLocking)
+        Vector3 direction = (lockedTarget.position - _playerCamera.transform.position).normalized;
+        Quaternion lookRotation = Quaternion.LookRotation(direction);
+        _playerCamera.transform.rotation = Quaternion.Lerp(_playerCamera.transform.rotation, lookRotation, Time.deltaTime * 5f);
+    }
+    
+    void OnDrawGizmosSelected()
+    {
+        Gizmos.color = Color.yellow;
+        Gizmos.DrawWireSphere(transform.position, detectionRadius);
+
+        Vector3 forward = _playerCamera.transform.forward * detectionRadius;
+        Vector3 leftBoundary = Quaternion.Euler(0, -fieldOfView / 2, 0) * forward;
+        Vector3 rightBoundary = Quaternion.Euler(0, fieldOfView / 2, 0) * forward;
+
+        Gizmos.color = Color.blue;
+        Gizmos.DrawLine(transform.position, transform.position + leftBoundary);
+        Gizmos.DrawLine(transform.position, transform.position + rightBoundary);
+
+        if (lockedTarget != null)
         {
-            player.moveState = PlayerMoveState.FocusMove;
+            Gizmos.color = Color.red;
+            Gizmos.DrawLine(transform.position, lockedTarget.position);
         }
-        else if(isLocking)
-        {
-            player.moveState = PlayerMoveState.NorMove;
-        }
-    }*/
+    }
 }
 
 

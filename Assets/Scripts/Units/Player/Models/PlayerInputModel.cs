@@ -28,6 +28,7 @@ public class PlayerInputModel : ScriptableObject
     public  InputActionReference actionTapAndHold;
     public  InputActionReference actionShoot;
     public  InputActionReference actionAim;
+    public  InputActionReference actionLockTarget;
 
     public void EnableInput()
     {

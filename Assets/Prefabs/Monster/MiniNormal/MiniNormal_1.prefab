@@ -85,6 +85,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7480209263916291416}
   - component: {fileID: 3671929614267951359}
+  - component: {fileID: 7066337141024419625}
   m_Layer: 8
   m_Name: HealthContainer
   m_TagString: Untagged
@@ -132,6 +133,18 @@ MonoBehaviour:
   model: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
   controller: {fileID: 6032322576154660714}
   monsterTest: {fileID: 0}
+--- !u!114 &7066337141024419625
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1253932132835118760}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2d6315d8f5e0ce042ad95085fee9c598, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1560674949525310881
 GameObject:
   m_ObjectHideFlags: 0
@@ -496,6 +509,7 @@ MonoBehaviour:
   model: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
   view: {fileID: 3671929614267951359}
   currentHealth: 0
+  _canDamage: 0
 --- !u!114 &5093002843548424388
 MonoBehaviour:
   m_ObjectHideFlags: 0

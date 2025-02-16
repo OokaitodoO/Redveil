@@ -95,6 +95,8 @@ public class RogueCardController : MonoBehaviour
                     obj.ResetPowerUp();
                 }    
             }
+
+            Debug.Log($"Rogue card reset");
         }
     }
     
