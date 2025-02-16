@@ -49,7 +49,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         if (input.enableInput)
         {
             //Gun shooting
-            if (input.actionAim.action.IsPressed() && !_animator.GetBool("isHealing"))
+            if (input.actionAim.action.IsPressed() && !_animator.GetBool("isHealing") 
+                                                   && !_animator.GetBool("isKnocking"))
             {
                 //Aim
                 cameraStateController.ChangeState("aimGun", true);

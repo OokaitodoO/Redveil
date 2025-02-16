@@ -45,7 +45,8 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
             //Pressed heal
             if (input.actionHealing.action.WasPressedThisFrame() && potionAmount > 0
                                                                  && !_animator.GetBool("isHealing")
-                                                                 && !_animator.GetBool("isAiming"))
+                                                                 && !_animator.GetBool("isAiming")
+                                                                 && !_animator.GetBool("isKnocking"))
             {
                 _animator.SetBool("isHealing", true);
             }
@@ -98,6 +99,14 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
             model.DecreaseHP(damage);
             NotifyObserver();
             Debug.Log($"Player get {damage} damage");
+        }
+    }
+
+    public void TriggerKnocking()
+    {
+        if (_canDamage)
+        {
+            _animator.SetTrigger("knockTrigger");
         }
     }
 

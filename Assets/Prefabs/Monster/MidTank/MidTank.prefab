@@ -360,7 +360,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   model: {fileID: 11400000, guid: 83f92688a094c364d93f9926ae94a567, type: 2}
-  impulseForce: 2
+  impulseForce: 3
 --- !u!1 &7659490707589047695
 GameObject:
   m_ObjectHideFlags: 0

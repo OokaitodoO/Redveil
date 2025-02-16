@@ -76,7 +76,8 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
             if (input.actionLightAtk.action.WasPressedThisFrame() && !_animator.GetBool("isAttacking")
                                                                   && !_animator.GetBool("isAiming")
                                                                   && _animator.GetBool("isGrounded")
-                                                                  && !_animator.GetBool("isHealing"))
+                                                                  && !_animator.GetBool("isHealing")
+                                                                  && !_animator.GetBool("isKnocking"))
             {
                 switch (_currentWeapon)
                 {
@@ -132,7 +133,8 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
             //Change weapon
             if (input.actionChangeWeapon.action.WasPressedThisFrame() && !_animator.GetBool("isAiming")
                                                                       && !_animator.GetBool("isHealing")
-                                                                      && !_animator.GetBool("isAttacking"))
+                                                                      && !_animator.GetBool("isAttacking")
+                                                                      && !_animator.GetBool("isKnocking"))
             {
                 _timer.StopTime();
                 _comboCounter = 0;
@@ -154,7 +156,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         
         
             _timer.UpdateTimer(Time.deltaTime);
-            _movement.canMove = !_animator.GetBool("isAttacking");
+            _movement.SetCanMove(!_animator.GetBool("isAttacking"));
         }
     }
 
