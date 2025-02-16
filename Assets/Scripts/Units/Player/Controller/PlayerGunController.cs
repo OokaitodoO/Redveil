@@ -50,7 +50,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         {
             //Gun shooting
             if (input.actionAim.action.IsPressed() && !_animator.GetBool("isHealing") 
-                                                   && !_animator.GetBool("isKnocking"))
+                                                   && !_animator.GetBool("isKnocking")
+                                                   && !cameraStateController.GetComponent<Animator>().GetBool("lockTarget"))
             {
                 //Aim
                 cameraStateController.ChangeState("aimGun", true);
@@ -63,6 +64,9 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
                     //Perform
                     if (ammo > 0)
                     {
+                        //Vibrate gamepad
+                        VibrateController vibrator = new VibrateController(1f, 1f, 0.1f);
+                        vibrator.Vibrate();
                         GunShooting();
                         if (TryGetComponent(out DoubleShotAbility doubleShot))
                         {

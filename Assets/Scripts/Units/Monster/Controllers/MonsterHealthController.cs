@@ -59,6 +59,11 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
         Debug.Log("Can damage set");
     }
 
+    public bool IsAlive()
+    {
+        return model.IsAlive(currentHealth);
+    }
+
     private bool GetCanDamage()
     {
         return _canDamage;

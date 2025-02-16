@@ -99,6 +99,10 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
             model.DecreaseHP(damage);
             NotifyObserver();
             Debug.Log($"Player get {damage} damage");
+            
+            //Vibrate gamepad
+            VibrateController vibrator = new VibrateController(0.1f, 0.8f, 0.1f);
+            vibrator.Vibrate();
         }
     }
 

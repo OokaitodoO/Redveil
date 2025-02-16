@@ -15,6 +15,9 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private PlayerMovementController _movement;
     private PlayerStaminaController _staminaController;
     private int _comboCount;
+
+    [Header("Camera")] 
+    [SerializeField] private Animator cameraStateAnimator;
     
     [Header("Hitbox")] 
     public Transform attackPointTransform;
@@ -79,6 +82,16 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                                                                   && !_animator.GetBool("isHealing")
                                                                   && !_animator.GetBool("isKnocking"))
             {
+                //Rotate player to enemy when locking
+                if (cameraStateAnimator.GetBool("lockTarget"))
+                {
+                    Debug.Log($"Attack with locking target");
+                    var lockingCam = GameObject.FindWithTag("CamLock").GetComponent<CameraTargetLockingController>();
+                    var dir = (lockingCam.GetLockingTarget().transform.position - transform.position).normalized;
+                    dir.y = 0;
+                    transform.rotation = Quaternion.LookRotation(dir);
+                }
+                
                 switch (_currentWeapon)
                 {
                     case WeaponType.Sword:
