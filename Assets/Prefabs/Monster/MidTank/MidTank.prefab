@@ -250,6 +250,7 @@ GameObject:
   - component: {fileID: 3395627549222776393}
   - component: {fileID: 1415204714561020658}
   - component: {fileID: 4979025034293736559}
+  - component: {fileID: 6435299389873300155}
   m_Layer: 8
   m_Name: Atkwave
   m_TagString: Untagged
@@ -346,6 +347,20 @@ SphereCollider:
   serializedVersion: 3
   m_Radius: 0.5
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &6435299389873300155
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3754605713657574083}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d5b42ad594dd65f4cb5276ff7b936e33, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000, guid: 83f92688a094c364d93f9926ae94a567, type: 2}
+  impulseForce: 3
 --- !u!1 &7659490707589047695
 GameObject:
   m_ObjectHideFlags: 0
@@ -559,6 +574,7 @@ MonoBehaviour:
   model: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
   view: {fileID: 3671929614267951359}
   currentHealth: 0
+  _canDamage: 0
 --- !u!114 &5093002843548424388
 MonoBehaviour:
   m_ObjectHideFlags: 0

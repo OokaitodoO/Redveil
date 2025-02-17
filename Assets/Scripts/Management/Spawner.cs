@@ -122,10 +122,14 @@ public class Spawner : MonoBehaviour
         else
         {
             //**Clear current floor**
-            //Active rogue-card canvas
-            canvas.SetActive(true);
-            //Disable player input (movement)
-            inputModel.DisableInput();
+            //Do every 5 floors
+            if (levelModel.GetCurrentFloor() % 5 != 0)
+            {
+                //Active rogue-card canvas
+                canvas.SetActive(true);
+                //Disable player input (movement)
+                inputModel.DisableInput();
+            }
             //Reset waves counter
             _waveCount = 0;
             //Cancel player walking animation

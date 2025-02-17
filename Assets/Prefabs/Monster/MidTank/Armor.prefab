@@ -121,4 +121,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a8e7af08482dc42479779baf8c8bbea5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  ArmorHp: 100
+  model: {fileID: 11400000, guid: c363a262b0b7b83469567f3d74d78ac4, type: 2}

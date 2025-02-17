@@ -44,7 +44,7 @@ public class MiniMage : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        MonsterPos.LookAt(PlayerPos);
+        MonsterPos.LookAt(PlayerPos.position, transform.up);
         Delaytimer.UpdateTimer(Time.deltaTime);
         Spawntimer.UpdateTimer(Time.deltaTime);
         switch (monsterState)
