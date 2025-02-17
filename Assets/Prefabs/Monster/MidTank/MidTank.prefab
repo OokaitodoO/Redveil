@@ -232,7 +232,7 @@ Transform:
   m_GameObject: {fileID: 2828944926430802858}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 1, z: 0}
+  m_LocalPosition: {x: 0, y: 1.33, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -602,7 +602,7 @@ NavMeshAgent:
   m_Acceleration: 8
   avoidancePriority: 50
   m_AngularSpeed: 120
-  m_StoppingDistance: 4
+  m_StoppingDistance: 2
   m_AutoTraverseOffMeshLink: 1
   m_AutoBraking: 1
   m_AutoRepath: 1
@@ -628,7 +628,9 @@ MonoBehaviour:
   ArmorPos: {fileID: 4369394108717016007}
   SeeAreaPos: {fileID: 6006125775165361175}
   MonsterSpeed: 3
-  CubeHalf: {x: 4, y: 0.8, z: 4}
+  WaveAreaSize: {x: 4, y: 0.8, z: 4}
+  NormalAtkSize: {x: 1.7, y: 0.8, z: 1.7}
+  Animator: {fileID: 7077969445235842829}
   playerLayer:
     serializedVersion: 2
     m_Bits: 64

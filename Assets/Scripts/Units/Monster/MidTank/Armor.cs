@@ -42,7 +42,7 @@ public class Armor : MonoBehaviour,IDamagable
 
     public float GetArmorHP()
     {
-        return model.GetArmorHP();
+        return _armorHP;
     }
 
     public void SetSubject(GameObject self)

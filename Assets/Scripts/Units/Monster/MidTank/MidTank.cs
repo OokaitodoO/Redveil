@@ -9,7 +9,9 @@ public class MidTank : MonoBehaviour
     public Transform ArmorPos;
     [SerializeField] private Transform SeeAreaPos;
     [SerializeField] private int MonsterSpeed = 3;
-    [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
+    [SerializeField] private Vector3 WaveAreaSize = new Vector3(2,2,2);
+    [SerializeField] private Vector3 NormalAtkSize = new Vector3(2,2,2);
+    [SerializeField] private Animator Animator;
     public LayerMask playerLayer;
     [Header("Armor")]
     [SerializeField] private GameObject ArmorPrefab;
@@ -21,6 +23,7 @@ public class MidTank : MonoBehaviour
     private Vector3 scale = new Vector3(0.5f,0.5f,0.5f);
     private bool stop;
     private float timer;
+    private bool NormalAtkFinish;
     [Header("Timer")]
     //Delay
     private TimerSO Delaytimer;
@@ -42,19 +45,21 @@ public class MidTank : MonoBehaviour
     {
         FinishDelayArmor = true;
         PlayerPos = GameObject.FindWithTag("Player").transform;
-        monsterState = MonsterState.Chasing;
+        monsterState = MonsterState.Idle;
         SetSpeed();
         Delaytimer = new TimerSO(4f);
         Delaytimer.Register(Finishdelay);
-        DelayArmor = new TimerSO(10f);
+        DelayArmor = new TimerSO(20f);
         DelayArmor.Register(FinishdelayArmor);
+        Animator.GetComponent<Animator>();
     }
 
     // Update is called once per frame
     void FixedUpdate()
     {
         navMeshAgent.destination = PlayerPos.position;
-        Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, CubeHalf, Quaternion.identity ,playerLayer);
+        Collider[] WaveArea = Physics.OverlapBox(SeeAreaPos.position, WaveAreaSize, Quaternion.identity ,playerLayer);
+        Collider[] AtkArea = Physics.OverlapBox(SeeAreaPos.position, NormalAtkSize, Quaternion.identity ,playerLayer);
         Delaytimer.UpdateTimer(Time.deltaTime);
         DelayArmor.UpdateTimer(Time.deltaTime);
         if (ArmorOn && ArmorScript != null)
@@ -72,7 +77,7 @@ public class MidTank : MonoBehaviour
                 Idle();
                 break;
             case MonsterState.Chasing:
-                Chasing(Player);
+                Chasing(WaveArea , AtkArea);
                 break;
             case MonsterState.Attack:
                 Attack();
@@ -88,48 +93,60 @@ public class MidTank : MonoBehaviour
 
     public void Idle()
     {
-        
+        Transition(MonsterState.Chasing);
     }
 
-    public void Chasing(Collider[] player)
+    public void Chasing(Collider[] WaveArea , Collider[]AtkArea)
     {
         SetSpeed();
-        if (player.Length != 0)
+        if (!ArmorOn && FinishDelayArmor)
         {
-            if (!ArmorOn && FinishDelayArmor)
-            {
-                Transition(MonsterState.Armor);
-                FinishDelayArmor = false;
-            }
-            else 
-            {
-                Transition(MonsterState.Attack);
-            }
+            Transition(MonsterState.Armor);
+            FinishDelayArmor = false;
+        }
+        if (WaveArea.Length != 0 && ArmorOn)
+        {
+            Transition(MonsterState.Attack);
+        }
+        if (AtkArea.Length != 0 && !ArmorOn)
+        {
+            Transition(MonsterState.Attack);
         }
     }
     public void Attack()
     {
         SetSpeed();
-        if (!stop)
+        if (ArmorOn)
         {
-            timer += Time.deltaTime * 0.5f;
-            if (timer <= 0.2f)
+            if (!stop)
             {
-                AtkWave.transform.localScale += scale;
+                timer += Time.deltaTime * 0.5f;
+                if (timer <= 0.2f)
+                {
+                    AtkWave.transform.localScale += scale;
+                }
+                else if(timer > 0.2f && timer <= 0.4f)
+                {
+                    AtkWave.transform.localScale -= scale;
+                }
+                else
+                {
+                    stop = true;
+                }
             }
-            else if(timer > 0.2f && timer <= 0.4f)
+            else if (stop)
             {
-                AtkWave.transform.localScale -= scale;
-            }
-            else
+                Transition(MonsterState.Delay);
+            } 
+        }
+        else if (!ArmorOn)
+        {
+            if (NormalAtkFinish)
             {
-                stop = true;
+                Transition(MonsterState.Delay);
             }
         }
-        else if (stop)
-        {
-            Transition(MonsterState.Delay);
-        }
+       
     }
 
     public void Armor()
@@ -149,7 +166,7 @@ public class MidTank : MonoBehaviour
         SetSpeed();
         if (FinishDelay)
         {
-            Transition(MonsterState.Chasing);
+            Transition(MonsterState.Idle);
             FinishDelay = false;
         }
     }
@@ -158,10 +175,23 @@ public class MidTank : MonoBehaviour
     {
         switch (NewState)
         {
+            case MonsterState.Chasing:
+                Animator.SetBool("Chasing" , true);
+                break;
             case MonsterState.Attack:
+                if (ArmorOn)
+                {
+                    Animator.SetTrigger("Atkwave");
+                }
+                else if (!ArmorOn)
+                {
+                    Animator.SetTrigger("Atknormal");
+                }
+                Animator.SetBool("Chasing" , false);
                 break;
             case MonsterState.Delay:
                 Delaytimer.StartTime();
+                NormalAtkFinish = false;
                 stop = false;
                 timer = 0;
                 break;
@@ -192,7 +222,8 @@ public class MidTank : MonoBehaviour
     }
     private void OnDrawGizmosSelected()
     {
-        Gizmos.DrawWireCube(SeeAreaPos.position,CubeHalf * 2);
+        Gizmos.DrawWireCube(SeeAreaPos.position,WaveAreaSize * 2);
+        Gizmos.DrawWireCube(SeeAreaPos.position,NormalAtkSize * 2);
     }
     public void Finishdelay()
     {
@@ -202,5 +233,10 @@ public class MidTank : MonoBehaviour
     public void FinishdelayArmor()
     {
         FinishDelayArmor = true;
+    }
+
+    public void FinishNormalAtk()
+    {
+        NormalAtkFinish = true;
     }
 }
