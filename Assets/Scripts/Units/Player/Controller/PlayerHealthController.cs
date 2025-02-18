@@ -129,6 +129,11 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
         _canDamage = value;
     }
 
+    public bool GetCanDamage()
+    {
+        return _canDamage;
+    }
+
 #if UNITY_EDITOR
     private void OnGUI()
     {

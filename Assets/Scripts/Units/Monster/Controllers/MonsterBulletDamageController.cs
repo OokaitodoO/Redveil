@@ -10,9 +10,13 @@ public class MonsterBulletDamageController : MonoBehaviour
     {
         if (other.CompareTag("Player"))
         {
-            var player = other.GetComponent<IDamagable>();
-            player.TakeDamage(model.GetDamage());
-            Destroy(gameObject);
+            var player = other.GetComponent<PlayerHealthController>();
+            if (player.GetCanDamage())
+            {
+                var damageAble = other.GetComponent<IDamagable>();
+                damageAble.TakeDamage(model.GetDamage());
+                Destroy(gameObject);    
+            }
         }
     }
 }

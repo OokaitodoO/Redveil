@@ -9,20 +9,19 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
 
     [Header("Individual")] 
     [SerializeField] private float currentHealth;
-    private bool _canDamage; 
+    [SerializeField, ContextMenuItem("Can damage", nameof(SetCanDamage))] private bool _canDamage; 
 
     private GameplayManager _gameplayManager;
     private void Awake()
     {
         _gameplayManager = GameObject.Find("GameplayManager").GetComponent<GameplayManager>();
+        _canDamage = true;
     }
 
     private void Start()
     {
         currentHealth = model.GetMaxHealth();
         _gameplayManager.AddMonsterRemaining(1);
-
-        _canDamage = true;
     }
 
     private void Update()
@@ -57,5 +56,11 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     public void SetCanDamage(bool value)
     {
         _canDamage = value;
+        Debug.Log("Can damage set");
+    }
+
+    private bool GetCanDamage()
+    {
+        return _canDamage;
     }
 }
