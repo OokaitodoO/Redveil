@@ -21,6 +21,8 @@ public class MiniMage : MonoBehaviour
     private bool Particleactive;
     [Header("State")]
     public MonsterState monsterState;
+    [Header("Sound")]
+    [SerializeField] private AudioSource Audio;
     public enum MonsterState
     {
         Idle = 0,
@@ -42,7 +44,7 @@ public class MiniMage : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        MonsterPos.LookAt(PlayerPos);
+        MonsterPos.LookAt(PlayerPos.position, transform.up);
         Delaytimer.UpdateTimer(Time.deltaTime);
         Spawntimer.UpdateTimer(Time.deltaTime);
         switch (monsterState)
@@ -77,6 +79,7 @@ public class MiniMage : MonoBehaviour
         {
             Animator.SetTrigger("Attack");
             Instantiate(BulletPrefab, Spawnpoint.position, Spawnpoint.rotation);
+            Audio.Play();
             spawned = false;
             Transition(MonsterState.Delay);
         }

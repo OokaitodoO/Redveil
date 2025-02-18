@@ -24,6 +24,8 @@ public class MidAssasin : MonoBehaviour
     private int RandomDashandAtk;
     [Header("Particle")] 
     [SerializeField] private GameObject ParticleSystem;
+    [Header("Sound")]
+    [SerializeField] private AudioSource Audio;
     
     //delay
     private TimerSO Delaytimer;

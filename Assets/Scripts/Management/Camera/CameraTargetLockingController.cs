@@ -53,10 +53,7 @@ public class CameraTargetLockingController : MonoBehaviour
             }
             else
             {
-                lockedTarget = null;
-                uiTarget.transform.position = Vector3.zero;
-                uiTarget.SetActive(false);
-                cameraStateController.ChangeState("lockTarget", false);
+                ResetLockTarget();
             }
         }
 
@@ -64,7 +61,19 @@ public class CameraTargetLockingController : MonoBehaviour
         {
             uiTarget.transform.position = lockedTarget.position;
             var enemy = lockedTarget.GetComponent<MonsterHealthController>();
+            if (!enemy.IsAlive())
+            {
+                ResetLockTarget();
+            }
         }
+    }
+
+    private void ResetLockTarget()
+    {
+        lockedTarget = null;
+        uiTarget.transform.position = Vector3.zero;
+        uiTarget.SetActive(false);
+        cameraStateController.ChangeState("lockTarget", false);
     }
 
     void FindTarget()
@@ -104,7 +113,12 @@ public class CameraTargetLockingController : MonoBehaviour
         Quaternion lookRotation = Quaternion.LookRotation(direction);
         _playerCamera.transform.rotation = Quaternion.Lerp(_playerCamera.transform.rotation, lookRotation, Time.deltaTime * 5f);
     }
-    
+
+    public GameObject GetLockingTarget()
+    {
+        return lockedTarget.gameObject;
+    }
+
     void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.yellow;

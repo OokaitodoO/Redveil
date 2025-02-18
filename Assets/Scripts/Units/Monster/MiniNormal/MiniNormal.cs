@@ -35,6 +35,9 @@ public class MiniNormal : MonoBehaviour
     }
     [Header("State")]
     public MonsterState monsterState;
+
+    [Header("Sound")] 
+    [SerializeField] private AudioSource Audio;
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
@@ -117,6 +120,7 @@ public class MiniNormal : MonoBehaviour
         if (Attacked)
         {
             Transition(MonsterState.Delay);
+            Audio.Play();
             Attacked = false;
         }
     }

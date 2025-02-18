@@ -38,6 +38,12 @@ public class ResetAnimation : StateMachineBehaviour
             player.DecreasePotion();
             player.HealHP();
         }
+        else if (stateInfo.IsName("Recovery"))
+        {
+            var player = GameObject.FindWithTag("Player").GetComponent<PlayerHealthController>();
+            player.SetCanDamage(true);
+            animator.SetBool("isKnocking", false);
+        }
     }
 
     // OnStateMove is called right after Animator.OnAnimatorMove()
