@@ -83,9 +83,8 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                                                                   && !_animator.GetBool("isKnocking"))
             {
                 //Rotate player to enemy when locking
-                if (cameraStateAnimator.GetBool("lockTarget"))
+                if (cameraStateAnimator != null && cameraStateAnimator.GetBool("lockTarget"))
                 {
-                    Debug.Log($"Attack with locking target");
                     var lockingCam = GameObject.FindWithTag("CamLock").GetComponent<CameraTargetLockingController>();
                     var dir = (lockingCam.GetLockingTarget().transform.position - transform.position).normalized;
                     dir.y = 0;
