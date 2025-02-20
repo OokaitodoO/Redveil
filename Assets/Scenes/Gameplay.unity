@@ -1912,6 +1912,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3796365675292202, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 345076276618417572, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 770781225843822519, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: cameraStateAnimator
       value: 
@@ -1924,22 +1932,42 @@ PrefabInstance:
       propertyPath: cameraStateController
       value: 
       objectReference: {fileID: 180417736}
-    - target: {fileID: 2348674597397257147, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
-      propertyPath: runningStaminaUsed
-      value: 6.6
+    - target: {fileID: 1837438159523154503, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 4537573523709044189, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+    - target: {fileID: 2838792512310558662, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: m_IsActive
-      value: 1
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3193773669651543458, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5066691249108019863, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: m_Name
       value: Player
       objectReference: {fileID: 0}
+    - target: {fileID: 5562422245903414000, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6167647120974988179, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6650947858241193490, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7154905145105620628, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: originPos
       value: 
       objectReference: {fileID: 1082109127}
+    - target: {fileID: 7693377876657194274, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8422094355736022080, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.42933846
@@ -1978,6 +2006,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8422094355736022080, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8658518568578962829, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
@@ -4000,6 +4032,63 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+--- !u!1001 &1593980984763837197
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 2.36
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 12.32
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -39.744076
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1595848171789033515, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4786502449317364141, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
+      propertyPath: m_Name
+      value: Portal Gate
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: a383798bf3a7b554db19386b53a5e1a1, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
@@ -4027,5 +4116,6 @@ SceneRoots:
   - {fileID: 701135854}
   - {fileID: 1536781697}
   - {fileID: 1033528174}
+  - {fileID: 1593980984763837197}
   - {fileID: 1037428484}
   - {fileID: 321207296}
