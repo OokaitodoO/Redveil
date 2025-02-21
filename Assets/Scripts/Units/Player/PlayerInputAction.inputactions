@@ -69,19 +69,10 @@
                     "initialStateCheck": false
                 },
                 {
-                    "name": "HeavyAtk",
-                    "type": "Button",
-                    "id": "ee196820-19c2-44f2-ab8c-951c943c6db0",
-                    "expectedControlType": "Button",
-                    "processors": "",
-                    "interactions": "",
-                    "initialStateCheck": false
-                },
-                {
                     "name": "ChangeWeapon",
                     "type": "Button",
                     "id": "33b81a0b-0cfc-4d54-a8ba-af3947f35822",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -90,7 +81,7 @@
                     "name": "TapAndHold",
                     "type": "Button",
                     "id": "6441d294-9af3-4b1d-9182-7fec152b84d0",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "Hold,SlowTap",
                     "initialStateCheck": false
@@ -118,6 +109,15 @@
                     "type": "Button",
                     "id": "34a4d809-c5df-48e9-a4ca-f523d82d33c0",
                     "expectedControlType": "Button",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false
+                },
+                {
+                    "name": "Pause",
+                    "type": "Button",
+                    "id": "7f9cdf83-46c5-4d77-a65f-1179e8e7ca09",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -313,28 +313,6 @@
                 },
                 {
                     "name": "",
-                    "id": "d575d08f-d491-4c71-a082-ff0e35b28b54",
-                    "path": "<Gamepad>/rightTrigger",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "HeavyAtk",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
-                    "id": "aa60c66d-77f1-4210-8e62-189677f41f3f",
-                    "path": "<Gamepad>/buttonWest",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "HeavyAtk",
-                    "isComposite": false,
-                    "isPartOfComposite": false
-                },
-                {
-                    "name": "",
                     "id": "77fed50d-8eb5-4858-9ceb-2fad6f0bf240",
                     "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
@@ -418,6 +396,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "Shoot",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "e49536bb-3d32-4081-9f2c-120f54eaf797",
+                    "path": "<Gamepad>/start",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
