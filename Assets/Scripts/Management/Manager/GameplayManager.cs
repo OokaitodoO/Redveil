@@ -97,4 +97,9 @@ public class GameplayManager : MonoBehaviour
         CallResetPositionObject();
         spawner.SpawnMonster();
     }
+    
+    public void OnPlayerDead()
+    {
+            
+    }
 }

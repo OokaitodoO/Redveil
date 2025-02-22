@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
@@ -26,6 +27,9 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     
     [Header("Character rig")] 
     public MultiAimConstraint MultiAimConstraint;
+    
+    [Header("Particle")] 
+    [SerializeField] private List<ParticleSystem> particles;
 
     private Animator _animator;
     private PlayerMovementController _movement;
@@ -65,13 +69,17 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
                 //Shoot
                 if (input.actionShoot.action.WasPressedThisFrame())
                 {
-                    //Perform
+                    //Check is exist ammo
                     if (ammo > 0)
                     {
                         //Vibrate gamepad
                         VibrateController vibrator = new VibrateController(1f, 1f, 0.1f);
                         vibrator.Vibrate();
+                        //Play VFX
+                        StartParticle();
+                        //Perform
                         GunShooting();
+                        //Check rogue-card ability
                         if (TryGetComponent(out DoubleShotAbility doubleShot))
                         {
                             StartCoroutine(doubleShot.Double(0.5f));
@@ -161,6 +169,14 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
             cameraStateController.ChangeState("aimGun", false);
             _animator.SetBool("isAiming", false);
             MultiAimConstraint.weight = 0;    
+        }
+    }
+
+    private void StartParticle()
+    {
+        foreach (var particle in particles)
+        {
+            particle.Play();
         }
     }
 

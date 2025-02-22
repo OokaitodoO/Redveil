@@ -1,9 +1,18 @@
+using NUnit.Framework.Constraints;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 [CreateAssetMenu(fileName = "SceneEvents", menuName = "Scriptable Objects/Manager/SceneEvents")]
 public class SceneEvents : ScriptableObject
 {
+    /// <summary>
+    /// 
+    /// </summary>
+    public void PlayerDead()
+    {
+        SceneManager.LoadScene("MainMenu", LoadSceneMode.Single);
+    }
+    
     /// <summary>
     /// Change scene by scene name
     /// </summary>

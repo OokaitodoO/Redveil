@@ -8016,12 +8016,15 @@ MonoBehaviour:
   cameraStateController: {fileID: 0}
   gunDamage: 65
   gunShootRange: Infinity
-  MAXAMMO: 4
+  MaxAmmo: 0
   ammo: 0
   enemyLayer:
     serializedVersion: 2
     m_Bits: 256
   MultiAimConstraint: {fileID: 4285739635713862711}
+  particles:
+  - {fileID: 6167647120974988179}
+  - {fileID: 8658518568578962829}
 --- !u!114 &7848565659204945279
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -20865,6 +20868,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2148412142962102433, guid: 57970c6bb711ec24b8d98424b1806f3b, type: 3}
   m_PrefabInstance: {fileID: 2025978184934856774}
   m_PrefabAsset: {fileID: 0}
+--- !u!198 &6167647120974988179 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 5299146926960630741, guid: 57970c6bb711ec24b8d98424b1806f3b, type: 3}
+  m_PrefabInstance: {fileID: 2025978184934856774}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &5972650448123539685
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -21033,5 +21041,10 @@ PrefabInstance:
 --- !u!4 &4200363360296581642 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 7541750129371384559, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
+  m_PrefabInstance: {fileID: 5972650448123539685}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &8658518568578962829 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: -6140058637718067864, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
   m_PrefabInstance: {fileID: 5972650448123539685}
   m_PrefabAsset: {fileID: 0}

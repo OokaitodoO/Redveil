@@ -46,6 +46,12 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
     // Update is called once per frame
     void Update()
     {
+        if (!model.isAlive)
+        {
+            //Force to play knock animation
+            _animator.Play("Knock_NoRecovery");
+        }
+        
         if (input.enableInput)
         {
             //Pressed heal
