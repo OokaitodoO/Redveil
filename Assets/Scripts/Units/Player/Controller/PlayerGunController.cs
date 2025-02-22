@@ -2,6 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using UnityEngine.Serialization;
 
 public class PlayerGunController : MonoBehaviour, IResetPowerUp
 {
@@ -18,7 +19,7 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     public float gunDamage;
     private float originGunDamage;
     public float gunShootRange;
-    public int MAXAMMO;
+    public int MaxAmmo;
     private int originMaxAmmo;
     public int ammo;
     public LayerMask enemyLayer;
@@ -29,18 +30,21 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     private Animator _animator;
     private PlayerMovementController _movement;
 
+    private int _reloadCounter;
+    private readonly int _counterReq = 6; 
+
     private void Start()
     {
         _animator = GetComponent<Animator>();
         _movement = GetComponent<PlayerMovementController>();
 
         //Init ammo
-        ammo = MAXAMMO;
+        ammo = MaxAmmo;
         ammoText.SetText(ammo.ToString());
 
         //Rogue-Card init
         originGunDamage = gunDamage;
-        originMaxAmmo = MAXAMMO;
+        originMaxAmmo = MaxAmmo;
     }
 
     // Update is called once per frame
@@ -101,9 +105,19 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         }
     }
 
-    private void ReloadAmmo()
+    /// <summary>
+    /// Use to reload ammo with reload counter
+    /// </summary>
+    /// <param name="increaseCounter">Reload counter amount (Will reload ammo when counter greater or equal 6)</param>
+    public void ReloadAmmo(int increaseCounter)
     {
         //Reload ammo logic
+        _reloadCounter += increaseCounter;
+        if (_reloadCounter >= _counterReq)
+        {
+            IncreaseAmmo(1);
+            _reloadCounter = 0;
+        }
     }
 
     private void DecreaseAmmo()
@@ -111,6 +125,20 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         if (ammo > 0)
         {
             ammo--;
+        }
+        UpdateAmmoText();
+    }
+
+    private void IncreaseAmmo(int amount)
+    {
+        var possible = ammo + amount;
+        if (possible < MaxAmmo)
+        {
+            ammo += amount;
+        }
+        else
+        {
+            ammo = MaxAmmo;
         }
         UpdateAmmoText();
     }
@@ -143,13 +171,13 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
 
     public void MaxAmmoUp(int value)
     {
-        MAXAMMO += value;
+        MaxAmmo += value;
     }
 
     public void ResetPowerUp()
     {
         gunDamage = originGunDamage;
-        MAXAMMO = originMaxAmmo;
+        MaxAmmo = originMaxAmmo;
         Destroy(GetComponent<DoubleShotAbility>());
     }
 }

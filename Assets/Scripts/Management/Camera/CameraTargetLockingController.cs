@@ -102,7 +102,7 @@ public class CameraTargetLockingController : MonoBehaviour
             lockedTarget = validTargets.OrderBy(enemy => Vector3.Distance(transform.position, enemy.position)).First();
             _VCamera.LookAt = lockedTarget;
             cameraStateController.ChangeState("lockTarget", true);
-            uiTarget.SetActive(true);
+            //uiTarget.SetActive(true);
             Debug.Log("Locked on: " + lockedTarget.name);
         }
     }

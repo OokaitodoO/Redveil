@@ -101,44 +101,47 @@ public class Spawner : MonoBehaviour
 
     public void CheckLeftMonsterWave(GameObject canvas)
     {
-        Vector3 result;
-        var waveData = levelModel.GetMonsterData().waves;
-        
-        if (_waveCount < waveData.Count)
+        if (gameObject.activeSelf)
         {
-            foreach (var data in levelModel.GetMonsterData().waves[_waveCount].data)
+            Vector3 result;
+            var waveData = levelModel.GetMonsterData().waves;
+        
+            if (_waveCount < waveData.Count)
             {
-                Debug.Log($"Spawn");
-                for (int i=0; i < data.Amount; i++)
+                foreach (var data in levelModel.GetMonsterData().waves[_waveCount].data)
                 {
-                    if (RandomPoint(transform.position, range, out result))
+                    Debug.Log($"Spawn");
+                    for (int i=0; i < data.Amount; i++)
                     {
-                        Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
+                        if (RandomPoint(transform.position, range, out result))
+                        {
+                            Instantiate(data.MonsterPrefab, result, Quaternion.identity);     
+                        }
                     }
                 }
+                _waveCount++;
             }
-            _waveCount++;
-        }
-        else
-        {
-            //**Clear current floor**
-            //Do every 5 floors
-            if (levelModel.GetCurrentFloor() % 5 != 0)
+            else
             {
-                //Active rogue-card canvas
-                canvas.SetActive(true);
-                //Disable player input (movement)
-                inputModel.DisableInput();
+                //**Clear current floor**
+                //Do every 5 floors
+                if (levelModel.GetCurrentFloor() % 5 != 0)
+                {
+                    //Active rogue-card canvas
+                    canvas.SetActive(true);
+                    //Disable player input (movement)
+                    inputModel.DisableInput();
+                }
+                //Reset waves counter
+                _waveCount = 0;
+                //Cancel player walking animation
+                var player = GameObject.FindWithTag("Player");
+                player.GetComponent<PlayerMovementController>().CancelWalkingAnimation();
+                player.GetComponent<PlayerGunController>().CancelAiming();
+                //Reset all camera state to default state
+                var camStateController = GameObject.FindWithTag("CamStateController");
+                camStateController.GetComponent<CameraStateController>().ResetCameraState();
             }
-            //Reset waves counter
-            _waveCount = 0;
-            //Cancel player walking animation
-            var player = GameObject.FindWithTag("Player");
-            player.GetComponent<PlayerMovementController>().CancelWalkingAnimation();
-            player.GetComponent<PlayerGunController>().CancelAiming();
-            //Reset all camera state to default state
-            var camStateController = GameObject.FindWithTag("CamStateController");
-            camStateController.GetComponent<CameraStateController>().ResetCameraState();
         }
     }
     

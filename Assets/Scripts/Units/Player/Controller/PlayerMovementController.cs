@@ -99,7 +99,7 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
                     else if(!_animator.GetBool("isKnocking"))
                     {
                         movementModel.ChangeSpeed(movementModel.walkingSpeed);
-                        movementModel.CharacterWalk(direction, Camera.main.transform, transform);
+                        movementModel.CharacterWalk(direction, Camera.main.transform, transform, _animator.GetBool("isAiming"));
                     }
                 }
             

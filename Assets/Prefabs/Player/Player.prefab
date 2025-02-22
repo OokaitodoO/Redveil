@@ -2586,7 +2586,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -7966,7 +7966,7 @@ MonoBehaviour:
   groundLayer:
     serializedVersion: 2
     m_Bits: 128
-  canMove: 0
+  _canMove: 0
   runningStaminaUsed: 6.6
   jumpStaminaUsed: 10
   rollingStaminaUsed: 20
@@ -7990,6 +7990,7 @@ MonoBehaviour:
   axeCombo:
   - {fileID: 11400000, guid: afa61909c317b024892063e0c8e02100, type: 2}
   - {fileID: 11400000, guid: 38a157d00e59e23478fa4c8fbea0810a, type: 2}
+  cameraStateAnimator: {fileID: 0}
   attackPointTransform: {fileID: 8667285344118317967}
   radius: 1
   weaponAnimator: {fileID: 3157620562038118576}
@@ -8013,7 +8014,7 @@ MonoBehaviour:
   input: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
   ammoText: {fileID: 0}
   cameraStateController: {fileID: 0}
-  gunDamage: 60
+  gunDamage: 65
   gunShootRange: Infinity
   MAXAMMO: 4
   ammo: 0
@@ -8038,6 +8039,21 @@ MonoBehaviour:
   _maxPotion: 4
   potionAmount: 0
   efficiency: 25
+  onDead:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 11400000, guid: b0bb18be5dd19714a8ca09187a1ec16a, type: 2}
+        m_TargetAssemblyTypeName: SceneEvents, Assembly-CSharp
+        m_MethodName: LoadScene
+        m_Mode: 5
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: MainMenu
+          m_BoolArgument: 0
+        m_CallState: 2
 --- !u!114 &292860252681486575
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -14443,7 +14459,7 @@ ParticleSystem:
   emitterVelocityMode: 1
   looping: 1
   prewarm: 0
-  playOnAwake: 1
+  playOnAwake: 0
   useUnscaledTime: 0
   autoRandomSeed: 1
   startDelay:
@@ -20760,6 +20776,10 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5299146926960630741, guid: 57970c6bb711ec24b8d98424b1806f3b, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5299146926960630741, guid: 57970c6bb711ec24b8d98424b1806f3b, type: 3}
       propertyPath: TrailModule.mode
       value: 0
       objectReference: {fileID: 0}
@@ -20853,6 +20873,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3124326581789764490}
     m_Modifications:
+    - target: {fileID: -6140058637718067864, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1058332884083390199, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 1058332884083390199, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
       value: 0.077714436
@@ -20864,6 +20892,10 @@ PrefabInstance:
     - target: {fileID: 1058332884083390199, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
       value: 0.6981132
+      objectReference: {fileID: 0}
+    - target: {fileID: 2293084825742377493, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
+      propertyPath: playOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2293084825742377493, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
@@ -20888,6 +20920,10 @@ PrefabInstance:
     - target: {fileID: 2293084825742377493, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
       propertyPath: InitialModule.startColor.minColor.r
       value: 0.5924529
+      objectReference: {fileID: 0}
+    - target: {fileID: 5448504207090596514, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
+      propertyPath: playOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5448504207090596514, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
@@ -20972,6 +21008,10 @@ PrefabInstance:
     - target: {fileID: 8078720523478869859, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
       propertyPath: m_Name
       value: vfx_MuzzleFlash_02
+      objectReference: {fileID: 0}
+    - target: {fileID: 9129233823067292999, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
+      propertyPath: playOnAwake
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 9129233823067292999, guid: 4f5fc4bbd01b03a4499a6ed77f175fc7, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
