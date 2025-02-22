@@ -1,4 +1,5 @@
 using System;
+using System.Runtime.InteropServices.WindowsRuntime;
 using UnityEngine;
 using UnityEngine.XR;
 
@@ -12,6 +13,8 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     [SerializeField, ContextMenuItem("Can damage", nameof(SetCanDamage))] private bool _canDamage; 
 
     private GameplayManager _gameplayManager;
+    private DumbHealingMonster _dumbHeal;
+    
     private void Awake()
     {
         _gameplayManager = GameObject.Find("GameplayManager").GetComponent<GameplayManager>();
@@ -22,6 +25,8 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     {
         currentHealth = model.GetMaxHealth();
         _gameplayManager.AddMonsterRemaining(1);
+
+        _dumbHeal = GetComponent<DumbHealingMonster>();
     }
 
     private void Update()
@@ -37,6 +42,10 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
         if (model.IsAlive(currentHealth) && _canDamage)
         {
             currentHealth -= damage;
+            if (_dumbHeal)
+            {
+                _dumbHeal.StartHealing();
+            }
         }
     }
 
@@ -57,6 +66,16 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     {
         _canDamage = value;
         Debug.Log("Can damage set");
+    }
+
+    public void SetCurrentHealth(float amount)
+    {
+        currentHealth = amount;
+    }
+
+    public MonsterHealthModel GetModel()
+    {
+        return model;
     }
 
     public bool IsAlive()

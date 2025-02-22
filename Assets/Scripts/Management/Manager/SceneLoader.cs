@@ -6,17 +6,22 @@ using UnityEngine.SceneManagement;
 
 public class LevelLoader : MonoBehaviour
 {
+    [SerializeField] private GameObject transitionPref;
     /// <summary>
     /// Load single scene
     /// </summary>
     /// <param name="sceneName"></param>
     public void LoadScene(string sceneName)
     {
-        var transition = GameObject.FindWithTag("Transition").GetComponent<Animator>();
-        if (transition)
+        var transition = GameObject.FindWithTag("Transition");
+        if (!transition)
         {
-            transition.SetTrigger("Start");
-            Debug.Log($"Trigger transition");
+            transition = Instantiate(transitionPref);
+            transition.GetComponent<Animator>().SetTrigger("Start");
+        }
+        else
+        {
+            transition.GetComponent<Animator>().SetTrigger("Start");
         }
         StartCoroutine(WaitTransitionScene(sceneName));
     }

@@ -17,6 +17,7 @@ public class PauseSystem : MonoBehaviour
 
     [Header("Events")]
     [SerializeField] private UnityEvent OnPause;
+    [SerializeField] private UnityEvent IsPuasing;
     
     public static bool IsPause;
     public static bool OnSetting;
@@ -35,8 +36,16 @@ public class PauseSystem : MonoBehaviour
         }
         if (pauseButton.action.WasPressedThisFrame())
         {
-            OnPause?.Invoke();
-            ToggleTimeScale();
+            if (!IsPause)
+            {
+                OnPause?.Invoke();
+                ToggleTimeScale();    
+            }
+            else
+            {
+                IsPuasing?.Invoke();
+                ToggleTimeScale();  
+            }
         }    
     }
 
