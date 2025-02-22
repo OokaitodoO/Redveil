@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 
 public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
@@ -19,6 +20,11 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
     }
     public int potionAmount;
     public float efficiency;
+
+    [Header("OnDead")] 
+    [SerializeField] private UnityEvent onDead;
+    
+    
     private bool _canDamage;
     
     private Animator _animator;
@@ -103,6 +109,11 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
             //Vibrate gamepad
             VibrateController vibrator = new VibrateController(0.1f, 0.8f, 0.1f);
             vibrator.Vibrate();
+
+            if (!model.isAlive)
+            {
+                onDead?.Invoke();
+            }
         }
     }
 

@@ -20,6 +20,23 @@ public class SceneEvents : ScriptableObject
     public void LoadAdditiveScene(string name)
     {
         SceneManager.LoadScene(name, LoadSceneMode.Additive);
+        if (name == "Setting_Additive")
+        {
+            PauseSystem.OnSetting = true;
+        }
+    }
+
+    /// <summary>
+    /// Use to close or destroy the additive scene
+    /// </summary>
+    /// <param name="name">Scene's name</param>
+    public void CloseAdditiveScene(string name)
+    {
+        SceneManager.UnloadSceneAsync(name, UnloadSceneOptions.None);
+        if (name == "Setting_Additive")
+        {
+            PauseSystem.OnSetting = false;
+        }
     }
 
     /// <summary>

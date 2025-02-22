@@ -51,6 +51,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private int _comboCounter = 0;
     private TimerSO _timer;
     private bool _canDamage;
+    private VibrateController _vibrator;
 
     private void Start()
     {
@@ -68,6 +69,8 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         _timer.Register(ResetCombo);
 
         _canDamage = true;
+
+        _vibrator = new VibrateController(0.1f, 1f, 0.2f);
     }
 
     private void Update()
@@ -192,6 +195,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                             }
                         }
                         obj.GetComponent<IDamagable>().TakeDamage(damage);
+                        _vibrator.Vibrate();
                     }
                 }
             } 

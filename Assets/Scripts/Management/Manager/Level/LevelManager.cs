@@ -23,11 +23,14 @@ public class LevelManager : Singleton<LevelManager>
 
     private void SceneManagerOnsceneLoaded(Scene scene, LoadSceneMode mode)
     {
-        _transition = GameObject.Find("Transition");
-        if (_transition == null)
+        if (!PauseSystem.IsPause)
         {
-            _transition = Instantiate(transitionPref);
-        }    
+            _transition = GameObject.Find("Transition");
+            if (_transition == null)
+            {
+                _transition = Instantiate(transitionPref);
+            }   
+        } 
     }
 
     public void ClearCurrentFloor()

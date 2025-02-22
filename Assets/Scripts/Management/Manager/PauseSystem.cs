@@ -1,13 +1,16 @@
+using System;
 using System.Collections;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 
 public class PauseSystem : MonoBehaviour
 {
     [Header("Models")] 
     [SerializeField] private PlayerInputModel input;
+
+    [Header("Button")] [SerializeField] private GameObject resumeButton;
     
     [Header("Key")]
     [SerializeField] private InputActionReference pauseButton;
@@ -15,11 +18,21 @@ public class PauseSystem : MonoBehaviour
     [Header("Events")]
     [SerializeField] private UnityEvent OnPause;
     
-    private bool _isPause;
+    public static bool IsPause;
+    public static bool OnSetting;
+
+    private void Start()
+    {
+        OnSetting = false;
+    }
 
     // Update is called once per frame
     void Update()
     {
+        if (!EventSystem.current.currentSelectedGameObject && IsPause && !OnSetting)
+        {
+            EventSystem.current.SetSelectedGameObject(resumeButton);
+        }
         if (pauseButton.action.WasPressedThisFrame())
         {
             OnPause?.Invoke();
@@ -32,18 +45,18 @@ public class PauseSystem : MonoBehaviour
         if (Time.timeScale <= 0)
         {
             Time.timeScale = 1;
-            _isPause = false;
+            IsPause = false;
         }
         else if(Time.timeScale > 0)
         {
             Time.timeScale = 0;
-            _isPause = true;
+            IsPause = true;
         }
     }
 
     public bool GetIsPause()
     {
-        return _isPause;
+        return IsPause;
     }
 
     public void EnablePlayerInput()
