@@ -181,7 +181,7 @@ public class MidTank : MonoBehaviour
             case MonsterState.Attack:
                 if (ArmorOn)
                 {
-                    Animator.SetTrigger("Atkwave");
+                    Animator.SetTrigger("Atknormal");
                 }
                 else if (!ArmorOn)
                 {

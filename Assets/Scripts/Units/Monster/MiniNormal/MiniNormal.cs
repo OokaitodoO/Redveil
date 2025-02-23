@@ -38,6 +38,9 @@ public class MiniNormal : MonoBehaviour
 
     [Header("Sound")] 
     [SerializeField] private AudioSource Audio;
+    
+    [Header("Particle")] 
+    [SerializeField] private ParticleSystem ParticleSystem;
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
@@ -174,6 +177,11 @@ public class MiniNormal : MonoBehaviour
     public void FinishAttack()
     {
         Attacked = true;
+    }
+
+    public void AnimateNormalAtk()
+    {
+        ParticleSystem.Play();
     }
 
     public void Transition(MonsterState NewState)

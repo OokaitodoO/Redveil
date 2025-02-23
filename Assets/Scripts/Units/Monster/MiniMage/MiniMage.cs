@@ -9,6 +9,9 @@ public class MiniMage : MonoBehaviour
     [SerializeField] private Animator Animator;
     private TimerSO Delaytimer;
     private TimerSO Spawntimer;
+    //rotate
+    private float rotatespd = 200f;
+    private Quaternion RotationTarget;
     [Header("Bullet")] 
     [SerializeField] private Transform Spawnpoint;
     [SerializeField] private GameObject BulletPrefab;
@@ -44,7 +47,7 @@ public class MiniMage : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        MonsterPos.LookAt(PlayerPos.position, transform.up);
+        RotateToPlayer();
         Delaytimer.UpdateTimer(Time.deltaTime);
         Spawntimer.UpdateTimer(Time.deltaTime);
         switch (monsterState)
@@ -119,6 +122,11 @@ public class MiniMage : MonoBehaviour
                 break;
         }
         monsterState = NewState;
+    }
+    public void RotateToPlayer()
+    {
+        RotationTarget = Quaternion.LookRotation(PlayerPos.position - transform.position);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
     }
     
 }
