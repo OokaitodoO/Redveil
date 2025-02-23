@@ -402,7 +402,7 @@ GameObject:
   - component: {fileID: 5197646023927038431}
   - component: {fileID: 69829588417420505}
   m_Layer: 8
-  m_Name: MiniNormal_ 1
+  m_Name: MiniNormal
   m_TagString: Monster
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

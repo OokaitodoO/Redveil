@@ -9,7 +9,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: b681dde255a0a574d923564e3ceb8986, type: 3}
-  m_Name: S_Tank _Health_1
+  m_Script: {fileID: 11500000, guid: 7b96c9bbbe09245409e10fe864c216f1, type: 3}
+  m_Name: S_tank health_ 2
   m_EditorClassIdentifier: 
-  damage: 300
+  maxHealth: 250

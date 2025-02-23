@@ -48,13 +48,17 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5197646023927038431, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
+      propertyPath: model
+      value: 
+      objectReference: {fileID: 11400000, guid: 57582ba5fa183e44a83018f9c9d05628, type: 2}
     - target: {fileID: 6032322576154660714, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
       propertyPath: model
       value: 
       objectReference: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
     - target: {fileID: 8196762819407910511, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
       propertyPath: m_Name
-      value: MiniNormal_1
+      value: MiniNormal_8
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
