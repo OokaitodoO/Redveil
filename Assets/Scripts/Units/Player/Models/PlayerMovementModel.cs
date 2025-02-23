@@ -23,11 +23,14 @@ public class PlayerMovementModel : ScriptableObject
         currentSpeed = speed;
     }
 
-    public void CharacterWalk(Vector3 direction, Transform mainCam, Transform player)
+    public void CharacterWalk(Vector3 direction, Transform mainCam, Transform player, bool isAiming)
     {
         float targetAngle = Mathf.Atan2(direction.x, direction.z) * Mathf.Rad2Deg + mainCam.transform.eulerAngles.y;
         float angle = Mathf.SmoothDampAngle(player.eulerAngles.y, targetAngle, ref turnSmoothVelocity, turnSmoothTime);
-        player.rotation = Quaternion.Euler(0f, angle, 0f);
+        if (!isAiming)
+        {
+            player.rotation = Quaternion.Euler(0f, angle, 0f);
+        }
 
         Vector3 moveDir = Quaternion.Euler(0f, targetAngle, 0f) * Vector3.forward;
 
