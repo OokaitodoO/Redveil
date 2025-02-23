@@ -18,4 +18,4 @@ MonoBehaviour:
   waves:
   - data:
     - amount: 3
-      monsterPrefab: {fileID: 6727128856124082755, guid: 64475413e14ba4a45bba626582c47c58, type: 3}
+      monsterPrefab: {fileID: 8196762819407910511, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
