@@ -6,6 +6,7 @@ public class MiniTank : MonoBehaviour
     [SerializeField] private Transform MonsterPos;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private UnityEngine.AI.NavMeshAgent navMeshAgent;
+    [SerializeField] private Animator Animator;
     [SerializeField] private Transform SeeAreaPos;
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     [SerializeField] private int MonsterSpeed = 1;
@@ -20,6 +21,9 @@ public class MiniTank : MonoBehaviour
     private bool FinishDelay;
     //Idle
     private TimerSO Idletimer;
+    //Attack
+    private TimerSO Attacktimer;
+    private bool Attacked;
     public enum MonsterState
     {
         Idle = 0,
@@ -41,6 +45,9 @@ public class MiniTank : MonoBehaviour
         Delaytimer.Register(Finishdelay);
         Idletimer = new TimerSO(2f);
         Idletimer.Register(Finishidle);
+        Attacktimer = new TimerSO(1f);
+        Attacktimer.Register(FinishAttack);
+        Animator.GetComponent<Animator>();
     }
 
     // Update is called once per frame
@@ -51,6 +58,7 @@ public class MiniTank : MonoBehaviour
         Preparetimer.UpdateTimer(Time.deltaTime);
         Delaytimer.UpdateTimer(Time.deltaTime);
         Idletimer.UpdateTimer(Time.deltaTime);
+        Attacktimer.UpdateTimer(Time.deltaTime);
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -105,7 +113,11 @@ public class MiniTank : MonoBehaviour
     }
     public void Attack()
     {
-        Transition(MonsterState.Delay);
+        if (Attacked)
+        {
+            Transition(MonsterState.Delay);
+            Attacked = false;
+        }
     }
     
     public void Delay()
@@ -153,6 +165,10 @@ public class MiniTank : MonoBehaviour
     {
         Transition(MonsterState.Chasing);
     }
+    public void FinishAttack()
+    {
+        Attacked = true;
+    }
 
     public void Transition(MonsterState NewState)
     {
@@ -169,6 +185,10 @@ public class MiniTank : MonoBehaviour
                 break;
             case MonsterState.Idle:
                 Idletimer.StartTime();
+                break;
+            case MonsterState.Attack:
+                Animator.SetTrigger("Attack");
+                Attacktimer.StartTime();
                 break;
             
         }
