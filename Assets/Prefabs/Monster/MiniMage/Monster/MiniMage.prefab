@@ -353,7 +353,7 @@ Transform:
   m_GameObject: {fileID: 8196762819407910511}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 13.44, y: 1.193, z: 12.900852}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -431,7 +431,7 @@ MonoBehaviour:
   PlayerPos: {fileID: 0}
   Animator: {fileID: 7910279855189137111}
   Spawnpoint: {fileID: 4365370399337906405}
-  BulletPrefab: {fileID: 2508344104307641892, guid: f869825752b39a44c8d042718bf22f43, type: 3}
+  BulletPrefab: {fileID: 2508344104307641892, guid: 614c24612504fa94abea4837cc00cc82, type: 3}
   minSpawnTime: 4
   maxSpawnTime: 8
   ParticleSystem: {fileID: 6034906087338267318}
