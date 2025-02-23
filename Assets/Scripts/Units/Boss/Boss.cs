@@ -57,6 +57,9 @@ public class Boss : MonsterStats
     [Header("Rotation")]
     public float rotatespd = 200f;
     private Quaternion RotationTarget;
+    [Header("Particle")] 
+    [SerializeField] private ParticleSystem ParticleSystem;
+    private bool PlayParticle;
     
     
     
@@ -186,6 +189,8 @@ public class Boss : MonsterStats
         Randomskilldone = false;
         chasingDone = false;
         DelayDone = false;
+        PlayParticle = false;
+        ParticleSystem.Stop();
         _bossState = BossState.Idle;
     }
 
@@ -302,6 +307,11 @@ public class Boss : MonsterStats
         Animator.SetBool("ActionActive",true);
         Animator.SetFloat("Action",3);
         _JumpAttack.Jumpattack = true;
+        if (!PlayParticle)
+        {
+            ParticleSystem.Play();
+            PlayParticle = true;
+        }
     }
 
     public void Dig()
