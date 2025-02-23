@@ -1,14 +1,15 @@
 using UnityEngine;
 
-[CreateAssetMenu(fileName = "Cheat_floor", menuName = "Scriptable Objects/Cheat commands/Floor")]
 public class Cheat_Floor : CheatCommand
 {
     private LevelsModel _model;
     private GameObject _spawner;
     private GameObject _startPoint;
-    public Cheat_Floor(LevelsModel model)
+    public Cheat_Floor(LevelsModel model, GameObject spawner, GameObject startPoint)
     {
         _model = model;
+        _spawner = spawner;
+        _startPoint = startPoint;
     }
     public override string CommandName => "floor";
     public override void Execute(string param)
@@ -26,18 +27,9 @@ public class Cheat_Floor : CheatCommand
             _model.SetCurrentFloor(floorNum);
             
             //Reset spawner
-            var spawner = GameObject.FindWithTag("Spawner");
-            if(spawner && spawner.activeSelf)
-            {
-                spawner.GetComponent<Spawner>().ResetWaveCount();
-                spawner.SetActive(false);
-            }
+            _spawner.SetActive(false);
             //Reactive start point
-            var startPoint = GameObject.FindWithTag("Startpoint");
-            if(startPoint && !startPoint.activeSelf)
-            {
-                startPoint.SetActive(true);
-            }
+            _startPoint.SetActive(true);
             //Cancel player walking animation
             var player = GameObject.FindWithTag("Player");
             player.GetComponent<PlayerMovementController>().CancelWalkingAnimation();

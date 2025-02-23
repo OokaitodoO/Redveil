@@ -4,6 +4,7 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine.Events;
+using UnityEngine.EventSystems;
 
 public class CheatCodeController : MonoBehaviour
 {
@@ -15,6 +16,10 @@ public class CheatCodeController : MonoBehaviour
     [SerializeField] private TMP_InputField inputField;
     [SerializeField] private TextMeshProUGUI logText;
     [SerializeField] private ScrollRect scrollRect;
+
+    [Header("Ref cheat")] 
+    [SerializeField] private GameObject spawner;
+    [SerializeField] private GameObject startPoint;
 
     [Header("Events")] 
     [SerializeField] private UnityEvent OnOpenPanel;
@@ -29,12 +34,13 @@ public class CheatCodeController : MonoBehaviour
         logText.SetText("");
         
         //Register cheat code
-        RegisterCheat(new Cheat_Floor(level));
+        RegisterCheat(new Cheat_Floor(level, spawner, startPoint));
     }
 
 
     private void Update()
     {
+        Debug.Log($"Now selecting: {EventSystem.current.currentSelectedGameObject.name}");
         if (Input.GetKeyDown(KeyCode.BackQuote)) //Press ~
         {
             OnOpenPanel?.Invoke();
@@ -42,6 +48,7 @@ public class CheatCodeController : MonoBehaviour
             if (consolePanel.activeSelf)
             {
                 inputField.Select();
+                Debug.Log($"Select inputfield");
             }
         }
     }
