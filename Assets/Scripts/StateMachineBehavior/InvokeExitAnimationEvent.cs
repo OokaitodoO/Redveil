@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.Events;
 
-public class InvokeAnimationEvent : StateMachineBehaviour
+public class InvokeExitAnimationEvent : StateMachineBehaviour
 {
     public UnityEvent myEvent;
     // OnStateEnter is called when a transition starts and the state machine starts to evaluate this state

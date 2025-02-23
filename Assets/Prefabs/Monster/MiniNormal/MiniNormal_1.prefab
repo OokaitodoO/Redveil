@@ -663,6 +663,7 @@ AudioSource:
     m_PostInfinity: 2
     m_RotationOrder: 4
 --- !u!1001 &1935038462329221183
+--- !u!1001 &3214251091998694444
 PrefabInstance:
   m_ObjectHideFlags: 0
   serializedVersion: 2

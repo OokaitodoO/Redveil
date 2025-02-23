@@ -1,7 +1,6 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
 using UnityEngine.Serialization;
@@ -15,6 +14,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private PlayerMovementController _movement;
     private PlayerStaminaController _staminaController;
     private int _comboCount;
+    private PlayerGunController _gunController;
 
     [Header("Camera")] 
     [SerializeField] private Animator cameraStateAnimator;
@@ -51,6 +51,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private int _comboCounter = 0;
     private TimerSO _timer;
     private bool _canDamage;
+    private VibrateController _vibrator;
 
     private void Start()
     {
@@ -68,6 +69,10 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         _timer.Register(ResetCombo);
 
         _canDamage = true;
+
+        _gunController = GetComponent<PlayerGunController>();
+
+        _vibrator = new VibrateController(0.1f, 1f, 0.2f);
     }
 
     private void Update()
@@ -192,10 +197,28 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                             }
                         }
                         obj.GetComponent<IDamagable>().TakeDamage(damage);
+                        WhenHitMonster();
                     }
                 }
             } 
             _canDamage = false;
+        }
+    }
+
+    /// <summary>
+    /// Called when player hit monster
+    /// </summary>
+    private void WhenHitMonster()
+    {
+        _vibrator.Vibrate();
+        switch (_currentWeapon)
+        {
+            case WeaponType.Sword:
+                _gunController.ReloadAmmo(1);
+                break;
+            case WeaponType.Axe:
+                _gunController.ReloadAmmo(3);
+                break;
         }
     }
 

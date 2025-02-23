@@ -1,4 +1,5 @@
 using System;
+using System.Collections;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -38,5 +39,10 @@ public class PlayerInputModel : ScriptableObject
     public void DisableInput()
     {
         enableInput = false;
+    }
+
+    public void ToggleInput()
+    {
+        _enableInput = !_enableInput;
     }
 }

@@ -127,7 +127,7 @@ GameObject:
   - component: {fileID: 3279298474377196255}
   - component: {fileID: 3003837552595570278}
   - component: {fileID: 1016047922412963232}
-  m_Layer: 8
+  m_Layer: 0
   m_Name: MiniMageBullet Test
   m_TagString: Untagged
   m_Icon: {fileID: 0}

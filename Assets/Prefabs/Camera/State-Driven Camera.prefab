@@ -151,17 +151,21 @@ PrefabInstance:
       propertyPath: m_Name
       value: Camera_3rdPerson_Normal
       objectReference: {fileID: 0}
+    - target: {fileID: 2512276110008167765, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
+      propertyPath: CameraDistance
+      value: 4.8
+      objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalPosition.x
       value: -0.42933884
       objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 13.469718
+      value: 13.608282
       objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalPosition.z
-      value: -46.12524
+      value: -47.32524
       objectReference: {fileID: 0}
     - target: {fileID: 6153556727172334948, guid: 03ffea1ea432fb14cae9f170ed98ac89, type: 3}
       propertyPath: m_LocalRotation.w

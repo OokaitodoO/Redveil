@@ -24,6 +24,8 @@ TagManager:
   - DeathCount
   - BossNavMesh
   - CamStateController
+  - Spawner
+  - Startpoint
   layers:
   - Default
   - TransparentFX
