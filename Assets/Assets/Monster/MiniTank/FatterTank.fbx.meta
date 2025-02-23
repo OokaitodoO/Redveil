@@ -3,7 +3,72 @@ guid: 3bc6f7eae37af1c49a28ffd265c0a0eb
 ModelImporter:
   serializedVersion: 22200
   internalIDToNameTable: []
-  externalObjects: {}
+  externalObjects:
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: AttackTree
+    second: {fileID: 2100000, guid: 687c584fab956a743b7653e8a9d7c981, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Crystal
+    second: {fileID: 2100000, guid: 4580324cb637017478ee9f6503723e4b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: HeadCrown
+    second: {fileID: 2100000, guid: 4de64f6e371072547953886bad3006bd, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Leg.001
+    second: {fileID: 2100000, guid: cb3e4383eae74434ab5238553178709b, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: Mainbody
+    second: {fileID: 2100000, guid: 94663b26d60bace47b43933e9c347c54, type: 2}
+  - first:
+      type: UnityEngine:Material
+      assembly: UnityEngine.CoreModule
+      name: ShieldBigTank
+    second: {fileID: 2100000, guid: ab6c9bc51983c1a4f8d20dd613411414, type: 2}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: BellyBtank_ShieldBigTank_BaseMap
+    second: {fileID: 2800000, guid: bf956f1afa52bf040881519c63eff5fc, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ColorPunchie_ArmL_BaseMap
+    second: {fileID: 2800000, guid: 9d343a7d0e793a64da6d78e82f41171d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ColorPunchie_ArmL_Normal
+    second: {fileID: 2800000, guid: bfb6f325d1b279b4ca75b40e83ab522e, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ColorPunchie_Crystal_BaseMap
+    second: {fileID: 2800000, guid: afd925ff6c8a7194dad864e00c1fc5df, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ColorPunchie_HeadCrown_BaseMap
+    second: {fileID: 2800000, guid: 525ec215237865a44a8e6e60f7a64375, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ColorPunchie_Leg_BaseMap
+    second: {fileID: 2800000, guid: 5975c07e4b38630459999d5df3fce34d, type: 3}
+  - first:
+      type: UnityEngine:Texture2D
+      assembly: UnityEngine.CoreModule
+      name: ColorPunchie_Mainbody_BaseMap
+    second: {fileID: 2800000, guid: d8b95365e0090ad4a85dfd65a69fb043, type: 3}
   materials:
     materialImportMode: 2
     materialName: 0
@@ -97,7 +162,7 @@ ModelImporter:
   autoGenerateAvatarMappingIfUnspecified: 1
   animationType: 2
   humanoidOversampling: 1
-  avatarSetup: 0
+  avatarSetup: 1
   addHumanoidExtraRootOnlyWhenUsingAvatar: 1
   importBlendShapeDeformPercent: 1
   remapMaterialsIfMaterialImportModeIsNone: 0
