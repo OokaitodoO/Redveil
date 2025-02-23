@@ -420,7 +420,7 @@
                     "name": "Possitive",
                     "type": "Button",
                     "id": "26b7d210-6103-4e18-9838-524e577012bc",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -438,7 +438,7 @@
                     "name": "Apply",
                     "type": "Button",
                     "id": "cd764778-60b9-4295-9295-cb63cb308cc4",
-                    "expectedControlType": "Button",
+                    "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -530,17 +530,6 @@
                     "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": true
-                },
-                {
-                    "name": "",
-                    "id": "440e8444-75fa-4ee1-981e-37864b1b1ae5",
-                    "path": "<Gamepad>/leftStick",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Move",
-                    "isComposite": false,
-                    "isPartOfComposite": false
                 },
                 {
                     "name": "",

@@ -40,7 +40,7 @@ public class Spawner : MonoBehaviour
 
         if (levelModel.CurrentFloor == 0)
         {
-            levelModel.SetFloor(1);
+            levelModel.SetCurrentFloor(1);
         }
     }
 
@@ -184,5 +184,10 @@ public class Spawner : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(transform.position, range);
+    }
+
+    public void ResetWaveCount()
+    {
+        _waveCount = 0;
     }
 }

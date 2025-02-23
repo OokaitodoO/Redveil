@@ -65,7 +65,7 @@ public class LevelsModel : ScriptableObject
         _currentFloor += 1;
     }
 
-    public void SetFloor(int destination)
+    public void SetCurrentFloor(int destination)
     {
         _currentFloor = destination;
     }
@@ -88,5 +88,4 @@ public class LevelsModel : ScriptableObject
     {
         return _currentFloor;
     }
-    
 }

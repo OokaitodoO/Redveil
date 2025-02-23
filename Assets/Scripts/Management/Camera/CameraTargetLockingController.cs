@@ -60,11 +60,10 @@ public class CameraTargetLockingController : MonoBehaviour
         if (lockedTarget != null)
         {
             uiTarget.transform.position = lockedTarget.position;
-            var enemy = lockedTarget.GetComponent<MonsterHealthController>();
-            if (!enemy.IsAlive())
-            {
-                ResetLockTarget();
-            }
+        }
+        else
+        {
+            ResetLockTarget();
         }
     }
 
@@ -104,6 +103,10 @@ public class CameraTargetLockingController : MonoBehaviour
             cameraStateController.ChangeState("lockTarget", true);
             //uiTarget.SetActive(true);
             Debug.Log("Locked on: " + lockedTarget.name);
+        }
+        else
+        {
+            ResetLockTarget();
         }
     }
 

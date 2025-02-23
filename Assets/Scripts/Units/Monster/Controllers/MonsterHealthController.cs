@@ -87,4 +87,9 @@ public class MonsterHealthController : MonoBehaviour, IDamagable
     {
         return _canDamage;
     }
+
+    public void DestroyGameObject()
+    {
+        Destroy(gameObject);
+    }
 }

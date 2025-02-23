@@ -40,4 +40,9 @@ public class PlayerInputModel : ScriptableObject
     {
         enableInput = false;
     }
+
+    public void ToggleInput()
+    {
+        _enableInput = !_enableInput;
+    }
 }
