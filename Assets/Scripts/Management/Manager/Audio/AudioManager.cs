@@ -10,10 +10,13 @@ using UnityEngine.Serialization;
 
 public class AudioManager : Singleton<AudioManager>
 {
+    [Header("Models")]
     [SerializeField] private AudioObject audioStorage;
+    [SerializeField] private AudioSetting setting;
     // public Dictionary<string, AudioClip> audioDict = new Dictionary<string, AudioClip>();
     
     [SerializeField] private AudioSource _audioSource;
+    [SerializeField] private AudioMixer mixer;
 
     private void OnEnable()
     {
@@ -67,7 +70,11 @@ public class AudioManager : Singleton<AudioManager>
         if (!_audioSource) 
             _audioSource = gameObject.AddComponent<AudioSource>();
         _audioSource.Play();
-        
+
+        mixer.SetFloat("Master", setting.GetMasterVolume());
+        mixer.SetFloat("SFX", setting.GetSFXVolume());
+        mixer.SetFloat("BGM", setting.GetBGMVolume());
+
     }
 
     /// <summary>

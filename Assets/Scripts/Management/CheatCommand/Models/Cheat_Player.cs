@@ -61,7 +61,7 @@ public class Cheat_Player : CheatCommand
                 _staminaController.enabled = true;
             }
         }
-        else if (param.ToLower() == $"gun with {param2}") //Player gun controller
+        else if (param.ToLower() == $"gun") //Player gun controller
         {
             _controller.AddLog($"Cheat player gun with {param2}");
 

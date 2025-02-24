@@ -46,7 +46,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   audioStorage: {fileID: 11400000, guid: fbc0ab8699d33ec41b8e28c90fbfc037, type: 2}
+  setting: {fileID: 11400000, guid: f87633117cbef8d4aa82d5bb8ca70d69, type: 2}
   _audioSource: {fileID: 7913816021619958520}
+  mixer: {fileID: 24100000, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
 --- !u!82 &7913816021619958520
 AudioSource:
   m_ObjectHideFlags: 0
@@ -58,6 +60,7 @@ AudioSource:
   serializedVersion: 4
   OutputAudioMixerGroup: {fileID: 532609648680150159, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
   m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
   m_PlayOnAwake: 1
   m_Volume: 1
   m_Pitch: 1

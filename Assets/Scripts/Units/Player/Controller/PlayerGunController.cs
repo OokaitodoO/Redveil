@@ -210,5 +210,6 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     {
         ammo = MaxAmmo;
         _reloadCounter = 0;
+        UpdateAmmoText();
     }
 }
