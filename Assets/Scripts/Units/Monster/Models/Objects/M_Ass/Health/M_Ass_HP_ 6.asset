@@ -12,6 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b96c9bbbe09245409e10fe864c216f1, type: 3}
   m_Name: M_Ass_HP_ 6
   m_EditorClassIdentifier: 
-  maxHealth: 100
-  currentHealth: 0
-  isAlive: 1
+  maxHealth: 200
