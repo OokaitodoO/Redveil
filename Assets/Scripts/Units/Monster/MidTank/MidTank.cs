@@ -17,6 +17,7 @@ public class MidTank : MonoBehaviour
     [SerializeField] private GameObject ArmorPrefab;
     [SerializeField] private bool ArmorOn;
     [SerializeField] private float HpArmor;
+    [SerializeField] private float ArmorBreakTime;
     private Armor ArmorScript;
     [Header("Attack")]
     [SerializeField] private GameObject AtkWave;
@@ -49,7 +50,7 @@ public class MidTank : MonoBehaviour
         SetSpeed();
         Delaytimer = new TimerSO(4f);
         Delaytimer.Register(Finishdelay);
-        DelayArmor = new TimerSO(20f);
+        DelayArmor = new TimerSO(ArmorBreakTime);
         DelayArmor.Register(FinishdelayArmor);
         Animator.GetComponent<Animator>();
     }

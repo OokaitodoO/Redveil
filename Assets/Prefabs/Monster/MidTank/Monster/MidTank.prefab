@@ -683,6 +683,7 @@ MonoBehaviour:
   ArmorPrefab: {fileID: 1634764612948116117, guid: 4a2e937f7e021954aaae5c7950d15d1e, type: 3}
   ArmorOn: 0
   HpArmor: 0
+  ArmorBreakTime: 10
   AtkWave: {fileID: 3754605713657574083}
   monsterState: 0
 --- !u!95 &7077969445235842829
