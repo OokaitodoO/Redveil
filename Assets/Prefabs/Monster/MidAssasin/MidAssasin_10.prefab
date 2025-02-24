@@ -51,10 +51,10 @@ PrefabInstance:
     - target: {fileID: 6032322576154660714, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: b23aecd3626b9784498c766bfcc96d25, type: 2}
+      objectReference: {fileID: 11400000, guid: 624826d70397e29409226b9206731875, type: 2}
     - target: {fileID: 8196762819407910511, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: m_Name
-      value: MidAssasin_1
+      value: MidAssasin_10
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -55,7 +55,7 @@ PrefabInstance:
     - target: {fileID: 6032322576154660714, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: d87d33a4400e08d4caf12793827d00ef, type: 2}
+      objectReference: {fileID: 11400000, guid: 458983de4545ebe41bfe59fc64deff09, type: 2}
     - target: {fileID: 8196762819407910511, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
       propertyPath: m_Name
       value: MiniNormal_3

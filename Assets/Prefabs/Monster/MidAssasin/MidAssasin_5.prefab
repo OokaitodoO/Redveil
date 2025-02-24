@@ -51,7 +51,7 @@ PrefabInstance:
     - target: {fileID: 6032322576154660714, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 4aa0990b778acd54281a0312709407a0, type: 2}
+      objectReference: {fileID: 11400000, guid: 5ca4f54e2cc99ec459ada4f704c1b5e4, type: 2}
     - target: {fileID: 8196762819407910511, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: m_Name
       value: MidAssasin_5

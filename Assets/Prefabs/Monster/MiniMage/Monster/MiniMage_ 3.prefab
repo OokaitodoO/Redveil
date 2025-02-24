@@ -55,7 +55,7 @@ PrefabInstance:
     - target: {fileID: 6032322576154660714, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
+      objectReference: {fileID: 11400000, guid: 017febb12a6aa2448a208068187c7ff4, type: 2}
     - target: {fileID: 8196762819407910511, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
       propertyPath: m_Name
       value: MiniMage_ 3
