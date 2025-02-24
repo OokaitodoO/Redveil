@@ -281,7 +281,7 @@
                 {
                     "name": "",
                     "id": "60e2287f-c3a2-44b9-b04c-f6b44f0ff5ce",
-                    "path": "<Gamepad>/buttonWest",
+                    "path": "<Gamepad>/rightShoulder",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -303,7 +303,7 @@
                 {
                     "name": "",
                     "id": "41ec1698-092a-46b7-8204-7fcb5f47075d",
-                    "path": "<Gamepad>/rightShoulder",
+                    "path": "<Gamepad>/buttonNorth",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
@@ -314,7 +314,7 @@
                 {
                     "name": "",
                     "id": "77fed50d-8eb5-4858-9ceb-2fad6f0bf240",
-                    "path": "<Gamepad>/buttonNorth",
+                    "path": "<Gamepad>/buttonWest",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

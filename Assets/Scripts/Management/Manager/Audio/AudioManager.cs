@@ -31,6 +31,10 @@ public class AudioManager : Singleton<AudioManager>
         //change the BGM 
         switch (scene.name)
         {
+            case "Gameplay":
+                _audioSource.clip = audioStorage.audioDict["BGM2"];
+                _audioSource.Play();
+                break;
             case "DemoScene":
                 _audioSource.clip = audioStorage.audioDict["BGM2"];
                 _audioSource.Play();

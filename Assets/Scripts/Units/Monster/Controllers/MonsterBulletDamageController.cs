@@ -11,7 +11,7 @@ public class MonsterBulletDamageController : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             var player = other.GetComponent<PlayerHealthController>();
-            if (player.GetCanDamage())
+            if (player.GetCanDamage() && player.isActiveAndEnabled)
             {
                 var damageAble = other.GetComponent<IDamagable>();
                 damageAble.TakeDamage(model.GetDamage());

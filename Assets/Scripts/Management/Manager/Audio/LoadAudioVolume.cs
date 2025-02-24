@@ -18,4 +18,11 @@ public class LoadAudioVolume : MonoBehaviour
         bgmSlider.value = audioSettingData.GetBGMVolume();
         sfxSlider.value = audioSettingData.GetSFXVolume();
     }
+
+    private void Start()
+    {
+        masterSlider.value = audioSettingData.GetMasterVolume();
+        bgmSlider.value = audioSettingData.GetBGMVolume();
+        sfxSlider.value = audioSettingData.GetSFXVolume();
+    }
 }

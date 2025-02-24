@@ -67,7 +67,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
             if (input.actionAim.action.IsPressed() && !_animator.GetBool("isHealing") 
                                                    && !_animator.GetBool("isKnocking")
                                                    && !cameraStateController.GetComponent<Animator>().GetBool("lockTarget")
-                                                   && !_animator.GetBool("isAttacking"))
+                                                   && !_animator.GetBool("isAttacking")
+                                                   && !_animator.GetBool("isRolling"))
             {
                 //Aim
                 cameraStateController.ChangeState("aimGun", true);
