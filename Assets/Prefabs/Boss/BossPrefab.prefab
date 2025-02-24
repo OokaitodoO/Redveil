@@ -6298,6 +6298,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 3682369443324348052}
     m_Modifications:
+    - target: {fileID: 1809614201449915284, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
       propertyPath: m_LocalPosition.x
       value: 1.5
@@ -6341,6 +6345,22 @@ PrefabInstance:
     - target: {fileID: 5531557064177914789, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
       propertyPath: m_Name
       value: vfx_Lightning_Boss
+      objectReference: {fileID: 0}
+    - target: {fileID: 6934531617710974602, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6940440917776635628, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 7414795602790380201, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933752978374456902, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
