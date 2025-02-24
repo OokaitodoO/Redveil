@@ -5,6 +5,9 @@ using UnityEngine.Events;
 
 public class GameplayManager : MonoBehaviour
 {
+    [Header("Models")] 
+    [SerializeField] private LevelsModel level;
+    
     [Header("Monster info")] 
     [SerializeField] private int monsterRemaining;
     [SerializeField] private Spawner spawner;
@@ -15,8 +18,13 @@ public class GameplayManager : MonoBehaviour
     [Header("Event actions")] 
     public UnityEvent OnClearFloor;
     public UnityEvent OnEnterNextFloor;
-    
 
+    private void OnEnable()
+    {
+        level.ResetFloor();
+        level.SetCurrentFloor(1);
+    }
+    
     private void Start()
     {
         CallResetPositionObject();
