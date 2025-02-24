@@ -238,6 +238,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3200608966682666263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &6587205108730352360
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 97671620608478272}
+  m_Layer: 8
+  m_Name: AttackTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &97671620608478272
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6587205108730352360}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 2.3491478}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3200608966682666263}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &7659490707589047695
 GameObject:
   m_ObjectHideFlags: 0
@@ -369,6 +400,7 @@ GameObject:
   - component: {fileID: 5565861568366105164}
   - component: {fileID: 6300312372271081806}
   - component: {fileID: 9120569154258256152}
+  - component: {fileID: 1403239679943600779}
   m_Layer: 8
   m_Name: MiniTank
   m_TagString: Monster
@@ -393,6 +425,7 @@ Transform:
   - {fileID: 7599565809581484365}
   - {fileID: 8450564174792243407}
   - {fileID: 6776509977311931176}
+  - {fileID: 97671620608478272}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &9007209297235943180
@@ -414,10 +447,10 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.54
-  m_Height: 2.36
+  m_Radius: 1.06
+  m_Height: 3.16
   m_Direction: 1
-  m_Center: {x: 0, y: 0.41, z: 0}
+  m_Center: {x: 0, y: 0.47, z: 0}
 --- !u!195 &1787214237090739608
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -613,6 +646,24 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1403239679943600779
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8196762819407910511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9049a5d9ce051654e8d87130bf10fb34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000, guid: 6a999d241a7bd5045bb44b38daf0879c, type: 2}
+  attackPoint: {fileID: 97671620608478272}
+  radius: 1.6
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &7323207496847150348
 PrefabInstance:
   m_ObjectHideFlags: 0

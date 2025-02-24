@@ -238,6 +238,37 @@ Transform:
   m_Children: []
   m_Father: {fileID: 3200608966682666263}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &3508211205307132444
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 7141083598183785631}
+  m_Layer: 8
+  m_Name: AttackTransform
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &7141083598183785631
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3508211205307132444}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 3200608966682666263}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &3754605713657574083
 GameObject:
   m_ObjectHideFlags: 0
@@ -522,6 +553,7 @@ GameObject:
   - component: {fileID: 9174214980795361471}
   - component: {fileID: 159972962363183949}
   - component: {fileID: 7077969445235842829}
+  - component: {fileID: 8539532194394640871}
   m_Layer: 8
   m_Name: MidTank
   m_TagString: Monster
@@ -547,6 +579,7 @@ Transform:
   - {fileID: 6006125775165361175}
   - {fileID: 4051519086830086190}
   - {fileID: 8275857606423532668}
+  - {fileID: 7141083598183785631}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &9007209297235943180
@@ -674,6 +707,24 @@ Animator:
   m_AllowConstantClipSamplingOptimization: 1
   m_KeepAnimatorStateOnDisable: 0
   m_WriteDefaultValuesOnDisable: 0
+--- !u!114 &8539532194394640871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8196762819407910511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9049a5d9ce051654e8d87130bf10fb34, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000, guid: b5cedd222e86da24a9e824df2bbc23ce, type: 2}
+  attackPoint: {fileID: 7141083598183785631}
+  radius: 2.1
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1001 &8454234894999729047
 PrefabInstance:
   m_ObjectHideFlags: 0
