@@ -104,7 +104,10 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                             //Set animation
                             _animator.runtimeAnimatorController = swordCombo[_comboCounter].animation;
                             //Decrease stamina
-                            _staminaController.DecreaseStamina(swordCombo[_comboCounter].staminaUsed);
+                            if (_staminaController.isActiveAndEnabled)
+                            {
+                                _staminaController.DecreaseStamina(swordCombo[_comboCounter].staminaUsed);
+                            }
                             
                             _animator.SetBool("isAttacking", true);
                             _movement.PushCharacter(pushCharacterForce);
@@ -119,7 +122,10 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                             //Set animation
                             _animator.runtimeAnimatorController = axeCombo[_comboCounter].animation;
                             //Decrease stamina
-                            _staminaController.DecreaseStamina(axeCombo[_comboCounter].staminaUsed);
+                            if (_staminaController.isActiveAndEnabled)
+                            {
+                                _staminaController.DecreaseStamina(axeCombo[_comboCounter].staminaUsed);
+                            }
                             
                             _animator.SetBool("isAttacking", true);
                             _movement.PushCharacter(pushCharacterForce);

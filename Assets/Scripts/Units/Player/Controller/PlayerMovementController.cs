@@ -88,7 +88,10 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
                             movementModel.ChangeSpeed(movementModel.runningSpeed);
                             movementModel.CharacterRun(direction, Camera.main.transform, transform, _rb);
                             //Decrease stamina
-                            _staminaController.DecreaseStamina(runningStaminaUsed, Time.deltaTime);
+                            if (_staminaController.isActiveAndEnabled)
+                            {
+                                _staminaController.DecreaseStamina(runningStaminaUsed, Time.deltaTime);
+                            }
                         }
                         else
                         {
@@ -126,7 +129,10 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
                             _rb.AddForce(transform.forward * (movementModel.rollingForce), ForceMode.Impulse);
                         }
                         //Decrease stamina
-                        _staminaController.DecreaseStamina(rollingStaminaUsed);
+                        if (_staminaController.isActiveAndEnabled)
+                        {
+                            _staminaController.DecreaseStamina(rollingStaminaUsed);
+                        }
                     }
                 }
                 //Update animator blend character move speed

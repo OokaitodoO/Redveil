@@ -19,8 +19,11 @@ public class MonsterMeleeAttackController : MonoBehaviour
         {
             if (obj.CompareTag("Player"))
             {
-                var player = obj.GetComponent<IDamagable>();
-                player.TakeDamage(model.GetDamage());
+                var player = obj.GetComponent<PlayerHealthController>();
+                if (player.isActiveAndEnabled)
+                {
+                    player.TakeDamage(model.GetDamage());
+                }
             }
         }
 

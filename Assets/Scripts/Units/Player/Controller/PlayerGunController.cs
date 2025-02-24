@@ -197,4 +197,10 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         MaxAmmo = originMaxAmmo;
         Destroy(GetComponent<DoubleShotAbility>());
     }
+
+    public void ResetAmmoAmount()
+    {
+        ammo = MaxAmmo;
+        _reloadCounter = 0;
+    }
 }
