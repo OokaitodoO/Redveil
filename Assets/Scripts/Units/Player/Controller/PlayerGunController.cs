@@ -105,7 +105,7 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         }
     }
     
-    private void GunShooting()
+    public void GunShooting()
     {
         var cameraTransform = Camera.main.transform;
         RaycastHit hit;
@@ -180,7 +180,7 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         }
     }
 
-    private void StartParticle()
+    public void StartParticle()
     {
         foreach (var particle in particles)
         {

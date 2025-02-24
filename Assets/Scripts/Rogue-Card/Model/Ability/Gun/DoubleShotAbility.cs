@@ -5,15 +5,24 @@ using UnityEngine;
 public class DoubleShotAbility : MonoBehaviour
 {
     private PlayerGunController playerGun;
+    private Animator _animator;
     private void OnEnable()
     {
         playerGun = GetComponent<PlayerGunController>();
+        _animator = GetComponent<Animator>();
     }
 
     public IEnumerator Double(float delay)
     {
+        VibrateController vibrator = new VibrateController(1f, 1f, 0.1f);
         yield return new WaitForSeconds(delay);
-        Perform();
+        if (_animator.GetBool("isAiming"))
+        {
+            // Perform();
+            playerGun.StartParticle();
+            playerGun.GunShooting();
+            vibrator.Vibrate();
+        }
     }
 
     private void Perform()

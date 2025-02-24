@@ -8040,7 +8040,7 @@ MonoBehaviour:
   input: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
   _maxPotion: 4
   potionAmount: 0
-  efficiency: 25
+  efficiency: 60
   onDead:
     m_PersistentCalls:
       m_Calls:
