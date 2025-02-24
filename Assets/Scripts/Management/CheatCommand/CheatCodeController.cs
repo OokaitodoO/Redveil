@@ -34,13 +34,14 @@ public class CheatCodeController : MonoBehaviour
         logText.SetText("");
         
         //Register cheat code
-        RegisterCheat(new Cheat_Floor(level, spawner, startPoint));
+        RegisterCheat(new Cheat_Floor(this, level, spawner, startPoint));
+        RegisterCheat(new Cheat_Player(this));
     }
 
 
     private void Update()
     {
-        Debug.Log($"Now selecting: {EventSystem.current.currentSelectedGameObject.name}");
+        // Debug.Log($"Now selecting: {EventSystem.current.currentSelectedGameObject.name}");
         if (Input.GetKeyDown(KeyCode.BackQuote)) //Press ~
         {
             OnOpenPanel?.Invoke();
@@ -60,11 +61,16 @@ public class CheatCodeController : MonoBehaviour
         if (parts.Length == 2 && _cheatCommands.ContainsKey(parts[0]))
         {
             _cheatCommands[parts[0]].Execute(parts[1]);
-            AddLog($"Cheat Applied: {input}");
+            // AddLog($"[/] Cheat Applied: {input}");
+        }
+        else if (parts.Length == 3 && _cheatCommands.ContainsKey(parts[0]))
+        {
+            _cheatCommands[parts[0]].Execute(parts[1], parts[2]);    
+            // AddLog($"[/] Cheat Applied: {input}");
         }
         else
         {
-            AddLog($"Invalid cheat: {input}");
+            AddLog($"[X] Invalid cheat: {input}");
         }
 
         inputField.text = "";
@@ -76,7 +82,7 @@ public class CheatCodeController : MonoBehaviour
         _cheatCommands[cheat.CommandName] = cheat;
     }
 
-    private void AddLog(string log)
+    public void AddLog(string log)
     {
         logText.text += log + "\n";
         Canvas.ForceUpdateCanvases();

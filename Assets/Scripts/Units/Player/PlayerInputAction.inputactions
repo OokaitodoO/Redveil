@@ -467,6 +467,17 @@
                 },
                 {
                     "name": "",
+                    "id": "83e571a8-03d9-4793-86b0-7ee0c100ac9e",
+                    "path": "<Keyboard>/enter",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Possitive",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "88e746b5-f4cb-4541-8737-31055ffae29b",
                     "path": "<Gamepad>/buttonEast",
                     "interactions": "",

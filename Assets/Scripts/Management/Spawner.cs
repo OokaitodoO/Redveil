@@ -24,9 +24,15 @@ public class Spawner : MonoBehaviour
     private GameplayManager _gameplayManager;
 
     private int _waveCount;
-    public int WaveCount
+
+    private void OnEnable()
     {
-        set { _waveCount = value; }
+        SpawnMonster();
+
+        if (levelModel.CurrentFloor == 0)
+        {
+            levelModel.SetCurrentFloor(1);
+        }
     }
 
     private void Awake()
@@ -36,12 +42,12 @@ public class Spawner : MonoBehaviour
 
     private void Start()
     {
-        SpawnMonster();
-
-        if (levelModel.CurrentFloor == 0)
-        {
-            levelModel.SetCurrentFloor(1);
-        }
+        // SpawnMonster();
+        //
+        // if (levelModel.CurrentFloor == 0)
+        // {
+        //     levelModel.SetCurrentFloor(1);
+        // }
     }
 
     private void Update()

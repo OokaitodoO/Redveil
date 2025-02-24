@@ -159,6 +159,11 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
         _canDamage = value;
     }
 
+    public void ResetCurrentPotion()
+    {
+        potionAmount = _maxPotion;
+    }
+
     public bool GetCanDamage()
     {
         return _canDamage;
