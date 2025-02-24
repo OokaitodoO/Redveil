@@ -5420,6 +5420,7 @@ MonoBehaviour:
   - 4
   _CreateWave: {fileID: 429293153762423542}
   rotatespd: 200
+  ParticleSystem: {fileID: 1534673821476181647}
   _bossState: 1
   cooldown: 0
 --- !u!114 &1061390575420498655
@@ -6346,6 +6347,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+--- !u!198 &1534673821476181647 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1281885902974124908, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+  m_PrefabInstance: {fileID: 326068807283463651}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &2713767500221784084 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
