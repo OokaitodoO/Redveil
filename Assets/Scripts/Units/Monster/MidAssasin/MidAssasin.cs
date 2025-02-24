@@ -11,6 +11,7 @@ public class MidAssasin : MonoBehaviour
     [SerializeField] private Vector3 DashZone = new Vector3(0,0,0);
     [SerializeField] private int MonsterSpeed = 3;
     public LayerMask playerLayer;
+    [SerializeField] private Animator Animator;
     [Header("Dash")]
     [SerializeField] private float DashSpeed;
     [SerializeField] private float DashDuration;
@@ -52,10 +53,12 @@ public class MidAssasin : MonoBehaviour
         SetSpeed();
         Dashtimer = new TimerSO(1f);
         Dashtimer.Register(FinishDashCharge);
-        Delaytimer = new TimerSO(2f);
+        Delaytimer = new TimerSO(4f);
         Delaytimer.Register(Finishdelay);
         DashCooldowntimer = new TimerSO(DashCooldown);
         DashCooldowntimer.Register(FinishDashCooldown);
+        Animator.GetComponent<Animator>();
+        Animator.SetBool("Chasing",true);
     }
 
     // Update is called once per frame
@@ -89,6 +92,7 @@ public class MidAssasin : MonoBehaviour
     public void Idle(Collider[] player)
     {
         SetSpeed();
+        Transition(MonsterState.Chasing);
     }
     public void Chasing(Collider[] player , Collider[] DashZone)
     {
@@ -132,9 +136,10 @@ public class MidAssasin : MonoBehaviour
     public void Delay()
     {
         SetSpeed();
+        RotateToPlayer();
         if (FinishDelay)
         {
-            Transition(MonsterState.Chasing);
+            Transition(MonsterState.Idle);
             FinishDelay = false;
         }
     }
@@ -164,11 +169,18 @@ public class MidAssasin : MonoBehaviour
     {
         switch (NewState)
         {
+            case MonsterState.Chasing:
+                Animator.SetBool("Chasing",true);
+                break;
             case MonsterState.Attack:
                 RandomDashandAtk = Random.Range(0,2);
+                Animator.SetBool("Chasing",false);
+                Animator.SetTrigger("Attack");
                 break;
             case MonsterState.Dash:
                 Dashtimer.StartTime();
+                Animator.SetBool("Chasing",false);
+                Animator.SetTrigger("Dash");
                 ParticleSystem.SetActive(true);
                 break;
             case MonsterState.Delay:

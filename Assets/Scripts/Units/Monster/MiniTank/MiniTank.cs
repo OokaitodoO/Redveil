@@ -34,6 +34,10 @@ public class MiniTank : MonoBehaviour
     }
     [Header("State")]
     public MonsterState monsterState;
+    [Header("Sound")] 
+    [SerializeField] private AudioSource Audio;
+    [Header("Particle")] 
+    [SerializeField] private ParticleSystem ParticleSystem;
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
@@ -116,6 +120,7 @@ public class MiniTank : MonoBehaviour
         if (Attacked)
         {
             Transition(MonsterState.Delay);
+            Audio.Play();
             Attacked = false;
         }
     }
@@ -168,6 +173,10 @@ public class MiniTank : MonoBehaviour
     public void FinishAttack()
     {
         Attacked = true;
+    }
+    public void AnimateTankNormalAtk()
+    {
+        ParticleSystem.Play();
     }
 
     public void Transition(MonsterState NewState)
