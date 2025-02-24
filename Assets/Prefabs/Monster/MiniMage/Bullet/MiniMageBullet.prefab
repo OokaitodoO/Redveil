@@ -190,6 +190,7 @@ MonoBehaviour:
   rb: {fileID: 3003837552595570278}
   forceAmount: 50
   self: {fileID: 1968673706307806759}
+  ExplosionVFX: {fileID: 5243529893565824714, guid: 83bf430496adfeb469865e0aa75e1371, type: 3}
 --- !u!54 &3003837552595570278
 Rigidbody:
   m_ObjectHideFlags: 0

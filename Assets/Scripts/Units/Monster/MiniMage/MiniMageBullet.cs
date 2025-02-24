@@ -9,6 +9,7 @@ public class Monster2bullet : MonoBehaviour
     [SerializeField] private float forceAmount = 10f;
     [SerializeField] private Transform self;
     private AudioSource Audio;
+    [SerializeField] private GameObject ExplosionVFX;
     void Start()
     {
         Audio = GetComponent<AudioSource>();
@@ -24,5 +25,13 @@ public class Monster2bullet : MonoBehaviour
             Destroy(gameObject);
         }
         rb.AddForce(self.forward * forceAmount * Time.deltaTime, ForceMode.Impulse);
+    }
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (other.CompareTag("Player"))
+        {
+            Instantiate(ExplosionVFX, transform.position, Quaternion.identity);
+        }
     }
 }
