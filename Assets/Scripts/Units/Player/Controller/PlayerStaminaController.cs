@@ -14,6 +14,11 @@ public class PlayerStaminaController : SubjectObserve, IResetPowerUp
         model.Init();
     }
 
+    private void Start()
+    {
+        ResetPowerUp();
+    }
+
     private void Update()
     {
         model.UpdateStamina(Time.deltaTime);

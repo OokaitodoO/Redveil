@@ -52,6 +52,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     private TimerSO _timer;
     private bool _canDamage;
     private VibrateController _vibrator;
+    
 
     private void Start()
     {
@@ -73,6 +74,8 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         _gunController = GetComponent<PlayerGunController>();
 
         _vibrator = new VibrateController(0.1f, 1f, 0.2f);
+        
+        ResetPowerUp();
     }
 
     private void Update()

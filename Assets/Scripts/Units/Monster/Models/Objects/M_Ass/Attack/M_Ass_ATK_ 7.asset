@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b681dde255a0a574d923564e3ceb8986, type: 3}
   m_Name: M_Ass_ATK_ 7
   m_EditorClassIdentifier: 
-  damage: 50
+  damage: 15

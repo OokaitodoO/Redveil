@@ -26,7 +26,6 @@ public class MonsterMeleeAttackController : MonoBehaviour
                 }
             }
         }
-
     }
 
     private void OnDrawGizmosSelected()

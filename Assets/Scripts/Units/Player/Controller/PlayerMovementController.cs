@@ -36,6 +36,7 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
     public float jumpStaminaUsed = 10f;
     public float rollingStaminaUsed = 20f;
 
+
     private void Start()
     {
         //initial
@@ -49,6 +50,8 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
         movementModel.ChangeSpeed(movementModel.walkingSpeed);
         
         input.EnableInput();
+        
+        ResetPowerUp();
     }
 
     private void Update()

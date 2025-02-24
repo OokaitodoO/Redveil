@@ -35,7 +35,12 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     private PlayerMovementController _movement;
 
     private int _reloadCounter;
-    private readonly int _counterReq = 6; 
+    private readonly int _counterReq = 6;
+
+    private void Awake()
+    {
+        
+    }
 
     private void Start()
     {
@@ -49,6 +54,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         //Rogue-Card init
         originGunDamage = gunDamage;
         originMaxAmmo = MaxAmmo;
+        
+        ResetPowerUp();
     }
 
     // Update is called once per frame
