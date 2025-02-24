@@ -11,8 +11,8 @@ public class MonsterHealthView : MonoBehaviour
     [Header("Canvas")] 
     [SerializeField] private Canvas canvas;
 
-    [Header("Models")] 
-    [SerializeField] private MonsterHealthModel model;
+    // [Header("Models")] 
+    // [SerializeField] private MonsterHealthModel model;
 
     [Header("Controller")] 
     [SerializeField] private MonsterHealthController controller;
@@ -27,7 +27,7 @@ public class MonsterHealthView : MonoBehaviour
 
     void Update()
     {
-        hpBar.fillAmount = controller.GetCurrentHealth() / model.GetMaxHealth();
+        hpBar.fillAmount = controller.GetCurrentHealth() / controller.GetModel().GetMaxHealth();
         if (!Mathf.Approximately(hpEffect.fillAmount, hpBar.fillAmount))
         {
             hpEffect.fillAmount = Mathf.Lerp(hpEffect.fillAmount, hpBar.fillAmount, timeLerp);
