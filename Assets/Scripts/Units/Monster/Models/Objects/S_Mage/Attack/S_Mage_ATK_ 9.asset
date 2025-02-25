@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b681dde255a0a574d923564e3ceb8986, type: 3}
   m_Name: S_Mage_ATK_ 9
   m_EditorClassIdentifier: 
-  damage: 25
+  damage: 35
