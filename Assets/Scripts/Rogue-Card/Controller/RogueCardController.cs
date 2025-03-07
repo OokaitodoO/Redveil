@@ -10,6 +10,14 @@ using Random = UnityEngine.Random;
 
 public class RogueCardController : MonoBehaviour
 {
+    [Header("Type")] 
+    [SerializeField] private RogueCardSetting setting;
+    public enum RogueCardSetting
+    {
+        Main,
+        Utility
+    }
+    
     [Header("Models")] 
     [SerializeField] PlayerInputModel input;
     [SerializeField] private RogueCardModel model;
@@ -21,9 +29,17 @@ public class RogueCardController : MonoBehaviour
     public UnityEvent onSelectedCard;
     private void OnEnable()
     {
+        switch (setting)
+        {
+            case RogueCardSetting.Main:
+                EventSystem.current.SetSelectedGameObject(cards[0]);
+                RandomCard();   
+                break;
+            case RogueCardSetting.Utility:
+                RandomCard();
+                break;
+        }
         input.DisableInput();
-        RandomCard();
-        EventSystem.current.SetSelectedGameObject(cards[0]);
     }
     
     public void SelectedCard()
@@ -70,6 +86,12 @@ public class RogueCardController : MonoBehaviour
                 }
             }
         }
+    }
+
+    private void RandomUtility()
+    {
+        //Get card view
+        var view = cards[0].GetComponent<RogueCardView>();
     }
 
     public void AddListCardSelected(RogueCardView data)
