@@ -129,7 +129,6 @@ MonoBehaviour:
   hpEffect: {fileID: 8583992540477481465}
   timeLerp: 0.1
   canvas: {fileID: 6512535815964202575}
-  model: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
   controller: {fileID: 6032322576154660714}
   monsterTest: {fileID: 0}
 --- !u!1 &1560674949525310881
@@ -778,13 +777,25 @@ PrefabInstance:
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 6521428317377920371, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: playOnAwake
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6521428317377920371, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8182681677076960709, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: playOnAwake
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8182681677076960709, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 9080140021571130472, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
       propertyPath: m_Name
