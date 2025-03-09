@@ -429,6 +429,7 @@ MonoBehaviour:
   MonsterPos: {fileID: 3200608966682666263}
   PlayerPos: {fileID: 0}
   Animator: {fileID: 7910279855189137111}
+  Controller: {fileID: 6032322576154660714}
   Spawnpoint: {fileID: 4365370399337906405}
   BulletPrefab: {fileID: 2508344104307641892, guid: 614c24612504fa94abea4837cc00cc82, type: 3}
   minSpawnTime: 4

@@ -400,6 +400,7 @@ GameObject:
   - component: {fileID: 8362038494375623370}
   - component: {fileID: 5197646023927038431}
   - component: {fileID: 69829588417420505}
+  - component: {fileID: 2932180177268550409}
   m_Layer: 8
   m_Name: MiniNormal
   m_TagString: Monster
@@ -494,6 +495,8 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  Controller: {fileID: 6032322576154660714}
+  flocking: {fileID: 2932180177268550409}
   monsterState: 0
   Audio: {fileID: 69829588417420505}
   ParticleSystem: {fileID: 9122196051108914336}
@@ -663,6 +666,26 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &2932180177268550409
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8196762819407910511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9dd444cf0c9ba14296eb295f4cc347b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cohesionWeight: 0.15
+  separationWeight: 2
+  alignmentWeight: 0.15
+  neighborRadius: 5
+  separationRadius: 5
+  flockLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1001 &1935038462329221183
 PrefabInstance:
   m_ObjectHideFlags: 0
