@@ -12,10 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 4313e3b72ec9b234c9795faa5a18e5ea, type: 3}
   m_Name: BossSettingPerset
   m_EditorClassIdentifier: 
-  maxHealth: 2500
+  maxHealth: 3000
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
-  bossMaxSpeed: 6
+  bossMaxSpeed: 10
   normalAttackDamage: 20
   jumpAttackDamage: 35
+  spinAttackDamage: 30
+  rockDamage: 25
+  laserDamage: 25
+  waveDamage: 35

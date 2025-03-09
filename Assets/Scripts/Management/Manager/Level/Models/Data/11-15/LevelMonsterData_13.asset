@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6c7ffd52f5bb40b428f721eff4fe7253, type: 3}
+  m_Name: LevelMonsterData_13
+  m_EditorClassIdentifier: 
+  data:
+  - amount: 5
+    monsterPrefab: {fileID: 8196762819407910511, guid: d3f74e66752aff643b025e5c4b209f68, type: 3}
+  - amount: 1
+    monsterPrefab: {fileID: 8196762819407910511, guid: ba9f624b2891d4942a011abeb3b7c68d, type: 3}
+  waves:
+  - data:
+    - amount: 2
+      monsterPrefab: {fileID: 2933800269615548547, guid: 510a34a571632254aa7a11f3aea52d7a, type: 3}
+    - amount: 2
+      monsterPrefab: {fileID: 4107346153870011703, guid: 87a38bb4fb29f1b49aa7989a489aa4e8, type: 3}
+    - amount: 1
+      monsterPrefab: {fileID: 4107346153870011703, guid: fb99a933727668242bce98bc0cc02f0e, type: 3}
+  - data:
+    - amount: 3
+      monsterPrefab: {fileID: 6727128856124082755, guid: 092fe307df85b5849983ff7dc43be760, type: 3}
+    - amount: 2
+      monsterPrefab: {fileID: 1996152869235267738, guid: c6e23d06dc2da84498077fd0c54005de, type: 3}
