@@ -13,6 +13,7 @@ public class MidTank : MonoBehaviour
     [SerializeField] private Vector3 NormalAtkSize = new Vector3(2,2,2);
     [SerializeField] private Animator Animator;
     public LayerMask playerLayer;
+    public MonsterHealthController Controller;
     [Header("Armor")]
     [SerializeField] private GameObject ArmorPrefab;
     [SerializeField] private bool ArmorOn;
@@ -34,6 +35,8 @@ public class MidTank : MonoBehaviour
     private bool FinishDelayArmor;
     [Header("State")]
     public MonsterState monsterState;
+    //Die
+    private bool Died;
     public enum MonsterState
     {
         Idle = 0,
@@ -41,6 +44,7 @@ public class MidTank : MonoBehaviour
         Attack = 2,
         Armor = 3,
         Delay = 4,
+        Die = 5,
     }
     void Start()
     {
@@ -63,6 +67,11 @@ public class MidTank : MonoBehaviour
         Collider[] AtkArea = Physics.OverlapBox(SeeAreaPos.position, NormalAtkSize, Quaternion.identity ,playerLayer);
         Delaytimer.UpdateTimer(Time.deltaTime);
         DelayArmor.UpdateTimer(Time.deltaTime);
+        if (Controller.GetCurrentHealth() <= 0 && !Died)
+        {
+            Transition(MonsterState.Die);
+            Died = true;
+        }
         if (ArmorOn && ArmorScript != null)
         {
             HpArmor = ArmorScript.GetArmorHP();
@@ -88,6 +97,9 @@ public class MidTank : MonoBehaviour
                 break;
             case MonsterState.Delay:
                 Delay();
+                break;
+            case MonsterState.Die:
+                Die();
                 break;
         }
     }
@@ -171,6 +183,10 @@ public class MidTank : MonoBehaviour
             FinishDelay = false;
         }
     }
+    public void Die()
+    {
+        SetSpeed();
+    }
 
     public void Transition(MonsterState NewState)
     {
@@ -196,6 +212,9 @@ public class MidTank : MonoBehaviour
                 stop = false;
                 timer = 0;
                 break;
+            case MonsterState.Die:
+                Animator.SetTrigger("Die");
+                break;
         }
         monsterState = NewState;
     }
@@ -217,6 +236,10 @@ public class MidTank : MonoBehaviour
             MonsterSpeed = 0;
         }
         else if (monsterState == MonsterState.Delay)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Die)
         {
             MonsterSpeed = 0;
         }

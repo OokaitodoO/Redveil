@@ -9,6 +9,9 @@ public class MiniMage : MonoBehaviour
     [SerializeField] private Animator Animator;
     private TimerSO Delaytimer;
     private TimerSO Spawntimer;
+    public MonsterHealthController Controller;
+    //Die
+    private bool Died;
     //rotate
     private float rotatespd = 200f;
     private Quaternion RotationTarget;
@@ -32,6 +35,7 @@ public class MiniMage : MonoBehaviour
         Attack = 1,
         Spawn = 2,
         Delay = 3,
+        Die = 5,
     }
     void Start()
     {
@@ -50,6 +54,11 @@ public class MiniMage : MonoBehaviour
         RotateToPlayer();
         Delaytimer.UpdateTimer(Time.deltaTime);
         Spawntimer.UpdateTimer(Time.deltaTime);
+        if (Controller.GetCurrentHealth() <= 0 && !Died)
+        {
+            Transition(MonsterState.Die);
+            Died = true;
+        }
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -63,6 +72,9 @@ public class MiniMage : MonoBehaviour
                 break;
             case MonsterState.Delay:
                 Delay();
+                break;
+            case MonsterState.Die:
+                Die();
                 break;
         }
     }
@@ -95,6 +107,10 @@ public class MiniMage : MonoBehaviour
             finishDelay = false;
         }
     }
+    public void Die()
+    {
+        
+    }
     private void FinishDelay()
     {
         finishDelay = true;
@@ -119,6 +135,9 @@ public class MiniMage : MonoBehaviour
                 Spawntimer.StartTime();
                 ParticleSystem.startLifetime = time;
                 ParticleSystem.Play();
+                break;
+            case MonsterState.Die:
+                Animator.SetTrigger("Die");
                 break;
         }
         monsterState = NewState;

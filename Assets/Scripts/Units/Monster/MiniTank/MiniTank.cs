@@ -11,6 +11,7 @@ public class MiniTank : MonoBehaviour
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     [SerializeField] private int MonsterSpeed = 1;
     public LayerMask playerLayer;
+    public MonsterHealthController Controller;
     //prepare
     private TimerSO Preparetimer;
     private bool FinishPrepare;
@@ -24,6 +25,8 @@ public class MiniTank : MonoBehaviour
     //Attack
     private TimerSO Attacktimer;
     private bool Attacked;
+    //Die
+    private bool Died;
     public enum MonsterState
     {
         Idle = 0,
@@ -31,6 +34,7 @@ public class MiniTank : MonoBehaviour
         Attack = 2,
         Delay = 3,
         Prepare = 4,
+        Die = 5,
     }
     [Header("State")]
     public MonsterState monsterState;
@@ -63,6 +67,11 @@ public class MiniTank : MonoBehaviour
         Delaytimer.UpdateTimer(Time.deltaTime);
         Idletimer.UpdateTimer(Time.deltaTime);
         Attacktimer.UpdateTimer(Time.deltaTime);
+        if (Controller.GetCurrentHealth() <= 0 && !Died)
+        {
+            Transition(MonsterState.Die);
+            Died = true;
+        }
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -79,6 +88,9 @@ public class MiniTank : MonoBehaviour
                 break;
             case MonsterState.Prepare:
                 Prepare();
+                break;
+            case MonsterState.Die:
+                Die();
                 break;
         }
     }
@@ -137,7 +149,10 @@ public class MiniTank : MonoBehaviour
             FinishDelay = false;
         }
     }
-    
+    public void Die()
+    {
+        SetSpeed();
+    }
 
     public void SetSpeed()
     {
@@ -151,6 +166,10 @@ public class MiniTank : MonoBehaviour
             MonsterSpeed = 0;
         }
         else if (monsterState == MonsterState.Prepare)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Die)
         {
             MonsterSpeed = 0;
         }
@@ -198,6 +217,9 @@ public class MiniTank : MonoBehaviour
             case MonsterState.Attack:
                 Animator.SetTrigger("Attack");
                 Attacktimer.StartTime();
+                break;
+            case MonsterState.Die:
+                Animator.SetTrigger("Die");
                 break;
             
         }

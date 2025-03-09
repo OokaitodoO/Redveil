@@ -12,6 +12,7 @@ public class MiniNormal : MonoBehaviour
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     [SerializeField] private int MonsterSpeed = 3;
     public LayerMask playerLayer;
+    public MonsterHealthController Controller;
     //prepare
     private TimerSO Preparetimer;
     private bool FinishPrepare;
@@ -25,6 +26,8 @@ public class MiniNormal : MonoBehaviour
     //Attack
     private TimerSO Attacktimer;
     private bool Attacked;
+    //Die
+    private bool Died;
     public enum MonsterState
     {
         Idle = 0,
@@ -32,6 +35,7 @@ public class MiniNormal : MonoBehaviour
         Attack = 2,
         Delay = 3,
         Prepare = 4,
+        Die = 5,
     }
     [Header("State")]
     public MonsterState monsterState;
@@ -66,6 +70,11 @@ public class MiniNormal : MonoBehaviour
         Delaytimer.UpdateTimer(Time.deltaTime);
         Idletimer.UpdateTimer(Time.deltaTime);
         Attacktimer.UpdateTimer(Time.deltaTime);
+        if (Controller.GetCurrentHealth() <= 0 && !Died)
+        {
+            Transition(MonsterState.Die);
+            Died = true;
+        }
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -83,7 +92,11 @@ public class MiniNormal : MonoBehaviour
             case MonsterState.Prepare:
                 Prepare();
                 break;
+            case MonsterState.Die:
+                Die();
+                break;
         }
+        
     }
     private void OnDrawGizmosSelected()
     {
@@ -95,7 +108,7 @@ public class MiniNormal : MonoBehaviour
         SetSpeed();
     }
     public void Chasing(Collider[] player)
-    {
+    {   
         SetSpeed();
         if (player.Length != 0)
         {
@@ -140,6 +153,10 @@ public class MiniNormal : MonoBehaviour
             FinishDelay = false;
         }
     }
+    public void Die()
+    {
+        SetSpeed();
+    }
     
 
     public void SetSpeed()
@@ -154,6 +171,10 @@ public class MiniNormal : MonoBehaviour
             MonsterSpeed = 0;
         }
         else if (monsterState == MonsterState.Prepare)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Die)
         {
             MonsterSpeed = 0;
         }
@@ -204,6 +225,9 @@ public class MiniNormal : MonoBehaviour
             case MonsterState.Attack:
                 Animator.SetTrigger("Attack");
                 Attacktimer.StartTime();
+                break;
+            case MonsterState.Die:
+                Animator.SetTrigger("Die");
                 break;
             
         }

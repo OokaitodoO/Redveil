@@ -10437,6 +10437,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  Controller: {fileID: 6032322576154660714}
   Animator: {fileID: 448413442126854926}
   DashSpeed: 40
   DashDuration: 1

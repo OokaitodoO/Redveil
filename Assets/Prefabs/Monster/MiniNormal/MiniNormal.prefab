@@ -129,7 +129,6 @@ MonoBehaviour:
   hpEffect: {fileID: 8583992540477481465}
   timeLerp: 0.1
   canvas: {fileID: 6512535815964202575}
-  model: {fileID: 11400000, guid: 0150bc755288da74383272f7ccd556bb, type: 2}
   controller: {fileID: 6032322576154660714}
   monsterTest: {fileID: 0}
 --- !u!1 &1560674949525310881
@@ -495,6 +494,7 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+  Controller: {fileID: 6032322576154660714}
   monsterState: 0
   Audio: {fileID: 69829588417420505}
   ParticleSystem: {fileID: 9122196051108914336}
