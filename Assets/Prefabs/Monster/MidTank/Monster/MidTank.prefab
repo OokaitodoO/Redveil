@@ -553,6 +553,7 @@ GameObject:
   - component: {fileID: 159972962363183949}
   - component: {fileID: 7077969445235842829}
   - component: {fileID: 8539532194394640871}
+  - component: {fileID: 8636816599847117259}
   m_Layer: 8
   m_Name: MidTank
   m_TagString: Monster
@@ -685,6 +686,7 @@ MonoBehaviour:
   HpArmor: 0
   ArmorBreakTime: 10
   AtkWave: {fileID: 3754605713657574083}
+  flocking: {fileID: 8636816599847117259}
   monsterState: 0
 --- !u!95 &7077969445235842829
 Animator:
@@ -726,6 +728,26 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &8636816599847117259
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8196762819407910511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9dd444cf0c9ba14296eb295f4cc347b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cohesionWeight: 0.15
+  separationWeight: 2
+  alignmentWeight: 0.15
+  neighborRadius: 5
+  separationRadius: 5
+  flockLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1001 &8454234894999729047
 PrefabInstance:
   m_ObjectHideFlags: 0

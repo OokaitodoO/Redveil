@@ -10313,6 +10313,7 @@ GameObject:
   - component: {fileID: 2457159076391695513}
   - component: {fileID: 448413442126854926}
   - component: {fileID: 8439794931714579505}
+  - component: {fileID: 1806602472059275659}
   m_Layer: 8
   m_Name: MidAssasin
   m_TagString: Monster
@@ -10442,9 +10443,10 @@ MonoBehaviour:
   DashSpeed: 40
   DashDuration: 1
   DashCooldown: 20
+  flocking: {fileID: 1806602472059275659}
+  monsterState: 0
   ParticleSystem: {fileID: 5132112464423520499}
   Audio: {fileID: 2457159076391695513}
-  monsterState: 0
 --- !u!114 &1815621161277736255
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10596,6 +10598,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   model: {fileID: 11400000, guid: 0f71fc35656cd064cbc8697ce85839e0, type: 2}
   attackTransform: {fileID: 5940717310003422550}
+--- !u!114 &1806602472059275659
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8196762819407910511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9dd444cf0c9ba14296eb295f4cc347b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cohesionWeight: 0.15
+  separationWeight: 2
+  alignmentWeight: 0.15
+  neighborRadius: 5
+  separationRadius: 3
+  flockLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1 &8634830815215852292
 GameObject:
   m_ObjectHideFlags: 0

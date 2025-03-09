@@ -24,6 +24,10 @@ public class MidAssasin : MonoBehaviour
     private bool DashChange;
     private float DashTime;
     private int RandomDashandAtk;
+    [Header("FlockingAI")]
+    public FlockingAI flocking;
+    [Header("State")]
+    public MonsterState monsterState;
     [Header("Particle")] 
     [SerializeField] private GameObject ParticleSystem;
     [Header("Sound")]
@@ -49,8 +53,6 @@ public class MidAssasin : MonoBehaviour
         Dash = 4,
         Die = 5,
     }
-    [Header("State")]
-    public MonsterState monsterState;
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
@@ -69,7 +71,14 @@ public class MidAssasin : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        navMeshAgent.destination = PlayerPos.position;
+        if (monsterState == MonsterState.Chasing)
+        {
+            navMeshAgent.destination = PlayerPos.position + flocking.GetFlockingForce();
+        }
+        else
+        {
+            flocking.ApplyMovement(flocking.GetFlockingForce());
+        }
         Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, SeeZone, Quaternion.identity ,playerLayer);
         Collider[] DashBox = Physics.OverlapBox(SeeAreaPos.position, DashZone, Quaternion.identity ,playerLayer);
         Dashtimer.UpdateTimer(Time.deltaTime);

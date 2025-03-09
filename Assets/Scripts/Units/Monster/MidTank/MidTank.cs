@@ -26,13 +26,14 @@ public class MidTank : MonoBehaviour
     private bool stop;
     private float timer;
     private bool NormalAtkFinish;
-    [Header("Timer")]
     //Delay
     private TimerSO Delaytimer;
     private bool FinishDelay;
     //Armorbreak
     private TimerSO DelayArmor;
     private bool FinishDelayArmor;
+    [Header("FlockingAI")]
+    public FlockingAI flocking;
     [Header("State")]
     public MonsterState monsterState;
     //Die
@@ -62,7 +63,14 @@ public class MidTank : MonoBehaviour
     // Update is called once per frame
     void FixedUpdate()
     {
-        navMeshAgent.destination = PlayerPos.position;
+        if (monsterState == MonsterState.Chasing)
+        {
+            navMeshAgent.destination = PlayerPos.position + flocking.GetFlockingForce();
+        }
+        else
+        {
+            flocking.ApplyMovement(flocking.GetFlockingForce());
+        }
         Collider[] WaveArea = Physics.OverlapBox(SeeAreaPos.position, WaveAreaSize, Quaternion.identity ,playerLayer);
         Collider[] AtkArea = Physics.OverlapBox(SeeAreaPos.position, NormalAtkSize, Quaternion.identity ,playerLayer);
         Delaytimer.UpdateTimer(Time.deltaTime);

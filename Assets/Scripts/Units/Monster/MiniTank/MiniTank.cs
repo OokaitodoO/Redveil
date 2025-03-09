@@ -12,6 +12,9 @@ public class MiniTank : MonoBehaviour
     [SerializeField] private int MonsterSpeed = 1;
     public LayerMask playerLayer;
     public MonsterHealthController Controller;
+    
+    [Header("FlockingAI")]
+    public FlockingAI flocking;
     //prepare
     private TimerSO Preparetimer;
     private bool FinishPrepare;
@@ -27,6 +30,14 @@ public class MiniTank : MonoBehaviour
     private bool Attacked;
     //Die
     private bool Died;
+    
+    [Header("State")]
+    public MonsterState monsterState;
+    [Header("Sound")] 
+    [SerializeField] private AudioSource Audio;
+    [Header("Particle")] 
+    [SerializeField] private ParticleSystem ParticleSystem;
+    
     public enum MonsterState
     {
         Idle = 0,
@@ -36,12 +47,6 @@ public class MiniTank : MonoBehaviour
         Prepare = 4,
         Die = 5,
     }
-    [Header("State")]
-    public MonsterState monsterState;
-    [Header("Sound")] 
-    [SerializeField] private AudioSource Audio;
-    [Header("Particle")] 
-    [SerializeField] private ParticleSystem ParticleSystem;
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
@@ -57,11 +62,17 @@ public class MiniTank : MonoBehaviour
         Attacktimer.Register(FinishAttack);
         Animator.GetComponent<Animator>();
     }
-
-    // Update is called once per frame
+    
     void FixedUpdate()
     {
-        navMeshAgent.destination = PlayerPos.position;
+        if (monsterState == MonsterState.Chasing)
+        {
+            navMeshAgent.destination = PlayerPos.position + flocking.GetFlockingForce();
+        }
+        else
+        {
+            flocking.ApplyMovement(flocking.GetFlockingForce());
+        }
         Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, CubeHalf, Quaternion.identity ,playerLayer);
         Preparetimer.UpdateTimer(Time.deltaTime);
         Delaytimer.UpdateTimer(Time.deltaTime);

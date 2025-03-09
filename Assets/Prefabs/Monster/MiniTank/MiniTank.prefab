@@ -400,6 +400,7 @@ GameObject:
   - component: {fileID: 6300312372271081806}
   - component: {fileID: 9120569154258256152}
   - component: {fileID: 1403239679943600779}
+  - component: {fileID: 6045315054847548804}
   m_Layer: 8
   m_Name: MiniTank
   m_TagString: Monster
@@ -524,6 +525,7 @@ MonoBehaviour:
     serializedVersion: 2
     m_Bits: 64
   Controller: {fileID: 6032322576154660714}
+  flocking: {fileID: 6045315054847548804}
   monsterState: 0
   Audio: {fileID: 9120569154258256152}
   ParticleSystem: {fileID: 2756380174130990861}
@@ -664,6 +666,26 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &6045315054847548804
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8196762819407910511}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e9dd444cf0c9ba14296eb295f4cc347b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  cohesionWeight: 0.15
+  separationWeight: 2
+  alignmentWeight: 0.15
+  neighborRadius: 5
+  separationRadius: 5
+  flockLayer:
+    serializedVersion: 2
+    m_Bits: 256
 --- !u!1001 &7323207496847150348
 PrefabInstance:
   m_ObjectHideFlags: 0
