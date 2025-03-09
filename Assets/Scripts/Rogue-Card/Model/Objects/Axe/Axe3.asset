@@ -15,3 +15,4 @@ MonoBehaviour:
   title: 2
   description: Dash distance increase 10%
   ability: {fileID: 11400000, guid: 4678890c603c754489061e54de74b1c9, type: 2}
+  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}

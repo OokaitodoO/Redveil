@@ -2,6 +2,7 @@ using System;
 using Unity.AI.Navigation;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
@@ -20,6 +21,9 @@ public class Spawner : MonoBehaviour
 
     [Header("Enemies pref")] 
     [SerializeField] private GameObject monsterPrefabs;
+
+    [Header("Events")] 
+    [SerializeField] private UnityEvent onResetFloor;
 
     private GameplayManager _gameplayManager;
 
@@ -137,6 +141,10 @@ public class Spawner : MonoBehaviour
                     canvas.SetActive(true);
                     //Disable player input (movement)
                     inputModel.DisableInput();
+                }
+                else if (levelModel.GetCurrentFloor() % 5 == 0)
+                {
+                    onResetFloor?.Invoke();
                 }
                 //Reset waves counter
                 _waveCount = 0;

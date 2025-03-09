@@ -15,3 +15,4 @@ MonoBehaviour:
   title: 0
   description: Add ability for double shot
   ability: {fileID: 11400000, guid: 9a1196490189e3b4ab9c9a8ef5aab12b, type: 2}
+  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}

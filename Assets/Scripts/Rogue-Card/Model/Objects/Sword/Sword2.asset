@@ -15,3 +15,4 @@ MonoBehaviour:
   title: 1
   description: ATK SPD +25%
   ability: {fileID: 11400000, guid: 33340274e75911d419eb09990c9b95d4, type: 2}
+  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}

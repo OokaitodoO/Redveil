@@ -6,6 +6,7 @@ public class RogueCardView : MonoBehaviour
     [SerializeField] private RogueCardData data;
     [SerializeField] private TextMeshProUGUI title;
     [SerializeField] private TextMeshProUGUI description;
+    [SerializeField] private RectTransform buffIconDisplay;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
@@ -42,6 +43,12 @@ public class RogueCardView : MonoBehaviour
 
     public void TakeCard()
     {
+        //Perform ability
         data.ability.PowerUp();
+        if (data.iconPref)
+        {
+            //Instantiate the effect's icon
+            Instantiate(data.iconPref, buffIconDisplay);
+        }
     }
 }

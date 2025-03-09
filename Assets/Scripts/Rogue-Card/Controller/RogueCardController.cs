@@ -27,6 +27,9 @@ public class RogueCardController : MonoBehaviour
     [Header("Cards")] 
     [SerializeField] GameObject[] cards;
     public UnityEvent onSelectedCard;
+
+    [Header("UI")] 
+    [SerializeField] private GameObject effectIconCanvas;
     private void OnEnable()
     {
         switch (setting)
@@ -41,7 +44,19 @@ public class RogueCardController : MonoBehaviour
         }
         input.DisableInput();
     }
-    
+
+    private void Update()
+    {
+        // if (setting == RogueCardSetting.Main)
+        // {
+        //     Debug.Log($"Number of selected card : {_listCardSelected.Count}");
+        //     foreach (var item in _listCardSelected)
+        //     {
+        //         Debug.Log($"Selected card : {item.ability.name}");
+        //     }
+        // }
+    }
+
     public void SelectedCard()
     {
         StartCoroutine(DelayDisableGO());
@@ -117,8 +132,23 @@ public class RogueCardController : MonoBehaviour
                     obj.ResetPowerUp();
                 }    
             }
-
+            //Clear list of card selected
+            ClearListCardSelected();
+            //Clear effect's icon
+            DestroyAllEffectIcon();
             Debug.Log($"Rogue card reset");
+        }
+    }
+
+    private void DestroyAllEffectIcon()
+    {
+        if (effectIconCanvas)
+        {
+            Transform[] effectIcons = effectIconCanvas.transform.Cast<Transform>().ToArray();
+            foreach (var effect in effectIcons)
+            {
+                Destroy(effect.gameObject);
+            }
         }
     }
     
@@ -136,10 +166,14 @@ public class RogueCardController : MonoBehaviour
 #if UNITY_EDITOR
     private void OnGUI()
     {
-        if (GUI.Button(new Rect(new Vector2(10, 90), new Vector2(250, 20)), "Reset Ability"))
+        if (setting == RogueCardSetting.Main)
         {
-            ClearListCardSelected();
-            ResetAllRogueCardAbilityTester();
+            if (GUI.Button(new Rect(new Vector2(10, 90), new Vector2(250, 20)), "Reset Ability"))
+            {
+                DestroyAllEffectIcon();
+                ClearListCardSelected();
+                ResetAllRogueCardAbilityTester();
+            }
         }
     }
 #endif

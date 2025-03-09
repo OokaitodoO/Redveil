@@ -15,3 +15,4 @@ MonoBehaviour:
   title: 2
   description: Break ammor +1%
   ability: {fileID: 11400000, guid: 27ef49f9796848e47b455428bb45aba4, type: 2}
+  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}
