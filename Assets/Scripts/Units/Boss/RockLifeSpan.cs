@@ -13,7 +13,7 @@ public class RockLifeSpan : MonoBehaviour
     public RockThrow RockThrow;
     public bool DoneRock;
 
-    private Boss _boss;
+    private BossLegacy _bossLegacy;
 
     [Header("Audio")] 
     public AudioObject audioData;
@@ -30,8 +30,8 @@ public class RockLifeSpan : MonoBehaviour
     void Start()
     {
         Self = GetComponent<Transform>();
-        if (!_boss)
-            _boss = FindObjectOfType<Boss>();
+        if (!_bossLegacy)
+            _bossLegacy = FindObjectOfType<BossLegacy>();
 
         _audio = gameObject.AddComponent<AudioSource>();
         
@@ -83,7 +83,7 @@ public class RockLifeSpan : MonoBehaviour
         {
             /*if(other.gameObject.TryGetComponent(out PlayerMovementController player))
                 player.TakeDamage(_boss.Stats.rockDamage);*/
-            var boss = _boss.gameObject.GetComponent<AttackingAnimEvent>();
+            var boss = _bossLegacy.gameObject.GetComponent<AttackingAnimEvent>();
             // boss.HandExplosion(this.transform);
             AudioManager.Instance.PlaySFX(SFXPrefab, transform.position, audioData.audioDict["RockHit"]);
             DoneRock = true;

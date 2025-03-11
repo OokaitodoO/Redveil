@@ -9,7 +9,7 @@ public class TriggerStartBossFight : MonoBehaviour
 {
     public GameObject Door;
 
-    private Boss _boss;
+    private BossLegacy _bossLegacy;
 
     public UnityEvent OnPlayerCollision;
 
@@ -32,15 +32,15 @@ public class TriggerStartBossFight : MonoBehaviour
 
     private void Start()
     {
-        if (!_boss)
+        if (!_bossLegacy)
         {
-            _boss = FindObjectOfType<Boss>();
+            _bossLegacy = FindObjectOfType<BossLegacy>();
         }
     }
 
     private void Update()
     {
-        if (_boss.IsAlive)
+        if (_bossLegacy.IsAlive)
         {
             if (!IsTimerStart)
             {

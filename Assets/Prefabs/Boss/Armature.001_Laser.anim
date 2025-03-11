@@ -56199,29 +56199,8 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 1.75
+  - time: 2.0666666
     functionName: LaserAnimready
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
-  - time: 2.6
-    functionName: SetPlayLoopAudioAnimEvent
-    data: Laser
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
-  - time: 6
-    functionName: SetStopLoopAudioAnimEvent
-    data: 
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
-  - time: 6.1833334
-    functionName: Bosscooldown
     data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0

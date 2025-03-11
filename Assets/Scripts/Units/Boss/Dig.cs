@@ -3,11 +3,13 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
+
 public class Dig : MonoBehaviour
 {
     // Start is called before the first frame update
     [SerializeField] private Animator Animator;
-    [SerializeField] private Boss boss;
+    [FormerlySerializedAs("boss")] [SerializeField] private BossLegacy bossLegacy;
     [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private Transform BossPos;
@@ -82,6 +84,6 @@ public class Dig : MonoBehaviour
         FinishDigOut = false;
         IsDig = false;
         timer = 0;
-        boss.Bosscooldown();
+        bossLegacy.Bosscooldown();
     }
 }
