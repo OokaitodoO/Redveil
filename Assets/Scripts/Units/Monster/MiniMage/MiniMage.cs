@@ -35,7 +35,7 @@ public class MiniMage : MonoBehaviour
         Attack = 1,
         Spawn = 2,
         Delay = 3,
-        Die = 5,
+        Die = 4,
     }
     void Start()
     {
@@ -47,8 +47,6 @@ public class MiniMage : MonoBehaviour
         Spawntimer.Register(FinishCooldownSpawn);
         Animator.GetComponent<Animator>();
     }
-
-    // Update is called once per frame
     void FixedUpdate()
     {
         RotateToPlayer();
