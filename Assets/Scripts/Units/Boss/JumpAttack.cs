@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class JumpAttack : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class JumpAttack : MonoBehaviour
     private bool GetPos = false;
     private bool inair;
     [SerializeField] private float JumpSpeed = 2f;
-    public Boss Boss;
+    [FormerlySerializedAs("Boss")] public BossLegacy bossLegacy;
     private bool Jumpanim;
     private Quaternion RotationTarget;
     // Start is called before the first frame update
@@ -33,7 +34,7 @@ public class JumpAttack : MonoBehaviour
                 {
                     LastPlayerPos = PlayerPos.position;
                     timer += Time.deltaTime;
-                    Boss.RotateToPlayer();
+                    bossLegacy.RotateToPlayer();
                 }
                 else if (timer >= 0.1f && !GetPos)
                 {
@@ -78,7 +79,7 @@ public class JumpAttack : MonoBehaviour
         timer = 0;
         GetPos = false;
         Jumpanim = false;
-        Boss.Bosscooldown();
+        bossLegacy.Bosscooldown();
     }
 
     public void JumpAtkAnim()

@@ -1,6 +1,7 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class CreateWave : MonoBehaviour
 {
@@ -13,7 +14,7 @@ public class CreateWave : MonoBehaviour
     private bool stop;
     private Vector3 scale;
     private float timer;
-    public Boss _boss;
+    [FormerlySerializedAs("_boss")] public BossLegacy bossLegacy;
     void Start()
     {
         scale = new Vector3(1f, 1f, 1f);
@@ -64,6 +65,6 @@ public class CreateWave : MonoBehaviour
         timer = 0;
         Wavecollision.transform.localScale = scale;
         Wavestate = false;
-        _boss.Bosscooldown();
+        bossLegacy.Bosscooldown();
     }
 }

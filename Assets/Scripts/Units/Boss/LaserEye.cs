@@ -1,10 +1,10 @@
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class LaserEye : MonoBehaviour
 {
-    // Start is called before the first frame update
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private Transform BossEye;
     [SerializeField] private Transform FirstPos; 
@@ -26,7 +26,7 @@ public class LaserEye : MonoBehaviour
         }
     }
     public bool AbleDamage { get; private set; }
-    public Boss boss;
+    public Boss Boss;
     void Awake()
     {
         ResetlaserPos = new Vector3(0, 0, 0);
@@ -36,10 +36,10 @@ public class LaserEye : MonoBehaviour
         GetPos = false;
         PlayerPos = GameObject.FindWithTag("Player").transform;
     }
-
-    // Update is called once per frame
+    
     void FixedUpdate()
     {
+        Boss.RotateToPlayer();
         if (LaserState && LaserAnimReady)
         {
             if (timer < 0.5f && !GetPos)
@@ -56,7 +56,6 @@ public class LaserEye : MonoBehaviour
             {
                 AbleDamage = true;
                 timer += Time.deltaTime;
-                boss.RotateToPlayer();
                 laser.SetPosition(0,BossEye.position);
                 laser.SetPosition(1,FirstPos.position);
                 FirstPos.localPosition += new Vector3(0,0,2);

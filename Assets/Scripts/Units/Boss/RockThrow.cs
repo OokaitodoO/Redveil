@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 public class RockThrow : MonoBehaviour
 {
@@ -63,6 +64,5 @@ public class RockThrow : MonoBehaviour
             Rock[i].transform.position = RockPos[i].transform.position;
         } 
         Create = false;
-        boss.Bosscooldown();
     }
 }

@@ -7,6 +7,8 @@ public class DestroyUnitTester : MonoBehaviour
 
     private GameplayManager _gameplayManager;
 
+    private bool Die;
+
     private void Start()
     {
         _gameplayManager = GameObject.Find("GameplayManager").GetComponent<GameplayManager>();
@@ -17,8 +19,16 @@ public class DestroyUnitTester : MonoBehaviour
     {
         if (Controller.GetCurrentHealth() <= 0)
         {
-            _gameplayManager.DecreaseMonsterRemaining(1);
-            Destroy(gameObject);
+            if (Die)
+            {
+                _gameplayManager.DecreaseMonsterRemaining(1);
+                Destroy(gameObject);
+            }
         }
+    }
+
+    public void AnimationEnd()
+    {
+        Die = true;
     }
 }

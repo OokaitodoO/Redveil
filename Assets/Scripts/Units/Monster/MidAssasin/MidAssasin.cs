@@ -11,6 +11,7 @@ public class MidAssasin : MonoBehaviour
     [SerializeField] private Vector3 DashZone = new Vector3(0,0,0);
     [SerializeField] private int MonsterSpeed = 3;
     public LayerMask playerLayer;
+    public MonsterHealthController Controller;
     [SerializeField] private Animator Animator;
     [Header("Dash")]
     [SerializeField] private float DashSpeed;
@@ -23,6 +24,10 @@ public class MidAssasin : MonoBehaviour
     private bool DashChange;
     private float DashTime;
     private int RandomDashandAtk;
+    [Header("FlockingAI")]
+    public FlockingAI flocking;
+    [Header("State")]
+    public MonsterState monsterState;
     [Header("Particle")] 
     [SerializeField] private GameObject ParticleSystem;
     [Header("Sound")]
@@ -34,6 +39,9 @@ public class MidAssasin : MonoBehaviour
     //rotate
     private float rotatespd = 200f;
     private Quaternion RotationTarget;
+    
+    //Die
+    private bool Died;
 
 
     public enum MonsterState
@@ -43,9 +51,8 @@ public class MidAssasin : MonoBehaviour
         Attack = 2,
         Delay = 3,
         Dash = 4,
+        Die = 5,
     }
-    [Header("State")]
-    public MonsterState monsterState;
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
@@ -64,12 +71,24 @@ public class MidAssasin : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        navMeshAgent.destination = PlayerPos.position;
+        if (monsterState == MonsterState.Chasing)
+        {
+            navMeshAgent.destination = PlayerPos.position + flocking.GetFlockingForce();
+        }
+        else
+        {
+            flocking.ApplyMovement(flocking.GetFlockingForce());
+        }
         Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, SeeZone, Quaternion.identity ,playerLayer);
         Collider[] DashBox = Physics.OverlapBox(SeeAreaPos.position, DashZone, Quaternion.identity ,playerLayer);
         Dashtimer.UpdateTimer(Time.deltaTime);
         Delaytimer.UpdateTimer(Time.deltaTime);
         DashCooldowntimer.UpdateTimer(Time.deltaTime);
+        if (Controller.GetCurrentHealth() <= 0 && !Died)
+        {
+            Transition(MonsterState.Die);
+            Died = true;
+        }
         switch (monsterState)
         {
             case MonsterState.Idle:
@@ -86,6 +105,9 @@ public class MidAssasin : MonoBehaviour
                 break;
             case MonsterState.Dash:
                 Dash();
+                break;
+            case MonsterState.Die:
+                Die();
                 break;
         }
     }
@@ -165,6 +187,10 @@ public class MidAssasin : MonoBehaviour
             dashDirection = (PlayerPos.position - transform.position).normalized;
         }
     }
+    public void Die()
+    {
+        SetSpeed();
+    }
     public void Transition(MonsterState NewState)
     {
         switch (NewState)
@@ -193,6 +219,9 @@ public class MidAssasin : MonoBehaviour
                     DashChange = false;
                     ParticleSystem.SetActive(false);
                 }
+                break;
+            case MonsterState.Die:
+                Animator.SetTrigger("Die");
                 break;
         }
         monsterState = NewState;
@@ -236,6 +265,10 @@ public class MidAssasin : MonoBehaviour
             MonsterSpeed = 0;
         }
         else if (monsterState == MonsterState.Dash)
+        {
+            MonsterSpeed = 0;
+        }
+        else if (monsterState == MonsterState.Die)
         {
             MonsterSpeed = 0;
         }

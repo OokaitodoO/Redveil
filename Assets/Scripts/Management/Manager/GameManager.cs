@@ -135,8 +135,8 @@ public class GameManager : Singleton<GameManager>
         var navMesh = GameObject.FindWithTag("BossNavMesh");
         navMesh.SetActive(false);
 
-        var boss = FindObjectOfType<Boss>().gameObject;
-        boss.GetComponent<Boss>().enabled = false;
+        var boss = FindObjectOfType<BossLegacy>().gameObject;
+        boss.GetComponent<BossLegacy>().enabled = false;
 
     }
 

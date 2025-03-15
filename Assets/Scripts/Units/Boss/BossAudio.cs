@@ -15,7 +15,7 @@ public class BossAudio : MonoBehaviour
 
     private List<AudioClip> _walkSfx = new List<AudioClip>();
     
-    private Boss _boss;
+    private BossLegacy _bossLegacy;
     private Animator _animator;
 
     private void OnEnable()
@@ -33,9 +33,9 @@ public class BossAudio : MonoBehaviour
     {
         AudioData.InitAudioDict();
 
-        if (!_boss)
+        if (!_bossLegacy)
             if(gameObject.CompareTag("Boss"))
-                _boss = GetComponent<Boss>();
+                _bossLegacy = GetComponent<BossLegacy>();
         if (!source)
             source = gameObject.AddComponent<AudioSource>();
         if (!_animator)
@@ -53,7 +53,7 @@ public class BossAudio : MonoBehaviour
     {
         // if(isSoundPlaying) return;
 
-        if (_boss.IsAlive)
+        if (_bossLegacy.IsAlive)
         {
             // if (_animator.GetFloat("Phase1") == 4)
             // {

@@ -41,7 +41,7 @@ public class Reset : MonoBehaviour
 
     private void ResetBoss()
     {
-        Boss boss = GetComponent<Boss>();
-        boss.Reset();
+        BossLegacy bossLegacy = GetComponent<BossLegacy>();
+        bossLegacy.Reset();
     }
 }

@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 public class BossPart : MonoBehaviour, IApplyDamage, IReset
 {
-    public Boss Boss { get; private set; }
+    public BossLegacy BossLegacy { get; private set; }
 
     public enum PartState
     {
@@ -42,7 +42,7 @@ public class BossPart : MonoBehaviour, IApplyDamage, IReset
         CurrentHP = MAXHEALTH;
         _state = PartState.Normal;
 
-        Boss = (Boss)FindObjectOfType(typeof(Boss));
+        BossLegacy = (BossLegacy)FindObjectOfType(typeof(BossLegacy));
         
         //Store origin parts
         for (int i=0; i<partRenderers.Length; i++)
@@ -101,18 +101,18 @@ public class BossPart : MonoBehaviour, IApplyDamage, IReset
             {
                 case PartState.Broken:
                     //Crit damage sent damage to main boss's hp
-                    Boss.TakeDamage(damage * CriticalScale);
+                    BossLegacy.TakeDamage(damage * CriticalScale);
                     break;
                 case PartState.Normal:
                     //normal damage sent damage to main boss's hp
                     CurrentHP -= damage;
-                    Boss.TakeDamage(damage);
+                    BossLegacy.TakeDamage(damage);
                     break;
             }    
         }
         else
         {
-            Boss.TakeDamage(damage);
+            BossLegacy.TakeDamage(damage);
         }
         
     }
