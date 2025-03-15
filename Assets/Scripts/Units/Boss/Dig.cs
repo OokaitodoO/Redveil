@@ -7,10 +7,7 @@ using UnityEngine.Serialization;
 
 public class Dig : MonoBehaviour
 {
-    // Start is called before the first frame update
     [SerializeField] private Animator Animator;
-    [FormerlySerializedAs("boss")] [SerializeField] private BossLegacy bossLegacy;
-    [SerializeField] private NavMeshAgent navMeshAgent;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private Transform BossPos;
     [SerializeField] private MeshRenderer Wavemesh;
@@ -24,38 +21,12 @@ public class Dig : MonoBehaviour
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
     }
-
-    // Update is called once per frame
+    
     void Update()
     {
         if (DigState)
         {
             Wavemesh.enabled = false;
-            if (!IsDig)
-            {
-                Animator.SetInteger("Dig", 1);
-            }
-            else if (IsDig)
-            {
-                if (timer < 2)
-                {
-                    Animator.SetInteger("Dig", 0);
-                    BossPos.position = Vector3.Lerp(BossPos.position,PlayerPos.position,timer);
-                    FinishDigIn = false;
-                    timer += Time.deltaTime;
-                }
-                else if (timer >= 2)
-                {
-                    Animator.SetInteger("Dig", 2);
-                    if (FinishDigOut)
-                    {
-                        foreach (var mesh in Mesh)
-                        {
-                            mesh.enabled = true;
-                        }
-                    }
-                }
-            }
             if (FinishDigIn)
             {
                 foreach (var mesh in Mesh)
@@ -63,6 +34,29 @@ public class Dig : MonoBehaviour
                     mesh.enabled = false;
                 }
                 IsDig = true;
+            }
+            if (IsDig)
+            {
+                if (timer < 2)
+                {
+                    BossPos.position = Vector3.Lerp(BossPos.position,PlayerPos.position,timer);
+                    FinishDigIn = false;
+                    timer += Time.deltaTime;
+                }
+                else if (timer >= 2)
+                {
+                    if (!FinishDigOut)
+                    {
+                        Animator.SetTrigger("DigOut");
+                    }
+                    else if (FinishDigOut)
+                    {
+                        foreach (var mesh in Mesh)
+                        {
+                            mesh.enabled = true;
+                        }
+                    }
+                }
             }
         }
     }
@@ -84,6 +78,6 @@ public class Dig : MonoBehaviour
         FinishDigOut = false;
         IsDig = false;
         timer = 0;
-        bossLegacy.Bosscooldown();
+        DigState = false;
     }
 }

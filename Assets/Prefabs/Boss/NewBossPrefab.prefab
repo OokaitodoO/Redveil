@@ -4091,6 +4091,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 7718896139384859010}
+  - {fileID: 1069877899147291285}
   m_Father: {fileID: 4948102130082014790}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &5825651221817389149
@@ -5088,7 +5089,6 @@ Transform:
   - {fileID: 764397851738247298}
   - {fileID: 7460920155637550826}
   - {fileID: 6144658950119969246}
-  - {fileID: 1069877899147291285}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!195 &3836553671432670224
@@ -5157,9 +5157,15 @@ MonoBehaviour:
   CubeHalf: {x: 3, y: 3, z: 3}
   bossspeed: 6
   rotatespd: 200
-  Lasereye: {fileID: 708293492310083603}
-  Rockthrow: {fileID: 5837412720860516427}
   _bossState: 0
+  _Lasereye: {fileID: 708293492310083603}
+  _Rockthrow: {fileID: 5837412720860516427}
+  _Jumpattack: {fileID: 4119344590311051442}
+  _Dig: {fileID: 2347447368843656224}
+  _Wave: {fileID: 4272903213781442126}
+  LightningParticle: {fileID: 6627745831912922905}
+  DigingParticle: {fileID: 3991060752439220481}
+  DebugSkill: 0
 --- !u!114 &708293492310083603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5210,18 +5216,18 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6931974909807601915}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: aa3c0c9880033e843b6e4b1b9b98a019, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Jumpattack: 0
+  JumpState: 0
   PlayerPos: {fileID: 0}
   BossPos: {fileID: 4948102130082014790}
   timer: 0
   JumpTimer: 0
   JumpSpeed: 2
-  bossLegacy: {fileID: 0}
+  Boss: {fileID: 2263055058445267279}
 --- !u!114 &2347447368843656224
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5229,14 +5235,12 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6931974909807601915}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 3e2fb5615815c444fb9a9d5c5564a278, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   Animator: {fileID: 2793460738612451701}
-  bossLegacy: {fileID: 0}
-  navMeshAgent: {fileID: 3836553671432670224}
   PlayerPos: {fileID: 0}
   BossPos: {fileID: 4948102130082014790}
   Wavemesh: {fileID: 1511993156838165611}
@@ -5264,14 +5268,13 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 6931974909807601915}
-  m_Enabled: 0
+  m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 27e228285e5b24549acc04a7bfe3f8df, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  Wavestate: 0
+  WaveState: 0
   Wavecollision: {fileID: 300054127955199584}
-  bossLegacy: {fileID: 0}
 --- !u!1 &6951697187879052504
 GameObject:
   m_ObjectHideFlags: 0
@@ -6133,8 +6136,28 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 4948102130082014790}
+    m_TransformParent: {fileID: 6144658950119969246}
     m_Modifications:
+    - target: {fileID: 896566722938232966, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 896566722938232966, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 896566722938232966, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 896566722938232966, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 896566722938232966, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.separateAxes
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 896566722938232966, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
       value: 0.1110714
@@ -6148,6 +6171,38 @@ PrefabInstance:
       value: 0.381132
       objectReference: {fileID: 0}
     - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: lengthInSec
+      value: 4
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.curve.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: VelocityModule.inWorldSpace
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: InitialModule.startLifetime.scalar
+      value: 3
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
       value: 0.09579917
       objectReference: {fileID: 0}
@@ -6158,6 +6213,30 @@ PrefabInstance:
     - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: InitialModule.startColor.maxColor.r
       value: 0.4415095
+      objectReference: {fileID: 0}
+    - target: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: VelocityModule.speedModifier.scalar
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3220440682565326708, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3220440682565326708, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3220440682565326708, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3220440682565326708, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3220440682565326708, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.curve.scalar
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3220440682565326708, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: InitialModule.startColor.maxColor.b
@@ -6189,18 +6268,38 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3220440682565326710, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: m_BoundingSphereOverride.w
-      value: 0
+      value: 1.0947093e+27
       objectReference: {fileID: 0}
     - target: {fileID: 3220440682565326710, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: m_BoundingSphereOverride.x
-      value: 9.1837e-41
+      value: 7.931612e+34
       objectReference: {fileID: 0}
     - target: {fileID: 3220440682565326710, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: m_BoundingSphereOverride.y
-      value: 3.59e-43
+      value: 2.8957547e+32
       objectReference: {fileID: 0}
     - target: {fileID: 3220440682565326710, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: m_BoundingSphereOverride.z
+      value: 5.1472667e+22
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346728810411978980, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: looping
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346728810411978980, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346728810411978980, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346728810411978980, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3346728810411978980, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.curve.scalar
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 3377181292992421420, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
@@ -6209,7 +6308,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3377181292992421420, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3423388300971593625, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: m_LocalScale.x
@@ -6265,6 +6364,22 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 3423388300971593625, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
       propertyPath: m_ConstrainProportionsScale
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4599520164192103926, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: playOnAwake
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 4599520164192103926, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: moveWithTransform
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4599520164192103926, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.enabled
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 4599520164192103926, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+      propertyPath: RotationModule.curve.scalar
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4599520164192103926, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
@@ -6437,6 +6552,11 @@ MonoBehaviour:
 --- !u!4 &1069877899147291285 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 3423388300971593625, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
+  m_PrefabInstance: {fileID: 2403420003791856908}
+  m_PrefabAsset: {fileID: 0}
+--- !u!198 &3991060752439220481 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1601506141239540749, guid: 48c5715f9603c3842a353516a8baefbb, type: 3}
   m_PrefabInstance: {fileID: 2403420003791856908}
   m_PrefabAsset: {fileID: 0}
 --- !u!1001 &4155450279596513909
@@ -6614,6 +6734,11 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+--- !u!198 &6627745831912922905 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 1281885902974124908, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+  m_PrefabInstance: {fileID: 5345869342475312245}
+  m_PrefabAsset: {fileID: 0}
 --- !u!4 &7718896139384859010 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 2391218934109926903, guid: a2705400de34c89459ef7aec18a419c5, type: 3}

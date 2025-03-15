@@ -3,10 +3,9 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class CreateWave : MonoBehaviour
+public class Wave : MonoBehaviour
 {
-    // Start is called before the first frame update
-    public bool Wavestate;
+    public bool WaveState;
     private bool WaveanimReady;
     private bool minusScale;
     private bool stayScale;
@@ -14,35 +13,27 @@ public class CreateWave : MonoBehaviour
     private bool stop;
     private Vector3 scale;
     private float timer;
-    [FormerlySerializedAs("_boss")] public BossLegacy bossLegacy;
     void Start()
     {
         scale = new Vector3(1f, 1f, 1f);
     }
-
-    // Update is called once per frame
     void Update()
     {
-        if (Wavestate && WaveanimReady)
+        if (WaveState && WaveanimReady)
         {
-            if (!stop)
+            timer += Time.deltaTime;
+            if (timer <= 0.7f)
             {
-                timer += Time.deltaTime;
-                if (timer <= 0.7f)
-                {
-                    Wavecollision.transform.localScale += scale;
-                }
-                else if(stayScale)
-                {
-                    Wavecollision.transform.localScale = scale;
-                    minusScale = false;
-                }
-                else if (minusScale)
-                {
-                    Wavecollision.transform.localScale -= scale;
-                }
+                Wavecollision.transform.localScale += scale;
             }
-            
+            else if (stayScale)
+            {
+                Wavecollision.transform.localScale = scale;
+            }
+            else if (minusScale)
+            {
+                Wavecollision.transform.localScale -= scale;
+            }
         }
     }
 
@@ -57,6 +48,7 @@ public class CreateWave : MonoBehaviour
     public void StayScale()
     {
         stayScale = true;
+        minusScale = false;
     }
     public void resetstate()
     {
@@ -64,7 +56,6 @@ public class CreateWave : MonoBehaviour
         stayScale = false;
         timer = 0;
         Wavecollision.transform.localScale = scale;
-        Wavestate = false;
-        bossLegacy.Bosscooldown();
+        WaveState = false;
     }
 }

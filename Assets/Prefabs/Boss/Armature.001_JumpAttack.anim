@@ -95817,9 +95817,9 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
-  - time: 0
-    functionName: PlayAudioOneTimeAnimEvent
-    data: Scream3
+  - time: 2.3
+    functionName: StartParticle
+    data: 
     objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
@@ -95831,17 +95831,10 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
-  - time: 3.6666667
-    functionName: NormalAttackAnimEvent
-    data: NorATK3
-    objectReferenceParameter: {fileID: 0}
-    floatParameter: 0
-    intParameter: 0
-    messageOptions: 0
-  - time: 3.75
-    functionName: BossJumpATK
+  - time: 5.4333334
+    functionName: StopParticle
     data: 
     objectReferenceParameter: {fileID: 0}
-    floatParameter: 8
+    floatParameter: 0
     intParameter: 0
     messageOptions: 0

@@ -5,7 +5,7 @@ using UnityEngine.Serialization;
 
 public class JumpAttack : MonoBehaviour
 {
-    public bool Jumpattack = false;
+    public bool JumpState = false;
     [SerializeField] private Transform PlayerPos;
     [SerializeField] private Transform BossPos;
     private Vector3 LastPlayerPos;
@@ -14,27 +14,25 @@ public class JumpAttack : MonoBehaviour
     private bool GetPos = false;
     private bool inair;
     [SerializeField] private float JumpSpeed = 2f;
-    [FormerlySerializedAs("Boss")] public BossLegacy bossLegacy;
+    public Boss Boss;
     private bool Jumpanim;
     private Quaternion RotationTarget;
-    // Start is called before the first frame update
     void Start()
     {
         timer = 0;
         PlayerPos = GameObject.FindWithTag("Player").transform;
     }
-
-    // Update is called once per frame
+    
     void Update()
     {
-        if (Jumpattack)
+        if (JumpState)
         {
                 //Get player pos
                 if (timer < 0.1f && !GetPos && Jumpanim)
                 {
                     LastPlayerPos = PlayerPos.position;
                     timer += Time.deltaTime;
-                    bossLegacy.RotateToPlayer();
+                    Boss.RotateToPlayer();
                 }
                 else if (timer >= 0.1f && !GetPos)
                 {
@@ -74,12 +72,11 @@ public class JumpAttack : MonoBehaviour
 
     public void ResetJumpattack()
     {
-        Jumpattack = false;
+        JumpState = false;
         JumpTimer = 0;
         timer = 0;
         GetPos = false;
         Jumpanim = false;
-        bossLegacy.Bosscooldown();
     }
 
     public void JumpAtkAnim()

@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 using UnityEngine.UI;
 using Object = UnityEngine.Object;
 using Random = UnityEngine.Random;
@@ -52,8 +53,8 @@ public class BossLegacy : MonsterStats
     private bool RandomNormalAtk = false;
     private float randomValueNA;
     private bool Phase2active;
-    [Header("CreateWave")] 
-    public CreateWave _CreateWave;
+    [FormerlySerializedAs("_CreateWave")] [Header("CreateWave")] 
+    public Wave wave;
     [Header("Rotation")]
     public float rotatespd = 200f;
     private Quaternion RotationTarget;
@@ -306,7 +307,7 @@ public class BossLegacy : MonsterStats
         navMeshAgent.speed = 0;
         Animator.SetBool("ActionActive",true);
         Animator.SetFloat("Action",3);
-        _JumpAttack.Jumpattack = true;
+        _JumpAttack.JumpState = true;
         if (!PlayParticle)
         {
             ParticleSystem.Play();
@@ -324,7 +325,7 @@ public class BossLegacy : MonsterStats
         Animator.SetBool("ActionActive",true);
         Animator.SetFloat("Action",6);
         navMeshAgent.speed = 0;
-        _CreateWave.Wavestate = true;
+        wave.WaveState = true;
     }
     
     private IEnumerator DelayAtk(Collider[]player)

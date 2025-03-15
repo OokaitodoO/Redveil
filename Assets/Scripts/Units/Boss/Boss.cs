@@ -2,6 +2,7 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
+using UnityEngine.Serialization;
 using Random = UnityEngine.Random;
 
 public class Boss : MonoBehaviour
@@ -15,24 +16,37 @@ public class Boss : MonoBehaviour
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     private Transform playerlastpos;
     public int bossspeed = 6;
-    [Header("Rotation")]
     public float rotatespd = 200f;
     private Quaternion RotationTarget;
     //NormalAtk
     private bool FinishNormal;
+    private int RandomNormalAnim;
+    private int NormalAnimCount = 4;
     //delay
     private TimerSO Delaytimer;
     private bool FinishDelay;
-    [Header("LaserEye")] 
-    public LaserEye Lasereye;
-    [Header("RockThrow")] 
-    public RockThrow Rockthrow;
     [Header("State")]
     public BossState _bossState;
+    [Header("LaserEye")] 
+    public LaserEye _Lasereye;
+    [Header("RockThrow")] 
+    public RockThrow _Rockthrow;
+    [Header("JumpAttack")] 
+    public JumpAttack _Jumpattack;
+    [Header("Dig")] 
+    public Dig _Dig;
+    [Header("Wave")] 
+    public Wave _Wave;
+    [Header("Particle")] 
+    [SerializeField] private ParticleSystem LightningParticle;
+    [SerializeField] private ParticleSystem DigingParticle;
     //Skill
+    [Header("Debug State Select")] 
+    [Tooltip("LaserEye = 1 , RockThrow = 2 , JumpAttack = 3 , Dig = 4 , Wave = 5 ")]
+    [SerializeField] private int DebugSkill = 0;
     private bool SkillEnable;
     private int bossRandomskill;
-    private int bossskill = 3;
+    private int bossskill = 6;
     private int SkillCount;
     
     public enum BossState
@@ -41,11 +55,11 @@ public class Boss : MonoBehaviour
         Chasing = 1,
         NormalAtk = 2,
         LaserEye = 3,
-        Delay = 4,
-        RockThrow = 5,
-        JumpAttack = 6,
-        Dig = 7,
-        CreateWave = 8,
+        RockThrow = 4,
+        JumpAttack = 5,
+        Dig = 6,
+        Wave = 7,
+        Delay = 8,
         Random = 9,
     }
 
@@ -87,8 +101,8 @@ public class Boss : MonoBehaviour
             case BossState.Dig:
                 Dig();
                 break;
-            case BossState.CreateWave:
-                CreateWave();
+            case BossState.Wave:
+                Wave();
                 break;
             case BossState.Delay:
                 Delay();
@@ -132,7 +146,8 @@ public class Boss : MonoBehaviour
 
     public void LaserEye()
     {
-        if (!Lasereye.LaserState)
+        SetSpeed();
+        if (!_Lasereye.LaserState)
         {
             Transition(BossState.Delay);
         }
@@ -140,7 +155,8 @@ public class Boss : MonoBehaviour
 
     public void RockThrow()
     {
-        if (!Rockthrow.RockThrowState)
+        SetSpeed();
+        if (!_Rockthrow.RockThrowState)
         {
             Transition(BossState.Delay);
         }
@@ -148,17 +164,29 @@ public class Boss : MonoBehaviour
 
     public void JumpAttack()
     {
-        
+        SetSpeed();
+        if (!_Jumpattack.JumpState)
+        {
+            Transition(BossState.Delay);
+        }
     }
 
     public void Dig()
     {
-        
+        SetSpeed();
+        if (!_Dig.DigState)
+        {
+            Transition(BossState.Delay);
+        }
     }
 
-    public void CreateWave()
+    public void Wave()
     {
-        
+        SetSpeed();
+        if (!_Wave.WaveState)
+        {
+            Transition(BossState.Delay);
+        }
     }
 
     public void Delay()
@@ -167,6 +195,7 @@ public class Boss : MonoBehaviour
         if (FinishDelay)
         {
             Transition(BossState.Chasing);
+            FinishNormal = false;
             FinishDelay = false;
         }
     }
@@ -181,6 +210,18 @@ public class Boss : MonoBehaviour
         {
             Transition(BossState.RockThrow);
         }
+        else if (bossRandomskill == 3)
+        {
+            Transition(BossState.JumpAttack);
+        }
+        else if (bossRandomskill == 4)
+        {
+            Transition(BossState.Dig);
+        }
+        else if (bossRandomskill == 5)
+        {
+            Transition(BossState.Wave);
+        }
     }
     
     public void Transition(BossState NewState)
@@ -188,23 +229,54 @@ public class Boss : MonoBehaviour
         switch (NewState)
         {
             case BossState.NormalAtk:
-                Animator.SetTrigger("NormalAtk");
+                RandomNormalAnim = Random.Range(1, NormalAnimCount);
+                if (RandomNormalAnim == 1)
+                {
+                    Animator.SetTrigger("NormalAtk");
+                }
+                else if (RandomNormalAnim == 2)
+                {
+                    Animator.SetTrigger("Spin");
+                }
+                else if (RandomNormalAnim == 3)
+                {
+                    Animator.SetTrigger("Sweep");
+                }
                 Animator.SetBool("Chasing",false);
                 SkillEnable = true;
                 break;
             case BossState.LaserEye:
-                Lasereye.LaserState = true;
+                _Lasereye.LaserState = true;
                 Animator.SetTrigger("LaserEye");
                 break;
             case BossState.RockThrow:
-                Rockthrow.RockThrowState = true;
+                _Rockthrow.RockThrowState = true;
                 Animator.SetTrigger("RockThrow");
+                break;
+            case BossState.JumpAttack:
+                _Jumpattack.JumpState = true;
+                Animator.SetTrigger("JumpAttack");
+                break;
+            case BossState.Dig:
+                _Dig.DigState = true;
+                Animator.SetTrigger("Dig");
+                break;
+            case BossState.Wave:
+                _Wave.WaveState = true;
+                Animator.SetTrigger("Wave");
                 break;
             case BossState.Delay:
                 Delaytimer.StartTime();
                 break;
             case BossState.Random:
-                bossRandomskill = Random.Range(2, bossskill);
+                if (DebugSkill == 0)
+                {
+                    bossRandomskill = Random.Range(1, bossskill);
+                }
+                else if (DebugSkill != 0)
+                {
+                    bossRandomskill = DebugSkill;
+                }
                 SkillCount++;
                 Animator.SetBool("Chasing",false);
                 break;
@@ -217,21 +289,38 @@ public class Boss : MonoBehaviour
     public void SetSpeed()
     {
         navMeshAgent.speed = bossspeed;
-        if (_bossState == BossState.Chasing)
+        switch (_bossState)
         {
-            bossspeed = 3;
-        }
-        else if (_bossState == BossState.Idle)
-        {
-            bossspeed = 0;
-        }
-        else if (_bossState == BossState.NormalAtk)
-        {
-            bossspeed = 0;
-        }
-        else if (_bossState == BossState.Delay)
-        {
-            bossspeed = 0;
+            case BossState.Idle:
+                bossspeed = 0;
+                break;
+            case BossState.Chasing:
+                bossspeed = 3;
+                break;
+            case BossState.NormalAtk:
+                bossspeed = 0;
+                break;
+            case BossState.LaserEye:
+                bossspeed = 0;
+                break;
+            case BossState.RockThrow:
+                bossspeed = 0;
+                break;
+            case BossState.JumpAttack:
+                bossspeed = 0;
+                break;
+            case BossState.Dig:
+                bossspeed = 0;
+                break;
+            case BossState.Wave:
+                bossspeed = 0;
+                break;
+            case BossState.Delay:
+                bossspeed = 0;
+                break;
+            case BossState.Random:
+                bossspeed = 0;
+                break;
         }
     }
 
@@ -245,6 +334,63 @@ public class Boss : MonoBehaviour
         FinishDelay = true;
     }
 
+    public void StartParticle()
+    {
+        switch (_bossState)
+        {
+            case BossState.Idle:
+                break;
+            case BossState.Chasing:
+                break;
+            case BossState.NormalAtk:
+                break;
+            case BossState.LaserEye:
+                break;
+            case BossState.RockThrow:
+                break;
+            case BossState.JumpAttack:
+                LightningParticle.Play();
+                break;
+            case BossState.Dig:
+                DigingParticle.Play();
+                break;
+            case BossState.Wave:
+                break;
+            case BossState.Delay:
+                break;
+            case BossState.Random:
+                break;
+        }
+    }
+
+    public void StopParticle()
+    {
+        switch (_bossState)
+        {
+            case BossState.Idle:
+                break;
+            case BossState.Chasing:
+                break;
+            case BossState.NormalAtk:
+                break;
+            case BossState.LaserEye:
+                break;
+            case BossState.RockThrow:
+                break;
+            case BossState.JumpAttack:
+                LightningParticle.Stop();
+                break;
+            case BossState.Dig:
+                DigingParticle.Stop();
+                break;
+            case BossState.Wave:
+                break;
+            case BossState.Delay:
+                break;
+            case BossState.Random:
+                break;
+        }
+    }
     public void RotateToPlayer()
     {
         RotationTarget = Quaternion.LookRotation(playerpos.position - transform.position);
