@@ -37,6 +37,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     [FormerlySerializedAs("weaponParticle")]
     [Header("Particle")] 
     [SerializeField] private List<ParticleSystem> weaponParticles;
+    [SerializeField] private ParticleSystem hitParticle;
 
 
     public enum WeaponType
@@ -219,6 +220,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     /// </summary>
     private void WhenHitMonster()
     {
+        hitParticle.Play();
         _vibrator.Vibrate();
         switch (_currentWeapon)
         {

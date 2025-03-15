@@ -16,18 +16,24 @@ public class MonsterExplosionController : MonoBehaviour
             var player = other.gameObject;
             //Get player damage able to take damage
             var playerDamageable = player.GetComponent<PlayerHealthController>();
-            playerDamageable.TakeDamage(model.GetDamage());
-            playerDamageable.TriggerKnocking();
-            if (playerDamageable.GetCanDamage())
+            if (playerDamageable.isActiveAndEnabled)
             {
-                //Get player Rigidbody 
-                var playerRb = player.GetComponent<Rigidbody>();
-                playerRb.linearVelocity = Vector3.zero;
-                //Find direction to push player back from center of wave attack
-                var direction = player.transform.position - transform.position;
-                //Add force to push player
-                playerRb.AddForce(direction * impulseForce, ForceMode.Impulse);
+                if (playerDamageable.GetCanDamage())
+                {
+                    //Damage player
+                    playerDamageable.TakeDamage(model.GetDamage());
+                    //Knock back player
+                    playerDamageable.TriggerKnocking();
+                    //Get player Rigidbody 
+                    var playerRb = player.GetComponent<Rigidbody>();
+                    playerRb.linearVelocity = Vector3.zero;
+                    //Find direction to push player back from center of wave attack
+                    var direction = player.transform.position - transform.position;
+                    //Add force to push player
+                    playerRb.AddForce(direction * impulseForce, ForceMode.Impulse);
+                }
             }
+            
         }
     }
 }
