@@ -2001,19 +2001,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4816370237513589529, guid: 85c1158608a782a45a8ca3092d193322, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4816370237513589529, guid: 85c1158608a782a45a8ca3092d193322, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4876890730859866507, guid: 85c1158608a782a45a8ca3092d193322, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 4876890730859866507, guid: 85c1158608a782a45a8ca3092d193322, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -19.51675
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5202285176730736726, guid: 85c1158608a782a45a8ca3092d193322, type: 3}
       propertyPath: m_Pivot.x
@@ -7681,6 +7681,10 @@ PrefabInstance:
       propertyPath: ammoText
       value: 
       objectReference: {fileID: 346937023}
+    - target: {fileID: 8895722898011150576, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
+      propertyPath: InitialModule.maxNumParticles
+      value: 15
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
