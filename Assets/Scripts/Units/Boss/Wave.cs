@@ -10,7 +10,6 @@ public class Wave : MonoBehaviour
     private bool minusScale;
     private bool stayScale;
     [SerializeField] private GameObject Wavecollision;
-    private bool stop;
     private Vector3 scale;
     private float timer;
     void Start()
