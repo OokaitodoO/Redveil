@@ -36,6 +36,10 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
     public float jumpStaminaUsed = 10f;
     public float rollingStaminaUsed = 20f;
 
+    [Header("Audio")] 
+    [SerializeField] private AudioObject audioDatabase;
+    private AudioController _audioController;
+
 
     private void Start()
     {
@@ -50,6 +54,8 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
         movementModel.ChangeSpeed(movementModel.walkingSpeed);
         
         input.EnableInput();
+
+        _audioController = new AudioController(audioDatabase);
         
         ResetPowerUp();
     }
@@ -139,7 +145,14 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
                     }
                 }
                 //Update animator blend character move speed
-                _animator.SetFloat("Y", _rb.linearVelocity.magnitude);
+                if (_rb.linearVelocity.magnitude < 0.1f)
+                {
+                    _animator.SetFloat("Y", 0);
+                }
+                else
+                {
+                    _animator.SetFloat("Y", _rb.linearVelocity.magnitude);
+                }
                 _animator.SetFloat("X", rawInput.x);
             }
         }
@@ -209,5 +222,10 @@ public class PlayerMovementController : MonoBehaviour, IResetPowerUp
     public void SetCanMove(bool value)
     {
         _canMove = value;
+    }
+
+    public void PlayWalkingSound()
+    {
+        _audioController.Play3DSound(_audioController.RandomAudio(audioDatabase), transform.position, 0, true);
     }
 }

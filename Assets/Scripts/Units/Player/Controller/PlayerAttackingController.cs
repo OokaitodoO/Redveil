@@ -1,8 +1,11 @@
 using System;
 using System.Collections;
 using System.Collections.Generic;
+using TMPro;
 using UnityEngine;
 using UnityEngine.Animations.Rigging;
+using UnityEngine.Audio;
+using UnityEngine.Events;
 using UnityEngine.Serialization;
 
 public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
@@ -39,7 +42,11 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     [SerializeField] private List<ParticleSystem> weaponParticles;
     [SerializeField] private ParticleSystem hitParticle;
 
-
+    [Header("Audio")] 
+    [SerializeField] private AudioObject audioDatabase;
+    [SerializeField] private AudioObject audioHitMonster;
+    private AudioController _audioController;
+    
     public enum WeaponType
     {
         Sword,
@@ -75,6 +82,8 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         _gunController = GetComponent<PlayerGunController>();
 
         _vibrator = new VibrateController(0.1f, 1f, 0.2f);
+
+        _audioController = new AudioController(audioDatabase);
         
         ResetPowerUp();
     }
@@ -191,6 +200,24 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     {
         if (_animator.GetCurrentAnimatorStateInfo(0).normalizedTime >= timeToDamage)
         {
+            //Play audio
+            switch (_currentWeapon)
+            {
+                case WeaponType.Axe:
+                    if (_comboCounter == 0)
+                        _audioController.Play3DSound(audioDatabase.audioDict["axe1"], transform.position, 2.4f);
+                    else if(_comboCounter == 1)
+                        _audioController.Play3DSound(audioDatabase.audioDict["axe2"], transform.position, 2.4f);
+                    break;
+                case WeaponType.Sword:
+                    if (_comboCounter == 0)
+                        _audioController.Play3DSound(audioDatabase.audioDict["sword1"], transform.position, 1.15f);
+                    else if(_comboCounter == 1)
+                        _audioController.Play3DSound(audioDatabase.audioDict["sword2"], transform.position, 1.15f);
+                    else if(_comboCounter == 2)
+                        _audioController.Play3DSound(audioDatabase.audioDict["sword3"], transform.position, 1.15f);
+                    break;
+            }
             var objs = Physics.OverlapSphere(attackPointTransform.position, radius);
             foreach (var obj in objs)
             {
@@ -208,6 +235,9 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                         }
                         obj.GetComponent<IDamagable>().TakeDamage(damage);
                         WhenHitMonster();
+                        //Play audio when hit monster
+                        AudioClip audio = _audioController.RandomAudio(audioHitMonster);
+                        _audioController.Play3DSound(audio, obj.transform.position, audio.length, true);
                     }
                 }
             } 

@@ -34,8 +34,6 @@ public class RockLifeSpan : MonoBehaviour
             _bossLegacy = FindObjectOfType<BossLegacy>();
 
         _audio = gameObject.AddComponent<AudioSource>();
-        
-        audioData.InitAudioDict();
     }
 
     // Update is called once per frame

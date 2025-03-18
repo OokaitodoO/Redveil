@@ -31,8 +31,6 @@ public class BossAudio : MonoBehaviour
 
     void Start()
     {
-        AudioData.InitAudioDict();
-
         if (!_bossLegacy)
             if(gameObject.CompareTag("Boss"))
                 _bossLegacy = GetComponent<BossLegacy>();

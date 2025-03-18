@@ -1,0 +1,53 @@
+﻿@startuml
+'https://plantuml.com/class-diagram
+
+MonoBehaviour <|-- CheatCommandController
+CheatCommand <|-- CheatFloor
+CheatCommand <|-- CheatPlayer
+CheatCommandController o-- CheatCommand
+
+class MonoBehaviour {
+}
+
+abstract CheatCommand {
+    + string CommandName
+    + void Execute(string)
+    + void Execute(string, string)
+}
+
+class CheatCommandController {
+    - LevelModel level
+    - GameObject consolePanel
+    - TMP_InputField inputField
+    - TextMeshProUGUI logText
+    - ScrollRect scrollRect
+    - GameObject spawner
+    - GameObject startPoint
+    - UnityEvent OnOpenPanel;
+    - Dictionary<string, CheatCommand> _cheatCommands
+    
+    + void ProcessCheatCode(string)
+    + void AddLog(string)
+    - void RegisterCode()
+}
+
+class CheatFloor {
+     - LevelsModel _model
+     - GameObject _spawner
+     - GameObject _startPoint
+     - CheatCodeController _controller
+     + CheatFloor(CheatCodeController, LevelsModel, GameObject, GameObject)
+     + override void Execute(string)
+}
+
+class CheatPlayer {
+    - PlayerHealthController _healthController
+    - PlayerStaminaController _staminaController
+    - PlayerGunController _gunController
+    - CheatCodeController _controller  
+    + CheatPlayer()
+    + override void Execute(string)
+    + override void Execute(string, string)
+}
+
+@enduml

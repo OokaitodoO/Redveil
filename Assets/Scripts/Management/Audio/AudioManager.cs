@@ -20,7 +20,6 @@ public class AudioManager : Singleton<AudioManager>
 
     private void OnEnable()
     {
-        audioStorage.InitAudioDict();
         SceneManager.sceneLoaded += SceneManagerOnsceneLoaded;
     }
 

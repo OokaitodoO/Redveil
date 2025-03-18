@@ -11,14 +11,12 @@ public class AudioControllerObject : ScriptableObject
     
     public void ButtonPositivePressed(AudioSource source)
     {
-        audioData.InitAudioDict();
         source.clip = audioData.audioDict["Interaction_Enter"];
         source.Play();
     }
     
     public void ButtonNegativePressed(AudioSource source)
     {
-        audioData.InitAudioDict();
         source.clip = audioData.audioDict["Interaction_Back"];
         source.Play();
     }

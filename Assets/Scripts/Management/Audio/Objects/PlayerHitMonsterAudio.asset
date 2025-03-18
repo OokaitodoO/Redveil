@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fa16bcf33bc6fd34d891f81f70e91f38, type: 3}
+  m_Name: PlayerHitMonsterAudio
+  m_EditorClassIdentifier: 
+  AudioList:
+  - _name: rock1
+    _audio: {fileID: 8300000, guid: 48a410fd9a1a31f4e8970b350f5382c2, type: 3}
+  - _name: rock2
+    _audio: {fileID: 8300000, guid: e247853ddbea55c41a4fc84bcd94dac6, type: 3}
+  - _name: rock3
+    _audio: {fileID: 8300000, guid: 11b02aaa934232744b5e18d1b9500a7a, type: 3}
+  - _name: rock4
+    _audio: {fileID: 8300000, guid: b8a69542aeee54f4790e3819b9b559b0, type: 3}
+  MixerGroup: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
