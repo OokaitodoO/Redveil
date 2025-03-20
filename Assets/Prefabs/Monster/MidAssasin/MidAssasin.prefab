@@ -10443,7 +10443,7 @@ MonoBehaviour:
   Animator: {fileID: 448413442126854926}
   DashSpeed: 40
   DashDuration: 1
-  DashCooldown: 20
+  DashCooldown: 15
   flocking: {fileID: 1806602472059275659}
   monsterState: 0
   ParticleSystem: {fileID: 5132112464423520499}
