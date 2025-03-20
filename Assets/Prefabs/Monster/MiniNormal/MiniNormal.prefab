@@ -426,7 +426,6 @@ Transform:
   - {fileID: 2112217121028347860}
   - {fileID: 3522114641134266244}
   - {fileID: 491686463306580101}
-  - {fileID: 8013371360739756695}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!136 &9007209297235943180
@@ -493,6 +492,7 @@ MonoBehaviour:
   SeeAreaPos: {fileID: 3517362817846984740}
   CubeHalf: {x: 2.5, y: 0.8, z: 2.5}
   MonsterSpeed: 3
+  destroy: {fileID: 5093002843548424388}
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
@@ -530,6 +530,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   Controller: {fileID: 6032322576154660714}
+  DieParticle: {fileID: 7130362123793998095, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
 --- !u!95 &8362038494375623370
 Animator:
   serializedVersion: 7
@@ -839,66 +840,4 @@ Transform:
 ParticleSystem:
   m_CorrespondingSourceObject: {fileID: 4891440538664600065, guid: 82066d902ed0dd6488ddfd32eb994801, type: 3}
   m_PrefabInstance: {fileID: 4429694557963019937}
-  m_PrefabAsset: {fileID: 0}
---- !u!1001 &8806577282055354081
-PrefabInstance:
-  m_ObjectHideFlags: 0
-  serializedVersion: 2
-  m_Modification:
-    serializedVersion: 3
-    m_TransformParent: {fileID: 3200608966682666263}
-    m_Modifications:
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalPosition.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalPosition.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalRotation.w
-      value: 1
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalRotation.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalRotation.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalRotation.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_LocalEulerAnglesHint.z
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 7130362123793998095, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-      propertyPath: m_Name
-      value: Died Effect
-      objectReference: {fileID: 0}
-    m_RemovedComponents: []
-    m_RemovedGameObjects: []
-    m_AddedGameObjects: []
-    m_AddedComponents: []
-  m_SourcePrefab: {fileID: 100100000, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
---- !u!4 &8013371360739756695 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 1513783055695854710, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
-  m_PrefabInstance: {fileID: 8806577282055354081}
   m_PrefabAsset: {fileID: 0}

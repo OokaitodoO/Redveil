@@ -12,6 +12,7 @@ public class MiniNormal : MonoBehaviour
     [SerializeField] private Transform SeeAreaPos;
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     [SerializeField] private int MonsterSpeed = 3;
+    public DestroyUnitTester destroy;
     public LayerMask playerLayer;
     public MonsterHealthController Controller;
     
@@ -32,6 +33,7 @@ public class MiniNormal : MonoBehaviour
     private TimerSO Attacktimer;
     private bool Attacked;
     //Die
+    private TimerSO Dietimer;
     private bool Died;
     
     [Header("State")]
@@ -55,7 +57,7 @@ public class MiniNormal : MonoBehaviour
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
-        monsterState = MonsterState.Chasing;
+        Transition(MonsterState.Chasing);
         SetSpeed();
         Preparetimer = new TimerSO(2f);
         Preparetimer.Register(Finishprepare);
@@ -65,6 +67,8 @@ public class MiniNormal : MonoBehaviour
         Idletimer.Register(Finishidle);
         Attacktimer = new TimerSO(1f);
         Attacktimer.Register(FinishAttack);
+        Dietimer = new TimerSO(1f);
+        Dietimer.Register(FinishDie);
         Animator.GetComponent<Animator>();
     }
     
@@ -83,6 +87,7 @@ public class MiniNormal : MonoBehaviour
         Delaytimer.UpdateTimer(Time.deltaTime);
         Idletimer.UpdateTimer(Time.deltaTime);
         Attacktimer.UpdateTimer(Time.deltaTime);
+        Dietimer.UpdateTimer(Time.deltaTime);
         if (Controller.GetCurrentHealth() <= 0 && !Died)
         {
             Transition(MonsterState.Die);
@@ -212,6 +217,17 @@ public class MiniNormal : MonoBehaviour
     {
         Attacked = true;
     }
+    
+    
+    public void FinishDie()
+    {
+        destroy.AnimationEnd();
+    }
+
+    public void StartTimeDie()
+    {
+        Dietimer.StartTime();
+    }
 
     public void AnimateNormalAtk()
     {
@@ -222,6 +238,9 @@ public class MiniNormal : MonoBehaviour
     {
         switch (NewState)
         {
+            case MonsterState.Chasing:
+                Animator.SetBool("Chasing" , true);
+                break;
             case MonsterState.Prepare:
                 Preparetimer.SetTimeToAction(Random.Range(0, 4));
                 Preparetimer.StartTime();
@@ -229,6 +248,7 @@ public class MiniNormal : MonoBehaviour
                 LastPlayerPos = PlayerPos;
                 break;
             case MonsterState.Delay:
+                Animator.SetTrigger("Delay");
                 MonsterPos.LookAt(PlayerPos);
                 Delaytimer.StartTime();
                 break;
@@ -236,6 +256,7 @@ public class MiniNormal : MonoBehaviour
                 Idletimer.StartTime();
                 break;
             case MonsterState.Attack:
+                Animator.SetBool("Chasing" , false);
                 Animator.SetTrigger("Attack");
                 Attacktimer.StartTime();
                 break;

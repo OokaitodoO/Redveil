@@ -9,7 +9,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2044490977281653691}
-  - component: {fileID: 4747477329785723938}
+  - component: {fileID: 1553821076083822705}
   m_Layer: 8
   m_Name: ExplosionPrefab
   m_TagString: Untagged
@@ -33,7 +33,7 @@ Transform:
   - {fileID: 1706732391033514408}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &4747477329785723938
+--- !u!114 &1553821076083822705
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -42,7 +42,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 5243529893565824714}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 0d549a033dbf6ba4fb85d97e7ce1d105, type: 3}
+  m_Script: {fileID: 11500000, guid: a00ec17595149e24cabe0b5d7ab0117f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1001 &2008216429979935762

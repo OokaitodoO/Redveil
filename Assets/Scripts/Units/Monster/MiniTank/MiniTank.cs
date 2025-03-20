@@ -10,6 +10,7 @@ public class MiniTank : MonoBehaviour
     [SerializeField] private Transform SeeAreaPos;
     [SerializeField] private Vector3 CubeHalf = new Vector3(2,2,2);
     [SerializeField] private int MonsterSpeed = 1;
+    public DestroyUnitTester destroy;
     public LayerMask playerLayer;
     public MonsterHealthController Controller;
     
@@ -29,6 +30,7 @@ public class MiniTank : MonoBehaviour
     private TimerSO Attacktimer;
     private bool Attacked;
     //Die
+    private TimerSO Dietimer;
     private bool Died;
     
     [Header("State")]
@@ -50,7 +52,7 @@ public class MiniTank : MonoBehaviour
     void Start()
     {
         PlayerPos = GameObject.FindWithTag("Player").transform;
-        monsterState = MonsterState.Chasing;
+        Transition(MonsterState.Chasing);
         SetSpeed();
         Preparetimer = new TimerSO(2f);
         Preparetimer.Register(Finishprepare);
@@ -60,6 +62,8 @@ public class MiniTank : MonoBehaviour
         Idletimer.Register(Finishidle);
         Attacktimer = new TimerSO(1f);
         Attacktimer.Register(FinishAttack);
+        Dietimer = new TimerSO(1f);
+        Dietimer.Register(FinishDie);
         Animator.GetComponent<Animator>();
     }
     
@@ -78,6 +82,7 @@ public class MiniTank : MonoBehaviour
         Delaytimer.UpdateTimer(Time.deltaTime);
         Idletimer.UpdateTimer(Time.deltaTime);
         Attacktimer.UpdateTimer(Time.deltaTime);
+        Dietimer.UpdateTimer(Time.deltaTime);
         if (Controller.GetCurrentHealth() <= 0 && !Died)
         {
             Transition(MonsterState.Die);
@@ -204,6 +209,16 @@ public class MiniTank : MonoBehaviour
     {
         Attacked = true;
     }
+
+    public void FinishDie()
+    {
+        destroy.AnimationEnd();
+    }
+
+    public void StartTimeDie()
+    {
+        Dietimer.StartTime();
+    }
     public void AnimateTankNormalAtk()
     {
         ParticleSystem.Play();
@@ -213,12 +228,16 @@ public class MiniTank : MonoBehaviour
     {
         switch (NewState)
         {
+            case MonsterState.Chasing:
+                Animator.SetBool("Chasing" , true);
+                break;
             case MonsterState.Prepare:
                 Preparetimer.SetTimeToAction(Random.Range(0, 4));
                 Preparetimer.StartTime();
                 RotateDirection = RotateDirectionArray[Random.Range((int)0, (int)2)];
                 break;
             case MonsterState.Delay:
+                Animator.SetTrigger("Delay");
                 MonsterPos.LookAt(PlayerPos);
                 Delaytimer.StartTime();
                 break;
@@ -226,6 +245,7 @@ public class MiniTank : MonoBehaviour
                 Idletimer.StartTime();
                 break;
             case MonsterState.Attack:
+                Animator.SetBool("Chasing" , false);
                 Animator.SetTrigger("Attack");
                 Attacktimer.StartTime();
                 break;

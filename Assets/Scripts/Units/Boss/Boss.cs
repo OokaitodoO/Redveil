@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.Serialization;
@@ -21,7 +22,7 @@ public class Boss : MonoBehaviour
     //NormalAtk
     private bool FinishNormal;
     private int RandomNormalAnim;
-    private int NormalAnimCount = 4;
+    private int NormalAnimCount = 3;
     //delay
     private TimerSO Delaytimer;
     private bool FinishDelay;
@@ -42,12 +43,15 @@ public class Boss : MonoBehaviour
     [SerializeField] private ParticleSystem DigingParticle;
     //Skill
     [Header("Debug State Select")] 
-    [Tooltip("LaserEye = 1 , RockThrow = 2 , JumpAttack = 3 , Dig = 4 , Wave = 5 ")]
     [SerializeField] private int DebugSkill = 0;
+    [TextArea]
+    [SerializeField] private string DebugStateTip; 
     private bool SkillEnable;
     private int bossRandomskill;
-    private int bossskill = 6;
+    private int bossskill = 5;
     private int SkillCount;
+    //Phase2
+    private bool Phase2;
     
     public enum BossState
     {
@@ -324,6 +328,16 @@ public class Boss : MonoBehaviour
         }
     }
 
+    public void EnablePhase2()
+    {
+        if (!Phase2)
+        {
+            bossskill = 6;
+            NormalAnimCount = 4;
+            Transition(BossState.Wave);
+            Phase2 = true;
+        }
+    }
     public void FinishNormalAtk()
     {
         FinishNormal = true;

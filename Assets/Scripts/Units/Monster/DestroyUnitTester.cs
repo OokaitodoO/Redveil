@@ -9,6 +9,8 @@ public class DestroyUnitTester : MonoBehaviour
 
     private bool Die;
 
+    [SerializeField] private GameObject DieParticle;
+
     private void Start()
     {
         _gameplayManager = GameObject.Find("GameplayManager").GetComponent<GameplayManager>();
@@ -21,6 +23,7 @@ public class DestroyUnitTester : MonoBehaviour
         {
             if (Die)
             {
+                Instantiate(DieParticle, transform.position,Quaternion.identity);
                 _gameplayManager.DecreaseMonsterRemaining(1);
                 Destroy(gameObject);
             }
