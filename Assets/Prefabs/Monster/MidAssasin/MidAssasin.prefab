@@ -10417,6 +10417,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Controller: {fileID: 6032322576154660714}
   DieParticle: {fileID: 7130362123793998095, guid: e59a121ff1803174a8d84b4e727fd27c, type: 3}
+  AudioList: {fileID: 11400000, guid: 4e2b910ea6ea73b4dad62f8c5c25bca6, type: 2}
 --- !u!114 &965939252787859454
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10448,6 +10449,7 @@ MonoBehaviour:
   monsterState: 0
   ParticleSystem: {fileID: 5132112464423520499}
   Audio: {fileID: 2457159076391695513}
+  AudioList: {fileID: 11400000, guid: 2d484a4786ccfe34e95e63da3d687bea, type: 2}
 --- !u!114 &1815621161277736255
 MonoBehaviour:
   m_ObjectHideFlags: 0

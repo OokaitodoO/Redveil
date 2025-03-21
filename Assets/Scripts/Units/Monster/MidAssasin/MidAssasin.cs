@@ -32,6 +32,7 @@ public class MidAssasin : MonoBehaviour
     [SerializeField] private GameObject ParticleSystem;
     [Header("Sound")]
     [SerializeField] private AudioSource Audio;
+    public AudioResourceList AudioList;
     
     //delay
     private TimerSO Delaytimer;
@@ -67,8 +68,7 @@ public class MidAssasin : MonoBehaviour
         Animator.GetComponent<Animator>();
         Animator.SetBool("Chasing",true);
     }
-
-    // Update is called once per frame
+    
     void Update()
     {
         if (monsterState == MonsterState.Chasing)
@@ -202,8 +202,10 @@ public class MidAssasin : MonoBehaviour
                 RandomDashandAtk = Random.Range(0,2);
                 Animator.SetBool("Chasing",false);
                 Animator.SetTrigger("Attack");
+                Audio.PlayOneShot(AudioList.GetAudioClip("Normal"));
                 break;
             case MonsterState.Dash:
+                Audio.PlayOneShot(AudioList.GetAudioClip("Dash"));
                 Dashtimer.StartTime();
                 Animator.SetBool("Chasing",false);
                 Animator.SetTrigger("Dash");
@@ -239,6 +241,11 @@ public class MidAssasin : MonoBehaviour
     public void FinishDashCooldown()
     {
         FinishDashcooldown = false;
+    }
+
+    public void StopAudio()
+    {
+        Audio.Stop();
     }
     private void OnDrawGizmosSelected()
     {

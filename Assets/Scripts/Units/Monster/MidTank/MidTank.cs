@@ -25,15 +25,20 @@ public class MidTank : MonoBehaviour
     private Vector3 scale = new Vector3(0.5f,0.5f,0.5f);
     private bool stop;
     private float timer;
-    private bool NormalAtkFinish;
+    private bool FinishAnimation;
     //Delay
     private TimerSO Delaytimer;
     private bool FinishDelay;
     //Armorbreak
     private TimerSO DelayArmor;
     private bool FinishDelayArmor;
+    //Flocking
     [Header("FlockingAI")]
     public FlockingAI flocking;
+    //Audio
+    [Header("Audio")] 
+    [SerializeField] private AudioSource Audio;
+    public AudioResourceList AudioList;
     [Header("State")]
     public MonsterState monsterState;
     //Die
@@ -53,7 +58,7 @@ public class MidTank : MonoBehaviour
         PlayerPos = GameObject.FindWithTag("Player").transform;
         monsterState = MonsterState.Idle;
         SetSpeed();
-        Delaytimer = new TimerSO(4f);
+        Delaytimer = new TimerSO(2.5f);
         Delaytimer.Register(Finishdelay);
         DelayArmor = new TimerSO(ArmorBreakTime);
         DelayArmor.Register(FinishdelayArmor);
@@ -86,6 +91,7 @@ public class MidTank : MonoBehaviour
             if (HpArmor <= 0)
             {
                 ArmorOn = false;
+                Audio.PlayOneShot(AudioList.GetAudioClip("Shield Break"));
                 DelayArmor.StartTime();
             }
         }
@@ -137,7 +143,7 @@ public class MidTank : MonoBehaviour
     public void Attack()
     {
         SetSpeed();
-        if (ArmorOn)
+        if (FinishAnimation)
         {
             if (!stop)
             {
@@ -146,7 +152,7 @@ public class MidTank : MonoBehaviour
                 {
                     AtkWave.transform.localScale += scale;
                 }
-                else if(timer > 0.2f && timer <= 0.4f)
+                else if (timer > 0.2f && timer <= 0.4f)
                 {
                     AtkWave.transform.localScale -= scale;
                 }
@@ -158,16 +164,9 @@ public class MidTank : MonoBehaviour
             else if (stop)
             {
                 Transition(MonsterState.Delay);
-            } 
-        }
-        else if (!ArmorOn)
-        {
-            if (NormalAtkFinish)
-            {
-                Transition(MonsterState.Delay);
             }
         }
-       
+
     }
 
     public void Armor()
@@ -203,20 +202,23 @@ public class MidTank : MonoBehaviour
             case MonsterState.Chasing:
                 Animator.SetBool("Chasing" , true);
                 break;
+            case MonsterState.Armor:
+                Audio.PlayOneShot(AudioList.GetAudioClip("Shield up"));
+                break;
             case MonsterState.Attack:
+                Animator.SetBool("Chasing" , false);
                 if (ArmorOn)
                 {
-                    Animator.SetTrigger("Atknormal");
+                    Animator.SetTrigger("Atkwave");
                 }
                 else if (!ArmorOn)
                 {
                     Animator.SetTrigger("Atknormal");
                 }
-                Animator.SetBool("Chasing" , false);
                 break;
             case MonsterState.Delay:
                 Delaytimer.StartTime();
-                NormalAtkFinish = false;
+                FinishAnimation = false;
                 stop = false;
                 timer = 0;
                 break;
@@ -267,8 +269,8 @@ public class MidTank : MonoBehaviour
         FinishDelayArmor = true;
     }
 
-    public void FinishNormalAtk()
+    public void FinishAnim()
     {
-        NormalAtkFinish = true;
+        FinishAnimation = true;
     }
 }
