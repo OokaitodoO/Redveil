@@ -29,6 +29,7 @@ public class MiniMage : MonoBehaviour
     public MonsterState monsterState;
     [Header("Sound")]
     [SerializeField] private AudioSource Audio;
+    public AudioResourceList AudioList;
     public enum MonsterState
     {
         Idle = 0,
@@ -92,7 +93,7 @@ public class MiniMage : MonoBehaviour
         {
             Animator.SetTrigger("Attack");
             Instantiate(BulletPrefab, Spawnpoint.position, Spawnpoint.rotation);
-            Audio.Play();
+            Audio.PlayOneShot(AudioList.GetAudioClip("MiniMageAtk"));
             spawned = false;
             Transition(MonsterState.Delay);
         }
@@ -136,6 +137,7 @@ public class MiniMage : MonoBehaviour
                 break;
             case MonsterState.Die:
                 Animator.SetTrigger("Die");
+                Audio.PlayOneShot(AudioList.GetAudioClip("Die"));
                 break;
         }
         monsterState = NewState;

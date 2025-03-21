@@ -41,6 +41,7 @@ public class MiniNormal : MonoBehaviour
 
     [Header("Sound")] 
     [SerializeField] private AudioSource Audio;
+    public AudioResourceList AudioList;
     
     [Header("Particle")] 
     [SerializeField] private ParticleSystem ParticleSystem;
@@ -154,7 +155,7 @@ public class MiniNormal : MonoBehaviour
         if (Attacked)
         {
             Transition(MonsterState.Delay);
-            Audio.Play();
+            Audio.PlayOneShot(AudioList.GetAudioClip("Normal"));
             Attacked = false;
         }
     }
@@ -262,6 +263,7 @@ public class MiniNormal : MonoBehaviour
                 break;
             case MonsterState.Die:
                 Animator.SetTrigger("Die");
+                Audio.PlayOneShot(AudioList.GetAudioClip("Die"));
                 break;
             
         }

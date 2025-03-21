@@ -438,6 +438,7 @@ MonoBehaviour:
   ParticleSystem: {fileID: 6034906087338267318}
   monsterState: 0
   Audio: {fileID: 832264379797096481}
+  AudioList: {fileID: 11400000, guid: e495ba18c617938438a2282c2a6ada08, type: 2}
 --- !u!95 &7910279855189137111
 Animator:
   serializedVersion: 7

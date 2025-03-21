@@ -530,6 +530,7 @@ MonoBehaviour:
   flocking: {fileID: 6045315054847548804}
   monsterState: 0
   Audio: {fileID: 9120569154258256152}
+  AudioList: {fileID: 11400000, guid: 2bb944ed16e9d9548a05b45655a22d5a, type: 2}
   ParticleSystem: {fileID: 2756380174130990861}
 --- !u!95 &6300312372271081806
 Animator:

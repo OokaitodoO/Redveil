@@ -224,6 +224,7 @@ public class MidTank : MonoBehaviour
                 break;
             case MonsterState.Die:
                 Animator.SetTrigger("Die");
+                Audio.PlayOneShot(AudioList.GetAudioClip("Die"));
                 break;
         }
         monsterState = NewState;

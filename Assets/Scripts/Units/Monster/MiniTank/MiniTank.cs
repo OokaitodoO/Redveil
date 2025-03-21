@@ -37,6 +37,7 @@ public class MiniTank : MonoBehaviour
     public MonsterState monsterState;
     [Header("Sound")] 
     [SerializeField] private AudioSource Audio;
+    public AudioResourceList AudioList;
     [Header("Particle")] 
     [SerializeField] private ParticleSystem ParticleSystem;
     
@@ -148,7 +149,7 @@ public class MiniTank : MonoBehaviour
         if (Attacked)
         {
             Transition(MonsterState.Delay);
-            Audio.Play();
+            Audio.PlayOneShot(AudioList.GetAudioClip("Normal"));
             Attacked = false;
         }
     }
@@ -251,6 +252,7 @@ public class MiniTank : MonoBehaviour
                 break;
             case MonsterState.Die:
                 Animator.SetTrigger("Die");
+                Audio.PlayOneShot(AudioList.GetAudioClip("Die"));
                 break;
             
         }

@@ -10,7 +10,8 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d1f6b8811ef410b45ac861cb8db8095e, type: 3}
-  m_Name: Die
+  m_Name: MiniNormal
   m_EditorClassIdentifier: 
   audioClips:
+  - {fileID: 8300000, guid: bfcffaec24a8c194d93d928b268dcac4, type: 3}
   - {fileID: 8300000, guid: e4a6964a68572f047922f3a567bbd2bc, type: 3}
