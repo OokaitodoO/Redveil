@@ -31,5 +31,10 @@ public class CameraStateController : MonoBehaviour
         aimingUI.SetActive(false);
         cameraState.SetBool("aimGun", false);
     }
+
+    public bool GetState(string name)
+    {
+        return cameraState.GetBool(name);
+    }
     
 }

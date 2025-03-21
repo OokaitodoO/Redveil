@@ -23,6 +23,9 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
 
     [Header("OnDead")] 
     [SerializeField] private UnityEvent onDead;
+
+    [Header("Audio")] 
+    [SerializeField] private AudioObject audioDatabase;
     
     
     private bool _canDamage;

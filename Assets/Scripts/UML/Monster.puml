@@ -1,0 +1,66 @@
+﻿@startuml
+'https://plantuml.com/class-diagram
+
+'Relationship
+MonoBehaviour <|-- Spawner
+ScriptableObject <|-- LevelMonsterData
+ScriptableObject <|-- LevelModel
+LevelModel *-- LevelMonsterStructure
+LevelMonsterData *-- MonsterWave 
+MonsterWave *-- MonsterData
+Spawner <-- LevelModel
+
+class ScriptableObject {
+}
+
+class MonoBehaviour {
+}
+
+class LevelModel {
+    - int currentFloor
+    + int enemyCount
+    + List<LevelMonsterStructure> data
+    + void DecreaseMonsterCount()
+    + void IncreaseMonsterCount()
+    + void Reset()
+    + void NextFloor()
+    + void SetCurrentFloor()
+    + LevelMonsterData GetData()
+    + int GetCurrentFloor()
+}
+
+class LevelMonsterData {
+    + List<MonsterWave> waves
+}
+
+class LevelMonsterStructure {
+    + int floor
+    + LevelMonsterData
+}        
+
+class MonsterWave {
+    + List<MonsterData> data
+}
+
+class MonsterData {
+    - int amount
+    - GameObject monsterPrefab
+}
+
+class Spawner {
+    - LevelModel level
+    - PlayerInputModel input 
+    - float range;
+    - int spawnMonsterAmount;  
+    - NavMeshSurface navMeshSurface;
+    - GameObject monsterPrefabs; 
+    - UnityEvent onResetFloor;
+    - GameplayManager _gameplayManager;
+    - int _waveCount;
+    + void SpawnerMonster()
+    + void CheckLeftMonsterWave(GameObjet)
+    + void ResetCount()
+    - bool RandomPoint(Vector3, float, out Vector3)
+}
+
+@enduml

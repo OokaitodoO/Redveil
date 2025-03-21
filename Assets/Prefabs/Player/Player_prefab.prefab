@@ -314,6 +314,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2268041996538825353, guid: 48e196c36363e814bad43a44c92dc11b, type: 3}
   m_PrefabInstance: {fileID: 6112984703064448426}
   m_PrefabAsset: {fileID: 0}
+--- !u!198 &8895722898011150576 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 3433532831124342106, guid: 48e196c36363e814bad43a44c92dc11b, type: 3}
+  m_PrefabInstance: {fileID: 6112984703064448426}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &6734386713608701050
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -322,6 +327,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 4238648530631156426}
     m_Modifications:
+    - target: {fileID: 770781225843822519, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: hitParticle
+      value: 
+      objectReference: {fileID: 8895722898011150576}
     - target: {fileID: 770781225843822519, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: cameraStateAnimator
       value: 

@@ -10462,6 +10462,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9049a5d9ce051654e8d87130bf10fb34, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  type: 4
   model: {fileID: 11400000, guid: 0f71fc35656cd064cbc8697ce85839e0, type: 2}
   attackPoint: {fileID: 4550374725745804311}
   radius: 1

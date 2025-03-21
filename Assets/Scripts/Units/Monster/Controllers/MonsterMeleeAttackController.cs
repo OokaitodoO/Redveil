@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class MonsterMeleeAttackController : MonoBehaviour
 {
+    [Header("Monster type")] 
+    [SerializeField] private MonsterType type;
+    
     [Header("Model")]
     [SerializeField] private MonsterAttackModel model;
 
@@ -23,6 +26,10 @@ public class MonsterMeleeAttackController : MonoBehaviour
                 if (player.isActiveAndEnabled)
                 {
                     player.TakeDamage(model.GetDamage());
+                    if (obj.TryGetComponent(out PlayerKnockController playerKnock) && player.GetCanDamage())
+                    {
+                        CheckTypeToKnockPlayer(type, playerKnock);
+                    }
                 }
             }
         }
@@ -31,5 +38,24 @@ public class MonsterMeleeAttackController : MonoBehaviour
     private void OnDrawGizmosSelected()
     {
         Gizmos.DrawWireSphere(attackPoint.position, radius);
+    }
+
+    public static void CheckTypeToKnockPlayer(MonsterType type, PlayerKnockController playerKnock)
+    {
+        switch (type)
+        {
+            case MonsterType.MiniNormal:
+                playerKnock.IncreaseCount(1);
+                break;
+            case MonsterType.MiniTank:
+                playerKnock.IncreaseCount(2);
+                break;
+            case MonsterType.MidTank:
+                playerKnock.IncreaseCount(3);
+                break;
+            case MonsterType.MidAssassin:
+                playerKnock.IncreaseCount(1);
+                break;
+        }
     }
 }

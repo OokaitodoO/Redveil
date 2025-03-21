@@ -15,3 +15,6 @@ MonoBehaviour:
   title: 4
   description: Move SPD +15%
   ability: {fileID: 11400000, guid: f62eae7e013e8fb40a778cba175bdc81, type: 2}
+  cardDefualt: {fileID: 1061495164, guid: a13b3d8478c17c54bbdcfb9e5e9c050e, type: 3}
+  cardSelect: {fileID: -176401316, guid: 7c63bd3c0948f6c44bfa4866e069f44c, type: 3}
+  iconPref: {fileID: 757951191890383530, guid: 3b560d2f9aa7ab341bf0039737d883d6, type: 3}

@@ -1,38 +1,40 @@
+using System;
 using TMPro;
 using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
 
 public class RogueCardView : MonoBehaviour
 {
     [SerializeField] private RogueCardData data;
-    [SerializeField] private TextMeshProUGUI title;
-    [SerializeField] private TextMeshProUGUI description;
+    [SerializeField] private RectTransform buffIconDisplay;
+
+    [SerializeField] private Button _buttonCard;
+    [SerializeField] private Image _imageCard;
     
     // Start is called once before the first execution of Update after the MonoBehaviour is created
-    void Start()
+    void Awake()
     {
-        
+        _buttonCard = GetComponent<Button>();
     }
 
     public void SetData(RogueCardData data)
     {
         this.data = data;
-        SetCardText(data.title.ToString(), data.description);
-    }
+        _imageCard.sprite = data.cardDefualt;
+        
+        if (_buttonCard)
+        {
+            SpriteState state = _buttonCard.spriteState;
+            state.selectedSprite = this.data.cardSelect;
+            _buttonCard.spriteState = state;    
+        }
+        else
+        {
+            Debug.LogWarning($"Not found button component");
+        }
 
-    public void SetCardText(string title, string description)
-    {
-        this.description.SetText(description);
-        this.title.SetText(title);
-    }
-
-    public void SetDescription(string text)
-    {
-        description.SetText(text);
-    }
-
-    public string GetDescription()
-    {
-        return description.text;
+        //SetCardText(data.title.ToString(), data.description);
     }
 
     public RogueCardData GetData()
@@ -42,6 +44,12 @@ public class RogueCardView : MonoBehaviour
 
     public void TakeCard()
     {
+        //Perform ability
         data.ability.PowerUp();
+        if (data.iconPref)
+        {
+            //Instantiate the effect's icon
+            Instantiate(data.iconPref, buffIconDisplay);
+        }
     }
 }

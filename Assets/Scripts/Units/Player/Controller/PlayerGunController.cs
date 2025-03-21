@@ -31,6 +31,11 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     [Header("Particle")] 
     [SerializeField] private List<ParticleSystem> particles;
 
+    [Header("Audio")] 
+    [SerializeField] private AudioObject audioDatabase;
+    [SerializeField] private AudioObject audioHitMonster;
+    private AudioController _audioController;
+
     private Animator _animator;
     private PlayerMovementController _movement;
 
@@ -54,6 +59,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         //Rogue-Card init
         originGunDamage = gunDamage;
         originMaxAmmo = MaxAmmo;
+
+        _audioController = new AudioController(audioDatabase);
         
         ResetPowerUp();
     }
@@ -71,10 +78,16 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
                                                    && !_animator.GetBool("isRolling"))
             {
                 //Aim
+                if (!cameraStateController.GetState("aimGun"))
+                {
+                    //Play sound
+                    _audioController.Play3DSound(audioDatabase.audioDict["aim"], transform.position);
+                }
                 cameraStateController.ChangeState("aimGun", true);
                 _animator.SetBool("isAiming", true);
                 _movement.RotateFollowCamera();
                 MultiAimConstraint.weight = 1;
+                
                 //Shoot
                 if (input.actionShoot.action.WasPressedThisFrame())
                 {
@@ -108,6 +121,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     
     public void GunShooting()
     {
+        //Play sound 
+        _audioController.Play3DSound(audioDatabase.audioDict["shot"], transform.position, 0, true);
         var cameraTransform = Camera.main.transform;
         RaycastHit hit;
         //Cast ray to obj
@@ -118,6 +133,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
             {
                 var goDamage = go.GetComponent<IDamagable>();
                 goDamage.TakeDamage(gunDamage);
+                //Player sound when hit monster
+                _audioController.Play3DSound(_audioController.RandomAudio(audioHitMonster), go.transform.position);
             }
         }
     }
@@ -151,12 +168,15 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         var possible = ammo + amount;
         if (possible < MaxAmmo)
         {
+            
             ammo += amount;
         }
         else
         {
             ammo = MaxAmmo;
         }
+        //Player sound reloaded
+        _audioController.Play3DSound(audioDatabase.audioDict["reload"], transform.position);
         UpdateAmmoText();
     }
 
@@ -175,6 +195,8 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
     {
         if (_animator.GetBool("isAiming"))
         {
+            //Play sound
+            _audioController.Play3DSound(audioDatabase.audioDict["cancelAim"], transform.position, 0, true);
             cameraStateController.ChangeState("aimGun", false);
             _animator.SetBool("isAiming", false);
             MultiAimConstraint.weight = 0;    

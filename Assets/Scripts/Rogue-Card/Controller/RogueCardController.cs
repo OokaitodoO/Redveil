@@ -10,6 +10,14 @@ using Random = UnityEngine.Random;
 
 public class RogueCardController : MonoBehaviour
 {
+    [Header("Type")] 
+    [SerializeField] private RogueCardSetting setting;
+    public enum RogueCardSetting
+    {
+        Main,
+        Utility
+    }
+    
     [Header("Models")] 
     [SerializeField] PlayerInputModel input;
     [SerializeField] private RogueCardModel model;
@@ -19,13 +27,36 @@ public class RogueCardController : MonoBehaviour
     [Header("Cards")] 
     [SerializeField] GameObject[] cards;
     public UnityEvent onSelectedCard;
+
+    [Header("UI")] 
+    [SerializeField] private GameObject effectIconCanvas;
     private void OnEnable()
     {
+        switch (setting)
+        {
+            case RogueCardSetting.Main:
+                EventSystem.current.SetSelectedGameObject(cards[0]);
+                RandomCard();   
+                break;
+            case RogueCardSetting.Utility:
+                RandomCard();
+                break;
+        }
         input.DisableInput();
-        RandomCard();
-        EventSystem.current.SetSelectedGameObject(cards[0]);
     }
-    
+
+    private void Update()
+    {
+        // if (setting == RogueCardSetting.Main)
+        // {
+        //     Debug.Log($"Number of selected card : {_listCardSelected.Count}");
+        //     foreach (var item in _listCardSelected)
+        //     {
+        //         Debug.Log($"Selected card : {item.ability.name}");
+        //     }
+        // }
+    }
+
     public void SelectedCard()
     {
         StartCoroutine(DelayDisableGO());
@@ -72,6 +103,12 @@ public class RogueCardController : MonoBehaviour
         }
     }
 
+    private void RandomUtility()
+    {
+        //Get card view
+        var view = cards[0].GetComponent<RogueCardView>();
+    }
+
     public void AddListCardSelected(RogueCardView data)
     {
         _listCardSelected.Add(data.GetData());
@@ -95,8 +132,23 @@ public class RogueCardController : MonoBehaviour
                     obj.ResetPowerUp();
                 }    
             }
-
+            //Clear list of card selected
+            ClearListCardSelected();
+            //Clear effect's icon
+            DestroyAllEffectIcon();
             Debug.Log($"Rogue card reset");
+        }
+    }
+
+    private void DestroyAllEffectIcon()
+    {
+        if (effectIconCanvas)
+        {
+            Transform[] effectIcons = effectIconCanvas.transform.Cast<Transform>().ToArray();
+            foreach (var effect in effectIcons)
+            {
+                Destroy(effect.gameObject);
+            }
         }
     }
     
@@ -114,10 +166,14 @@ public class RogueCardController : MonoBehaviour
 #if UNITY_EDITOR
     private void OnGUI()
     {
-        if (GUI.Button(new Rect(new Vector2(10, 90), new Vector2(250, 20)), "Reset Ability"))
+        if (setting == RogueCardSetting.Main)
         {
-            ClearListCardSelected();
-            ResetAllRogueCardAbilityTester();
+            if (GUI.Button(new Rect(new Vector2(10, 90), new Vector2(250, 20)), "Reset Ability"))
+            {
+                DestroyAllEffectIcon();
+                ClearListCardSelected();
+                ResetAllRogueCardAbilityTester();
+            }
         }
     }
 #endif

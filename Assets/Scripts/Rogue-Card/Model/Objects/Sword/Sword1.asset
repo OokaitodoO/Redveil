@@ -15,3 +15,6 @@ MonoBehaviour:
   title: 1
   description: ATK +15%
   ability: {fileID: 11400000, guid: e38698627cfab474b8ea3313d2afc4c6, type: 2}
+  cardDefualt: {fileID: 1067540406, guid: 000a7e9ef20024e4390b0dc556d4506c, type: 3}
+  cardSelect: {fileID: -1060537923, guid: 20061065196f6b346b664f9ecce23a72, type: 3}
+  iconPref: {fileID: 6104812735638412103, guid: 457ae2446a6fc2c4e9ceb2571088aadd, type: 3}
