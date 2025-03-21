@@ -15,4 +15,6 @@ MonoBehaviour:
   title: 4
   description: Max HP +25%
   ability: {fileID: 11400000, guid: e852d37a5f8316949a39649fb7047dc1, type: 2}
-  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}
+  cardDefualt: {fileID: -618569403, guid: d87fcd9cb1d32a84291e43477c28af2e, type: 3}
+  cardSelect: {fileID: 664289939, guid: 2fc6261e703f525479dc5f52f35de34c, type: 3}
+  iconPref: {fileID: 6104812735638412103, guid: 1581cc37e43a3124db40a75e43a49323, type: 3}

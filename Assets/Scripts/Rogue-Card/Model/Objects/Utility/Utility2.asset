@@ -15,6 +15,6 @@ MonoBehaviour:
   title: 3
   description: Recovery HP
   ability: {fileID: 11400000, guid: 7508b03601bd2f543b7e474d9352f9b8, type: 2}
-  cardDefualt: {fileID: 0}
+  cardDefualt: {fileID: -421393116, guid: 5fe293c30bb1b9941bae6745396ddaf6, type: 3}
   cardSelect: {fileID: 613615931, guid: 82041f7baa7be7248aef95cc59c65aba, type: 3}
   iconPref: {fileID: 757951191890383530, guid: e23af70d05e38fe4fbbafca59530a62a, type: 3}

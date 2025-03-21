@@ -132,6 +132,14 @@ PrefabInstance:
       value: Card-2
       objectReference: {fileID: 0}
     - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _imageCard
+      value: 
+      objectReference: {fileID: 14758266}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _buttonCard
+      value: 
+      objectReference: {fileID: 14758262}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: buffIconDisplay
       value: 
       objectReference: {fileID: 2099574414}
@@ -322,6 +330,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b21f027fc475bce4bba5a290e1fbb8fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &14758266 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 851694693241105118, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+  m_PrefabInstance: {fileID: 14758261}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 14758264}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &27224895
@@ -5877,6 +5896,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b21f027fc475bce4bba5a290e1fbb8fc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!114 &1733085330 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 851694693241105118, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+  m_PrefabInstance: {fileID: 807817908362765143}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1733085324}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1775382162
 GameObject:
   m_ObjectHideFlags: 0
@@ -6238,6 +6268,14 @@ PrefabInstance:
       value: Card-4
       objectReference: {fileID: 0}
     - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _imageCard
+      value: 
+      objectReference: {fileID: 1811435868}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _buttonCard
+      value: 
+      objectReference: {fileID: 1811435867}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: buffIconDisplay
       value: 
       objectReference: {fileID: 2099574414}
@@ -6428,6 +6466,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1811435868 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 851694693241105118, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+  m_PrefabInstance: {fileID: 1811435863}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1811435865}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1828451457
@@ -6779,6 +6828,14 @@ PrefabInstance:
       value: Card-3
       objectReference: {fileID: 0}
     - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _imageCard
+      value: 
+      objectReference: {fileID: 1929410236}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _buttonCard
+      value: 
+      objectReference: {fileID: 1929410233}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: buffIconDisplay
       value: 
       objectReference: {fileID: 2099574414}
@@ -6969,6 +7026,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: b21f027fc475bce4bba5a290e1fbb8fc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &1929410236 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 851694693241105118, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+  m_PrefabInstance: {fileID: 1929410231}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1929410234}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &1980885365
@@ -7808,6 +7876,14 @@ PrefabInstance:
       value: Card-1
       objectReference: {fileID: 0}
     - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _imageCard
+      value: 
+      objectReference: {fileID: 1733085330}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
+      propertyPath: _buttonCard
+      value: 
+      objectReference: {fileID: 1733085328}
+    - target: {fileID: 2474807018742130247, guid: 24f231815e994ec4b9b2e64d5dcf045b, type: 3}
       propertyPath: buffIconDisplay
       value: 
       objectReference: {fileID: 2099574414}
@@ -8126,6 +8202,10 @@ PrefabInstance:
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 2126676989}
+    - target: {fileID: 3575556748120703237, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
+      propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: SetActive
+      objectReference: {fileID: 0}
     - target: {fileID: 3575556748120703237, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
       value: ResetWaveCount

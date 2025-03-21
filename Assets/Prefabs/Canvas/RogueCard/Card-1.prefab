@@ -158,6 +158,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   data: {fileID: 0}
-  title: {fileID: 0}
-  description: {fileID: 0}
   buffIconDisplay: {fileID: 0}
+  _imageCard: {fileID: 0}

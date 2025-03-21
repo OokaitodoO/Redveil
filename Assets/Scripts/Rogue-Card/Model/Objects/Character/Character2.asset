@@ -15,4 +15,6 @@ MonoBehaviour:
   title: 4
   description: Max Stamina +15%
   ability: {fileID: 11400000, guid: 584b6de01bb5494458630b88440c9ff1, type: 2}
-  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}
+  cardDefualt: {fileID: -1340014742, guid: 7235827e2e55d2a48b7b43d2a804f687, type: 3}
+  cardSelect: {fileID: -699541650, guid: 8dca426f8664eab40acc2413007a0c0e, type: 3}
+  iconPref: {fileID: 6359637033999386983, guid: 80ae62e6aed38d04685e46d0d163a162, type: 3}

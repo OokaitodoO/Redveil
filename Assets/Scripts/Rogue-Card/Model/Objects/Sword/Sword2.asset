@@ -15,4 +15,6 @@ MonoBehaviour:
   title: 1
   description: ATK SPD +25%
   ability: {fileID: 11400000, guid: 33340274e75911d419eb09990c9b95d4, type: 2}
-  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}
+  cardDefualt: {fileID: -301561445, guid: d5e29f014e2c42341a665b288c515893, type: 3}
+  cardSelect: {fileID: -896582606, guid: c7bea01cc6078f44e8ad527cef413e98, type: 3}
+  iconPref: {fileID: 6359637033999386983, guid: 8c6e7420e10526543aed6339b16d0830, type: 3}

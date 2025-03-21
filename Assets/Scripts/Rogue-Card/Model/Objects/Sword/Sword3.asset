@@ -15,4 +15,6 @@ MonoBehaviour:
   title: 1
   description: Get hp 7% when monster killed
   ability: {fileID: 11400000, guid: 3ec699becbc35f9479ec4f4f0cee19b7, type: 2}
-  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}
+  cardDefualt: {fileID: -1128934864, guid: 67669509f692b9941bd9835c8996de43, type: 3}
+  cardSelect: {fileID: -309412292, guid: 3b1699aa8a8ee944dbfcf4b4b9f73ffa, type: 3}
+  iconPref: {fileID: 757951191890383530, guid: 72327e5f1ec9abd419500808780ffc2e, type: 3}

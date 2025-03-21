@@ -15,4 +15,6 @@ MonoBehaviour:
   title: 0
   description: Add ability for double shot
   ability: {fileID: 11400000, guid: 9a1196490189e3b4ab9c9a8ef5aab12b, type: 2}
-  iconPref: {fileID: 1516682764730217612, guid: 765cb1704a18d894897563e91b370e07, type: 3}
+  cardDefualt: {fileID: 1169843250, guid: 23f81dc925a1ea34eb1ec4a424d5d69c, type: 3}
+  cardSelect: {fileID: 1030330028, guid: 91998e5cced03904ab9629887e1c0a70, type: 3}
+  iconPref: {fileID: 757951191890383530, guid: 5ee451128ef80884da449e32da142c0a, type: 3}
