@@ -15,3 +15,6 @@ MonoBehaviour:
   title: 3
   description: Max Potion +1
   ability: {fileID: 11400000, guid: 2283487b9b5a424448f9a1f2cdf9779f, type: 2}
+  cardDefualt: {fileID: 0}
+  cardSelect: {fileID: -41195735, guid: c0a828497bc8ef248b61654684252867, type: 3}
+  iconPref: {fileID: 6104812735638412103, guid: aef76f7fcc63c0c4288eb39d018b5eb2, type: 3}

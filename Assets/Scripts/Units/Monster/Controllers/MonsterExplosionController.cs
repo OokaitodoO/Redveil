@@ -3,6 +3,9 @@ using UnityEngine;
 
 public class MonsterExplosionController : MonoBehaviour
 {
+    [Header("Monster type")] 
+    [SerializeField] private MonsterType type = MonsterType.MidTank;
+    
     [Header("Models")] 
     [SerializeField] private MonsterAttackModel model;
 
@@ -22,15 +25,19 @@ public class MonsterExplosionController : MonoBehaviour
                 {
                     //Damage player
                     playerDamageable.TakeDamage(model.GetDamage());
-                    //Knock back player
-                    playerDamageable.TriggerKnocking();
-                    //Get player Rigidbody 
-                    var playerRb = player.GetComponent<Rigidbody>();
-                    playerRb.linearVelocity = Vector3.zero;
-                    //Find direction to push player back from center of wave attack
-                    var direction = player.transform.position - transform.position;
-                    //Add force to push player
-                    playerRb.AddForce(direction * impulseForce, ForceMode.Impulse);
+                    if (other.TryGetComponent(out PlayerKnockController playerKnock))
+                    {
+                        MonsterMeleeAttackController.CheckTypeToKnockPlayer(type, playerKnock);
+                    }
+                    // //Knock back player
+                    // playerDamageable.TriggerKnocking();
+                    // //Get player Rigidbody 
+                    // var playerRb = player.GetComponent<Rigidbody>();
+                    // playerRb.linearVelocity = Vector3.zero;
+                    // //Find direction to push player back from center of wave attack
+                    // var direction = player.transform.position - transform.position;
+                    // //Add force to push player
+                    // playerRb.AddForce(direction * impulseForce, ForceMode.Impulse);
                 }
             }
             
