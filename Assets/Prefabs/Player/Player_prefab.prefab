@@ -429,7 +429,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
@@ -437,7 +437,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ResetWaveCount
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
