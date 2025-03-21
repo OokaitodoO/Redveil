@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: MidTank
   m_EditorClassIdentifier: 
   audioClips:
-  - {fileID: 8300000, guid: ad20e793070a844468bf8775ccd928ab, type: 3}
-  - {fileID: 8300000, guid: 2fefb892c87add347a8c13873f6c0015, type: 3}
-  - {fileID: 8300000, guid: cca55e14e1581ee49b8d62b8b525708f, type: 3}
-  - {fileID: 8300000, guid: e4a6964a68572f047922f3a567bbd2bc, type: 3}
+  - {fileID: 8300000, guid: e4b1e30bb89c21b4e98ae12c1f6e2ee6, type: 3}
+  - {fileID: 8300000, guid: f294919325c744441bd34eefce81bc2e, type: 3}
+  - {fileID: 8300000, guid: e4dae0fc489bfb74ea57cc01b22b0af9, type: 3}
+  - {fileID: 8300000, guid: 53501bfcbf4a7f14f83aa1602ec3519a, type: 3}
