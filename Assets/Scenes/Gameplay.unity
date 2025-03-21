@@ -8202,14 +8202,6 @@ PrefabInstance:
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[2].m_Target
       value: 
       objectReference: {fileID: 2126676989}
-    - target: {fileID: 3575556748120703237, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
-      objectReference: {fileID: 0}
-    - target: {fileID: 3575556748120703237, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ResetWaveCount
-      objectReference: {fileID: 0}
     - target: {fileID: 4083616713136039954, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
       propertyPath: aimingUI
       value: 
@@ -8266,107 +8258,11 @@ PrefabInstance:
       propertyPath: ammoText
       value: 
       objectReference: {fileID: 346937023}
-    - target: {fileID: 5882388178474363568, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: audioDatabase
-      value: 
-      objectReference: {fileID: 11400000, guid: 1da2ffdef4ebab9499fba0e18c98632c, type: 2}
-    - target: {fileID: 5882388178474363568, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: audioHitMonster
-      value: 
-      objectReference: {fileID: 11400000, guid: b422338c04bd8004099d73ee3c7f20af, type: 2}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: mixerGroup
-      value: 
-      objectReference: {fileID: 5522565075418212056, guid: 84c3fd256b3ee8f4a8b0534c0602392c, type: 2}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: audioDatabase
-      value: 
-      objectReference: {fileID: 11400000, guid: cfa66c092a535c04c99760dd8ac74fe4, type: 2}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: audioHitMonster
-      value: 
-      objectReference: {fileID: 11400000, guid: b422338c04bd8004099d73ee3c7f20af, type: 2}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onAttack.m_PersistentCalls.m_Calls.Array.size
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onAttack.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onAttack.m_PersistentCalls.m_Calls.Array.data[0].m_Target
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onAttack.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
-      value: 2
-      objectReference: {fileID: 0}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onAttack.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onAttack.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6325029122778581965, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: onAttack.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 6707719803603892517, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: m_WarningMessage
-      value: 
-      objectReference: {fileID: 0}
-    - target: {fileID: 9074034250589216705, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      propertyPath: audioDatabase
-      value: 
-      objectReference: {fileID: 11400000, guid: 7d7c1bf46fe4431468249100bcebcbbf, type: 2}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 1956209107474591469, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 7344709512892122455}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
---- !u!1 &7344709512892122453 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 1956209107474591469, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-  m_PrefabInstance: {fileID: 7344709512892122452}
-  m_PrefabAsset: {fileID: 0}
---- !u!95 &7344709512892122454 stripped
-Animator:
-  m_CorrespondingSourceObject: {fileID: 6707719803603892517, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
-  m_PrefabInstance: {fileID: 7344709512892122452}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &7344709512892122455
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7344709512892122453}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 89492283cb63a0b44baa8b6d02af5c25, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  onKnocking:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 7344709512892122454}
-        m_TargetAssemblyTypeName: UnityEngine.Animator, UnityEngine
-        m_MethodName: SetTrigger
-        m_Mode: 5
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: knockTrigger
-          m_BoolArgument: 0
-        m_CallState: 2
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0
