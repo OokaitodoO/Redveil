@@ -12,3 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d54a3eb9c3e51da4e9e845e6a308dabc, type: 3}
   m_Name: BreakArmor
   m_EditorClassIdentifier: 
+  percents: 15

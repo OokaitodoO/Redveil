@@ -233,7 +233,13 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                                 lifeSteal.LifeSteal();
                             }
                         }
+                        else if (_currentWeapon == WeaponType.Axe && TryGetComponent(out BreakAromorAbility breakArmor))
+                        {
+                            obj.GetComponent<IDamagable>().TakeDamage(breakArmor.GetDamage(damage));
+                        }
+                        //Damaging monster
                         obj.GetComponent<IDamagable>().TakeDamage(damage);
+                        //Trigger on hit monster
                         WhenHitMonster();
                         //Play audio when hit monster
                         AudioClip audio = _audioController.RandomAudio(audioHitMonster);
@@ -321,9 +327,15 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
         _axeDamageIncrease = 0;
         _isSwordSpeedUp = false;
         _swordSpeedUp = 0;
+        //Reset sword rogue-card life steal
         if (TryGetComponent(out LifeStealAbility lifeSteal))
         {
             Destroy(lifeSteal);
+        }
+        //Reset axe rogue-card break armor
+        if (TryGetComponent(out BreakAromorAbility breakArmor))
+        {
+            Destroy(breakArmor);
         }
     }
 
