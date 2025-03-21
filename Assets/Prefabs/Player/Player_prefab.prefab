@@ -429,7 +429,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: SetActive
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[1].m_MethodName
@@ -437,7 +437,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: ResetWaveCount
+      value: 
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
@@ -529,7 +529,7 @@ PrefabInstance:
     m_AddedComponents:
     - targetCorrespondingSourceObject: {fileID: 5066691249108019863, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       insertIndex: -1
-      addedObject: {fileID: 6852015970225727139}
+      addedObject: {fileID: 991200942520289347}
   m_SourcePrefab: {fileID: 100100000, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
 --- !u!4 &1014911047821456746 stripped
 Transform:
@@ -541,7 +541,7 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 5066691249108019863, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
   m_PrefabInstance: {fileID: 6734386713608701050}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6852015970225727139
+--- !u!114 &991200942520289347
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
