@@ -185,6 +185,11 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8029142899459995171, guid: 97c43495f80a3244fad1301dfafbe252, type: 3}
   m_PrefabInstance: {fileID: 2884183223897976920}
   m_PrefabAsset: {fileID: 0}
+--- !u!198 &8540243535281396626 stripped
+ParticleSystem:
+  m_CorrespondingSourceObject: {fileID: 6810471105834413002, guid: 97c43495f80a3244fad1301dfafbe252, type: 3}
+  m_PrefabInstance: {fileID: 2884183223897976920}
+  m_PrefabAsset: {fileID: 0}
 --- !u!1001 &3304835080688987138
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -396,6 +401,10 @@ PrefabInstance:
       value: 3.5
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
+      propertyPath: particle
+      value: 
+      objectReference: {fileID: 8540243535281396626}
+    - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.size
       value: 3
       objectReference: {fileID: 0}
@@ -437,7 +446,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[2].m_MethodName
-      value: 
+      value: ResetWaveCount
       objectReference: {fileID: 0}
     - target: {fileID: 7848565659204945279, guid: 19d6726112c0d3940b686f6a37244173, type: 3}
       propertyPath: onDead.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName

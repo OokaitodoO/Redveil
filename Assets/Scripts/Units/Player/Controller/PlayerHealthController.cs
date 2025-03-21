@@ -26,7 +26,9 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
 
     [Header("Audio")] 
     [SerializeField] private AudioObject audioDatabase;
-    
+
+    [Header("Particle")] 
+    [SerializeField] private ParticleSystem particle;
     
     private bool _canDamage;
     
@@ -55,6 +57,7 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
         {
             //Force to play knock animation
             _animator.Play("Knock_NoRecovery");
+            return;
         }
         
         if (input.enableInput)
@@ -63,17 +66,24 @@ public class PlayerHealthController : SubjectObserve, IDamagable, IResetPowerUp
             if (input.actionHealing.action.WasPressedThisFrame() && potionAmount > 0
                                                                  && !_animator.GetBool("isHealing")
                                                                  && !_animator.GetBool("isAiming")
-                                                                 && !_animator.GetBool("isKnocking"))
+                                                                 && !_animator.GetBool("isKnocking")
+                                                                 )
             {
-                _animator.SetBool("isHealing", true);
+                if (!Mathf.Approximately(model.currentHP, model.GetMaxHP()))
+                {
+                    _animator.SetBool("isHealing", true);   
+                }
+                else
+                {
+                    Debug.LogWarning($"Your HP is Full");
+                }
             }
         }
-
-        Debug.Log($"MaxHp : {model.GetMaxHP()} = {model.MAXHP} + {model.GetExtendMaxHP()}");
     }
 
     public void HealHP()
     {
+        particle.Play();
         model.IncreaseHP(efficiency);
         NotifyObserver();
     }
