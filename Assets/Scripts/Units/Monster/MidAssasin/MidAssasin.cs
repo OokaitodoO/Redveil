@@ -29,7 +29,7 @@ public class MidAssasin : MonoBehaviour
     [Header("State")]
     public MonsterState monsterState;
     [Header("Particle")] 
-    [SerializeField] private GameObject ParticleSystem;
+    [SerializeField] private ParticleSystem Particlesystem;
     [Header("Sound")]
     [SerializeField] private AudioSource Audio;
     public AudioResourceList AudioList;
@@ -209,7 +209,7 @@ public class MidAssasin : MonoBehaviour
                 Dashtimer.StartTime();
                 Animator.SetBool("Chasing",false);
                 Animator.SetTrigger("Dash");
-                ParticleSystem.SetActive(true);
+                Particlesystem.Play();
                 break;
             case MonsterState.Delay:
                 Delaytimer.StartTime();
@@ -219,7 +219,7 @@ public class MidAssasin : MonoBehaviour
                     FinishDashcooldown = true;
                     DashTime = 0;
                     DashChange = false;
-                    ParticleSystem.SetActive(false);
+                    Particlesystem.Stop();
                 }
                 break;
             case MonsterState.Die:

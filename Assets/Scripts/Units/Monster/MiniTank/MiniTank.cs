@@ -5,6 +5,7 @@ public class MiniTank : MonoBehaviour
     [Header("Attributes")]
     [SerializeField] private Transform MonsterPos;
     [SerializeField] private Transform PlayerPos;
+    private Transform LastPlayerPos;
     [SerializeField] private UnityEngine.AI.NavMeshAgent navMeshAgent;
     [SerializeField] private Animator Animator;
     [SerializeField] private Transform SeeAreaPos;
@@ -134,7 +135,7 @@ public class MiniTank : MonoBehaviour
         SetSpeed();
         if (!FinishPrepare)
         {
-            MonsterPos.RotateAround(PlayerPos.position,MonsterPos.up,RotateDirection * 0.5f);
+            MonsterPos.RotateAround(LastPlayerPos.position,MonsterPos.up,RotateDirection * 0.5f);
             MonsterPos.LookAt(PlayerPos);
         }
         else if (FinishPrepare)
@@ -236,6 +237,16 @@ public class MiniTank : MonoBehaviour
                 Preparetimer.SetTimeToAction(Random.Range(0, 4));
                 Preparetimer.StartTime();
                 RotateDirection = RotateDirectionArray[Random.Range((int)0, (int)2)];
+                Animator.SetBool("Chasing" , false);
+                if (RotateDirection == -1)
+                {
+                    Animator.SetTrigger("WalkL");
+                }
+                else if (RotateDirection == 1)
+                {
+                    Animator.SetTrigger("WalkR");
+                }
+                LastPlayerPos = PlayerPos;
                 break;
             case MonsterState.Delay:
                 Animator.SetTrigger("Delay");
@@ -246,7 +257,6 @@ public class MiniTank : MonoBehaviour
                 Idletimer.StartTime();
                 break;
             case MonsterState.Attack:
-                Animator.SetBool("Chasing" , false);
                 Animator.SetTrigger("Attack");
                 Attacktimer.StartTime();
                 break;
