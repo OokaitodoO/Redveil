@@ -5248,7 +5248,7 @@ MonoBehaviour:
   CubeHalf: {x: 3, y: 3, z: 3}
   bossspeed: 6
   rotatespd: 100
-  HealthController: {fileID: 0}
+  HealthController: {fileID: 2978478822694491766}
   _bossState: 0
   _Lasereye: {fileID: 708293492310083603}
   _Rockthrow: {fileID: 5837412720860516427}

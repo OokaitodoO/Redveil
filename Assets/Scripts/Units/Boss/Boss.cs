@@ -309,6 +309,9 @@ public class Boss : MonoBehaviour
                 SkillCount++;
                 Animator.SetBool("Chasing",false);
                 break;
+            case BossState.Die:
+                Animator.SetTrigger("Died");
+                break;
             
         }
 
@@ -435,8 +438,11 @@ public class Boss : MonoBehaviour
     }
     public void RotateToPlayer()
     {
-        RotationTarget = Quaternion.LookRotation(playerpos.position - transform.position);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        if (!Died)
+        {
+            RotationTarget = Quaternion.LookRotation(playerpos.position - transform.position);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        }
     }
     private void OnDrawGizmos()
     {
