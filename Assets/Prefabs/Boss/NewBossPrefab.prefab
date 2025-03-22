@@ -5165,7 +5165,7 @@ MonoBehaviour:
   _Wave: {fileID: 4272903213781442126}
   LightningParticle: {fileID: 6627745831912922905}
   DigingParticle: {fileID: 3991060752439220481}
-  DebugSkill: 0
+  DebugSkill: 3
   DebugStateTip: 'LaserEye = 1  , RockThrow = 2 , JumpAttack = 3
 
     Dig =4 , Wave
@@ -6725,6 +6725,14 @@ PrefabInstance:
       propertyPath: moveWithTransform
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 6934531617710974602, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 1.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 6934531617710974602, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.5
+      objectReference: {fileID: 0}
     - target: {fileID: 6940440917776635628, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
       propertyPath: moveWithTransform
       value: 1
@@ -6736,6 +6744,14 @@ PrefabInstance:
     - target: {fileID: 8933752978374456902, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
       propertyPath: moveWithTransform
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933752978374456902, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: InitialModule.startSize.scalar
+      value: 0.6
+      objectReference: {fileID: 0}
+    - target: {fileID: 8933752978374456902, guid: a2705400de34c89459ef7aec18a419c5, type: 3}
+      propertyPath: InitialModule.startSize.minScalar
+      value: 0.5
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
