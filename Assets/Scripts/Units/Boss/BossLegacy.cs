@@ -405,7 +405,7 @@ public class BossLegacy : MonsterStats
         {
             if (part.TryGetComponent(out BossPart bossPart))
             {
-                bossPart.Reset();
+                //bossPart.Reset();
             }
         }
         

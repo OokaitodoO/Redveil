@@ -3,123 +3,120 @@ using System.Collections;
 using UnityEngine;
 using UnityEngine.Serialization;
 
-public class BossPart : MonoBehaviour, IApplyDamage, IReset
+public class BossPart : MonoBehaviour, IDamagable
 {
-    public BossLegacy BossLegacy { get; private set; }
-
-    public enum PartState
+    private enum PartState
     {
         Normal,
-        Broken,
+        Broken
     }
+    
+    [Header("Models")] 
+    [SerializeField] private MonsterHealthModel healthModel;
+    [SerializeField] private MonsterHealthController mainController;
+    private float _currentHealth;
 
-    public bool isHead = false;
-    public bool isAbleBreak = true;
-    [SerializeField] 
-    private float _regenTime = 30f;
-    [SerializeField] 
-    private float MAXHEALTH = 200f;
-    [SerializeField]
-    [Tooltip("Use for times damage just simple logic \nEx. get 10 damages, so crit damages equal 10 * 2 = 20 damages")] 
-    private float CriticalScale = 2f;
-    public PartState _state;
+    [Header("State")] 
+    [SerializeField] private bool isHead = false;
+    [SerializeField] private PartState myState = PartState.Normal;
+    [SerializeField] private Material brokenMat;
+    [SerializeField] private SkinnedMeshRenderer[] meshRenderer;
+    [SerializeField] private Material[] originMat;
 
-    [SerializeField] private float _currentHP;
-    //encapsulation
-    public float CurrentHP
-    {
-        get { return _currentHP;}
-        private set { _currentHP = value; }
-    }
-
-    public SkinnedMeshRenderer[] partRenderers;
-    [SerializeField]
-    private Material[] partsOrginMat;
-    public Material brokenPartMat;
+    [Header("Events")] 
+    [SerializeField] [Tooltip("Times to add more damage when this part was broken.")] [Range(1.1f, 3)] private float additionalDamage = 1.5f;
+    [SerializeField] private float timeToRecover = 20f;
+    private TimerSO _timerRecovery;
+    private bool _isRecovering;
     
     private void Start()
     {
-        CurrentHP = MAXHEALTH;
-        _state = PartState.Normal;
+        _currentHealth = healthModel.GetMaxHealth();
+        myState = PartState.Normal;
 
-        BossLegacy = (BossLegacy)FindObjectOfType(typeof(BossLegacy));
-        
-        //Store origin parts
-        for (int i=0; i<partRenderers.Length; i++)
+        _timerRecovery = new TimerSO(timeToRecover);
+        _timerRecovery.Register(Recovery);
+
+        if (meshRenderer.Length > 0)
         {
-            partsOrginMat[i] = partRenderers[i].material;
-        }
-    }
-    
-    private void Update()
-    {
-        if (isAbleBreak)
-        {
-            //Transition
-            switch (_state)
+            originMat = new Material[meshRenderer.Length];
+            for (int i=0; i<meshRenderer.Length; i++)
             {
-                case PartState.Broken:
-                    break;
-                case PartState.Normal:
-                    if (CurrentHP <= 0)
-                    {
-                        CurrentHP = 0;
-                        StartCoroutine(Recovering());
-                        //set material to broken skin
-                        foreach (var part in partRenderers)
-                        {
-                            part.material = brokenPartMat;
-                        }
-                        _state = PartState.Broken;
-                    }
-                    break;
+                originMat[i] = meshRenderer[i].sharedMaterial;
             }    
         }
+        
     }
 
-    public IEnumerator Recovering()
+    private void FixedUpdate()
     {
-        yield return new WaitForSeconds(_regenTime);
-        CurrentHP = MAXHEALTH;
-        for (int i=0; i<partRenderers.Length; i++)
-        {
-            partRenderers[i].material = partsOrginMat[i];
-        }
-        _state = PartState.Normal;
-    }
-
-    public void Recovery()
-    {
-        CurrentHP = MAXHEALTH;
+        _timerRecovery.UpdateTimer(Time.deltaTime);
     }
 
     public void TakeDamage(float damage)
     {
-        if (isAbleBreak)
+        //Decrease part health
+        if (!isHead)
         {
-            switch (_state)
+            float possible = _currentHealth - damage;
+            if (possible <= 0 && !_isRecovering)
             {
-                case PartState.Broken:
-                    //Crit damage sent damage to main boss's hp
-                    BossLegacy.TakeDamage(damage * CriticalScale);
-                    break;
-                case PartState.Normal:
-                    //normal damage sent damage to main boss's hp
-                    CurrentHP -= damage;
-                    BossLegacy.TakeDamage(damage);
-                    break;
-            }    
-        }
-        else
-        {
-            BossLegacy.TakeDamage(damage);
+                //Change part state to broken part.
+                myState = PartState.Broken;
+                //Start recovery
+                _timerRecovery.StartTime();
+                //Change part materials
+                ChangeMaterials(PartState.Broken);
+                _isRecovering = true;
+            }
+            else
+            {
+                _currentHealth = possible;
+            }
         }
         
+        //Decrease main health
+        switch (myState)
+        {
+            case PartState.Normal:
+                mainController.TakeDamage(damage);
+                break;
+            case PartState.Broken:
+                mainController.TakeDamage(damage * additionalDamage);
+                break;
+        }
     }
 
-    public void Reset()
+    private void Recovery()
     {
-        _state = PartState.Normal;
-        _currentHP = MAXHEALTH;
+        //Recovery health
+        _currentHealth = healthModel.GetMaxHealth();
+        //Change state back to normal
+        myState = PartState.Normal;
+        //Change part materials
+        ChangeMaterials(PartState.Normal);
+        //Back to default
+        _isRecovering = false;
+    }
+
+
+    private void ChangeMaterials(PartState state)
+    {
+        switch (state)
+        {
+            case PartState.Normal:
+                for (int i=0; i<meshRenderer.Length; i++)
+                {
+                    meshRenderer[i].material = originMat[i];
+                }
+                break;
+            case PartState.Broken:
+                for (int i=0; i<meshRenderer.Length; i++)
+                {
+                    meshRenderer[i].material = brokenMat;
+                }
+                break;
+        }
+        
     }
 }

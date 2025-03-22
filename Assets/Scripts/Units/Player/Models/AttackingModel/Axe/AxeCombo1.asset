@@ -16,4 +16,4 @@ MonoBehaviour:
   animation: {fileID: 22100000, guid: 586a0cb55ed39434f98ae4c356441d08, type: 2}
   damage: 80
   staminaUsed: 25
-  timeToDamage: 0.4
+  timeToDamage: 0.55

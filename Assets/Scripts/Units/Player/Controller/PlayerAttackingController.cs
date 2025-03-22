@@ -218,6 +218,7 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
                         _audioController.Play3DSound(audioDatabase.audioDict["sword3"], transform.position, 1.15f);
                     break;
             }
+            
             var objs = Physics.OverlapSphere(attackPointTransform.position, radius);
             foreach (var obj in objs)
             {
@@ -256,7 +257,9 @@ public class PlayerAttackingController : MonoBehaviour, IResetPowerUp
     /// </summary>
     private void WhenHitMonster()
     {
+        //Play particle
         hitParticle.Play();
+        //Vibrate joy controller
         _vibrator.Vibrate();
         switch (_currentWeapon)
         {
