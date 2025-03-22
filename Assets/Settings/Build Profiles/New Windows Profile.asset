@@ -25,17 +25,7 @@ MonoBehaviour:
   - m_enabled: 0
     m_path: Assets/Scenes/Legacy/DemoScene.unity
   - m_enabled: 0
-    m_path: Assets/Scenes/OverScene.unity
-  - m_enabled: 0
     m_path: Assets/Scenes/Setting.unity
-  - m_enabled: 0
-    m_path: Assets/Scenes/LeaderBoard.unity
-  - m_enabled: 0
-    m_path: Assets/Scenes/CreateSave.unity
-  - m_enabled: 0
-    m_path: Assets/Scenes/LoadSaved.unity
-  - m_enabled: 0
-    m_path: Assets/Scenes/SaveSlot.unity
   - m_enabled: 1
     m_path: Assets/Scenes/Gameplay.unity
   m_ScriptingDefines: []

@@ -60,6 +60,9 @@ TagManager:
   - Item
   - 
   m_SortingLayers:
+  - name: Front
+    uniqueID: 2507493223
+    locked: 0
   - name: Default
     uniqueID: 0
     locked: 0
