@@ -13,6 +13,6 @@ MonoBehaviour:
   m_Name: MidAssasin
   m_EditorClassIdentifier: 
   audioClips:
-  - {fileID: 8300000, guid: 6cc96a61581c3a7429e443f536b1d952, type: 3}
-  - {fileID: 8300000, guid: e87bae834d524304cb0113f422c07ee9, type: 3}
-  - {fileID: 8300000, guid: e4a6964a68572f047922f3a567bbd2bc, type: 3}
+  - {fileID: 8300000, guid: a21994e0f3a86fb4884d4880bd94ff67, type: 3}
+  - {fileID: 8300000, guid: a077ed90a46fcb24687344e2de349679, type: 3}
+  - {fileID: 8300000, guid: 53501bfcbf4a7f14f83aa1602ec3519a, type: 3}

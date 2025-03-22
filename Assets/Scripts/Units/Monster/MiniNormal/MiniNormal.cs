@@ -138,7 +138,7 @@ public class MiniNormal : MonoBehaviour
     public void Prepare()
     {
         SetSpeed();
-        if (!FinishPrepare)
+        if (!FinishPrepare && !Died)
         {
             MonsterPos.RotateAround(LastPlayerPos.position,MonsterPos.up,RotateDirection);
             MonsterPos.LookAt(PlayerPos);
@@ -246,6 +246,15 @@ public class MiniNormal : MonoBehaviour
                 Preparetimer.SetTimeToAction(Random.Range(0, 4));
                 Preparetimer.StartTime();
                 RotateDirection = RotateDirectionArray[Random.Range((int)0, (int)2)];
+                Animator.SetBool("Chasing" , false);
+                if (RotateDirection == -1)
+                {
+                    Animator.SetTrigger("WalkL");
+                }
+                else if (RotateDirection == 1)
+                {
+                    Animator.SetTrigger("WalkR");
+                }
                 LastPlayerPos = PlayerPos;
                 break;
             case MonsterState.Delay:
@@ -257,7 +266,6 @@ public class MiniNormal : MonoBehaviour
                 Idletimer.StartTime();
                 break;
             case MonsterState.Attack:
-                Animator.SetBool("Chasing" , false);
                 Animator.SetTrigger("Attack");
                 Attacktimer.StartTime();
                 break;
