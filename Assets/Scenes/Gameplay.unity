@@ -8235,10 +8235,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: NewBossPrefab
       objectReference: {fileID: 0}
-    - target: {fileID: 6931974909807601915, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
-      propertyPath: m_IsActive
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

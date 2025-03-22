@@ -22,7 +22,8 @@ public class MonsterHealthView : MonoBehaviour
 
     private void Start()
     {
-        canvas.worldCamera = Camera.main;
+        if(canvas)
+            canvas.worldCamera = Camera.main;
     }
 
     void Update()
@@ -35,9 +36,9 @@ public class MonsterHealthView : MonoBehaviour
         //UpdateTestView();
     }
 
-    private void UpdateTestView()
+    private void UpdateView()
     {
-        hpBar.fillAmount = monsterTest.Health / 100;
+        hpBar.fillAmount = controller.GetCurrentHealth() / controller.GetModel().GetMaxHealth();
         if (!Mathf.Approximately(hpEffect.fillAmount, hpBar.fillAmount))
         {
             hpEffect.fillAmount = Mathf.Lerp(hpEffect.fillAmount, hpBar.fillAmount, timeLerp);
