@@ -8191,6 +8191,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 202539626951528750, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202539626951528750, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202539626951528750, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 202539626951528750, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4948102130082014790, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
       propertyPath: m_LocalPosition.x
       value: 2.609026
@@ -8231,9 +8247,29 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5824916672270942180, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5824916672270942180, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5824916672270942180, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5824916672270942180, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6931974909807601915, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
       propertyPath: m_Name
       value: NewBossPrefab
+      objectReference: {fileID: 0}
+    - target: {fileID: 6931974909807601915, guid: abae98f09805ffc4bbd6a628ecb4cbea, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

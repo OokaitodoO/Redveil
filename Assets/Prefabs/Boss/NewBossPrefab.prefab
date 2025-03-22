@@ -7002,6 +7002,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4580178583170736719, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -12.491577
+      objectReference: {fileID: 0}
     - target: {fileID: 4784763241861671831, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Name
       value: BossUI
