@@ -133,7 +133,7 @@ public class MiniTank : MonoBehaviour
     public void Prepare()
     {
         SetSpeed();
-        if (!FinishPrepare)
+        if (!FinishPrepare && !Died)
         {
             MonsterPos.RotateAround(LastPlayerPos.position,MonsterPos.up,RotateDirection * 0.5f);
             MonsterPos.LookAt(PlayerPos);
