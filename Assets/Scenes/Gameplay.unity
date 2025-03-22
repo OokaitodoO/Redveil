@@ -7541,6 +7541,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Sky and Fog Global Volume
       objectReference: {fileID: 0}
+    - target: {fileID: 7492840311901105802, guid: dd7bd937e7f787a419735705032c6418, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -7759,6 +7763,67 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1001 &165655188170837845
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 4.141968
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalPosition.y
+      value: -0.4757843
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -1.7244873
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5375793455100631777, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7569097222258353425, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_Name
+      value: Sky and Fog Global Volume Night
+      objectReference: {fileID: 0}
+    - target: {fileID: 7569097222258353425, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: c1c90f6554daf66418c4a5a322f03ad4, type: 3}
 --- !u!199 &544600536164571384
 ParticleSystemRenderer:
   serializedVersion: 6
@@ -22805,6 +22870,7 @@ SceneRoots:
   - {fileID: 337229383}
   - {fileID: 416498374}
   - {fileID: 2109930232}
+  - {fileID: 165655188170837845}
   - {fileID: 738881954}
   - {fileID: 7344709512892122452}
   - {fileID: 570937068}

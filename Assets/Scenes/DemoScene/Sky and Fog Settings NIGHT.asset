@@ -137,7 +137,7 @@ MonoBehaviour:
     m_Value: 20000
   groundTint:
     m_OverrideState: 1
-    m_Value: {r: 0.07566274, g: 0.026032407, b: 0.4245283, a: 1}
+    m_Value: {r: 0.11973767, g: 0.024620336, b: 0.982917, a: 1}
   groundColorTexture:
     m_OverrideState: 0
     m_Value: {fileID: 0}
@@ -653,10 +653,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2d08ce26990eb1a4a9177b860541e702, type: 3}
   m_Name: Exposure
   m_EditorClassIdentifier: 
-  active: 0
+  active: 1
   mode:
     m_OverrideState: 1
-    m_Value: 0
+    m_Value: 1
   meteringMode:
     m_OverrideState: 1
     m_Value: 2
@@ -665,16 +665,16 @@ MonoBehaviour:
     m_Value: 1
   fixedExposure:
     m_OverrideState: 1
-    m_Value: 15
+    m_Value: 12.93054
   compensation:
     m_OverrideState: 0
     m_Value: 0
   limitMin:
-    m_OverrideState: 0
-    m_Value: -1
+    m_OverrideState: 1
+    m_Value: 11.18084
   limitMax:
-    m_OverrideState: 0
-    m_Value: 14
+    m_OverrideState: 1
+    m_Value: 13.792816
   curveMap:
     m_OverrideState: 0
     m_Value:
@@ -844,13 +844,13 @@ MonoBehaviour:
     m_Value: 0
   color:
     m_OverrideState: 1
-    m_Value: {r: 0.9433962, g: 0.09344962, b: 0.09344962, a: 1}
+    m_Value: {r: 1, g: 0, b: 0, a: 1}
   tint:
     m_OverrideState: 1
     m_Value: {r: 0.8962264, g: 0.65431374, b: 0.63834995, a: 1}
   maxFogDistance:
     m_OverrideState: 1
-    m_Value: 3000
+    m_Value: 3285
   mipFogMaxMip:
     m_OverrideState: 0
     m_Value: 0.5
@@ -874,7 +874,7 @@ MonoBehaviour:
     m_Value: 1
   albedo:
     m_OverrideState: 1
-    m_Value: {r: 0.97735846, g: 0.8021715, b: 0.8021715, a: 1}
+    m_Value: {r: 0.15471691, g: 0.15471691, b: 0.15471691, a: 1}
   globalLightProbeDimmer:
     m_OverrideState: 1
     m_Value: 0.447
