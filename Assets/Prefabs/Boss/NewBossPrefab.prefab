@@ -1124,6 +1124,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4567223327395888635}
   - component: {fileID: 2712117023760815543}
+  - component: {fileID: 4211403142862234652}
   - component: {fileID: 7594617996254291662}
   - component: {fileID: 7028962727755623795}
   m_Layer: 8
@@ -1170,6 +1171,27 @@ CapsuleCollider:
   m_Radius: 0.6
   m_Height: 1.45
   m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!135 &4211403142862234652
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627658816133045303}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!135 &7594617996254291662
 SphereCollider:
@@ -5166,6 +5188,8 @@ GameObject:
   - component: {fileID: 2978478822694491766}
   - component: {fileID: 7518428817976607807}
   - component: {fileID: 1212905333928495968}
+  - component: {fileID: 1890558952025242891}
+  - component: {fileID: 7799009344110484734}
   m_Layer: 8
   m_Name: NewBossPrefab
   m_TagString: Boss
@@ -5282,7 +5306,7 @@ MonoBehaviour:
   _Wave: {fileID: 4272903213781442126}
   LightningParticle: {fileID: 6627745831912922905}
   DigingParticle: {fileID: 3991060752439220481}
-  DebugSkill: 0
+  DebugSkill: 1
   DebugStateTip: 'LaserEye = 1  , RockThrow = 2 , JumpAttack = 3
 
     Dig =4 , Wave
@@ -5448,6 +5472,34 @@ MonoBehaviour:
   playerLayer:
     serializedVersion: 2
     m_Bits: 64
+--- !u!114 &1890558952025242891
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6931974909807601915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9100737e3ff0454c8e92e8d0f7bfe8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  myType: 0
+  Database: {fileID: 11400000, guid: 8cacf3d39f850c1479220d0b1df5b5ad, type: 2}
+--- !u!114 &7799009344110484734
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6931974909807601915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d9100737e3ff0454c8e92e8d0f7bfe8c, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  myType: 1
+  Database: {fileID: 11400000, guid: f2547d32f21615e45a909a408b9ae735, type: 2}
 --- !u!1 &6951697187879052504
 GameObject:
   m_ObjectHideFlags: 0
@@ -5491,6 +5543,7 @@ GameObject:
   - component: {fileID: 7586884311494357503}
   - component: {fileID: 670354013192627513}
   - component: {fileID: 4084032397093916752}
+  - component: {fileID: 2703465004742706317}
   m_Layer: 8
   m_Name: Hitbox
   m_TagString: Boss
@@ -5535,6 +5588,27 @@ BoxCollider:
   m_Size: {x: 3.38, y: 3.6, z: 3.97}
   m_Center: {x: 0, y: -0.75, z: 0}
 --- !u!114 &4084032397093916752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7002917633842380763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthModel: {fileID: 11400000, guid: f30497d5c61007145abc0f9aaaea756d, type: 2}
+  mainController: {fileID: 2978478822694491766}
+  isHead: 1
+  myState: 0
+  brokenMat: {fileID: 0}
+  meshRenderer: []
+  originMat: []
+  additionalDamage: 1.5
+  timeToRecover: 20
+--- !u!114 &2703465004742706317
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}

@@ -7,12 +7,14 @@ using UnityEngine.SceneManagement;
 public class LevelLoader : MonoBehaviour
 {
     [SerializeField] private GameObject transitionPref;
+    [SerializeField] private PlayerInputModel input;
     /// <summary>
     /// Load single scene
     /// </summary>
     /// <param name="sceneName"></param>
     public void LoadScene(string sceneName)
     {
+        input.DisableInput();
         var transition = GameObject.FindWithTag("Transition");
         if (!transition)
         {
@@ -48,6 +50,7 @@ public class LevelLoader : MonoBehaviour
     IEnumerator WaitTransitionScene(string name)
     {
         yield return new WaitForSeconds(1f);
+        input.EnableInput();
         SceneManager.LoadScene(name);
     }
     

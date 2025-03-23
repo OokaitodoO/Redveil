@@ -107283,10 +107283,24 @@ AnimationClip:
   m_HasGenericRootTransform: 0
   m_HasMotionFloatCurves: 0
   m_Events:
+  - time: 0
+    functionName: PlayWithSoundName
+    data: Pre_NorATK
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 1.5166667
     functionName: PerformDynamics
     data: 
     objectReferenceParameter: {fileID: 11400000, guid: a25dda26cd4ead44aae962825b7fe8f8, type: 2}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 1.5333333
+    functionName: PlayWithSoundName
+    data: NorATK1
+    objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
@@ -107297,10 +107311,24 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 3.1833334
+    functionName: PlayWithSoundName
+    data: NorATK2
+    objectReferenceParameter: {fileID: 0}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 4.45
     functionName: PerformDynamics
     data: 
     objectReferenceParameter: {fileID: 11400000, guid: 59a584c1440ebe049a3df11cda5d6676, type: 2}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
+  - time: 4.4666667
+    functionName: PlayWithSoundName
+    data: NorATK3
+    objectReferenceParameter: {fileID: 0}
     floatParameter: 0
     intParameter: 0
     messageOptions: 0

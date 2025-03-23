@@ -45,3 +45,4 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   transitionPref: {fileID: 4641616712222076505, guid: d91cf17c3025c5b47bbd2e04e2f908e2, type: 3}
+  input: {fileID: 11400000, guid: 289df5a649ca0184e9b7db28bca4e85c, type: 2}
