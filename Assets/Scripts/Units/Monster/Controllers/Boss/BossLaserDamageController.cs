@@ -27,7 +27,7 @@ public class BossLaserDamageController : MonoBehaviour
             if (hit.transform.CompareTag("Player"))
             {
                 var player = hit.transform.gameObject;
-                if (player.TryGetComponent(out PlayerHealthController playerHealth))
+                if (player.TryGetComponent(out PlayerHealthController playerHealth) && playerHealth.GetCanDamage())
                 {
                     playerHealth.TakeDamage(laserDamage.GetDamage());
                     if (player.TryGetComponent(out PlayerKnockController playerKnock))

@@ -27,16 +27,16 @@ public class Spawner : MonoBehaviour
 
     private GameplayManager _gameplayManager;
 
-    private int _waveCount;
+    [SerializeField] private int _waveCount;
 
     private void OnEnable()
     {
-        SpawnMonster();
-
+        ResetWaveCount();
         if (levelModel.CurrentFloor == 0)
         {
             levelModel.SetCurrentFloor(1);
         }
+        SpawnMonster();
     }
 
     private void Awake()
@@ -46,7 +46,7 @@ public class Spawner : MonoBehaviour
 
     private void Start()
     {
-        ResetWaveCount();
+        
     }
 
     private void Update()

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using System.Collections.Generic;
 using NUnit.Framework;
@@ -52,6 +53,11 @@ public class Boss : MonoBehaviour
     private int bossRandomskill;
     private int bossskill = 5;
     private int SkillCount;
+
+    [Header("Audio")] 
+    [SerializeField] private AudioObject dataBase;
+    private AudioController _audioController;
+    
     //Phase2
     private bool Phase2;
     //Died
@@ -80,6 +86,11 @@ public class Boss : MonoBehaviour
         _bossState = BossState.Chasing;
         Delaytimer = new TimerSO(5f);
         Delaytimer.Register(Finishdelay);
+    }
+
+    private void Start()
+    {
+        _audioController = new AudioController(dataBase);
     }
 
     void FixedUpdate()
@@ -262,35 +273,44 @@ public class Boss : MonoBehaviour
                 if (RandomNormalAnim == 1)
                 {
                     Animator.SetTrigger("NormalAtk");
+                    //Play sound 
+                    _audioController.Play3DSound(dataBase.audioDict["Pre_NorATK"], transform.position);
                 }
                 else if (RandomNormalAnim == 2)
                 {
+                    _audioController.Play3DSound(dataBase.audioDict["Scream1"], transform.position);
                     Animator.SetTrigger("Spin");
                 }
                 else if (RandomNormalAnim == 3)
                 {
+                    _audioController.Play3DSound(dataBase.audioDict["Scream2"], transform.position);
                     Animator.SetTrigger("Sweep");
                 }
                 Animator.SetBool("Chasing",false);
                 SkillEnable = true;
                 break;
             case BossState.LaserEye:
+                _audioController.Play3DSound(dataBase.audioDict["Scream2"], transform.position);
                 _Lasereye.LaserState = true;
                 Animator.SetTrigger("LaserEye");
                 break;
             case BossState.RockThrow:
+                _audioController.Play3DSound(dataBase.audioDict["Scream2"], transform.position);
                 _Rockthrow.RockThrowState = true;
                 Animator.SetTrigger("RockThrow");
                 break;
             case BossState.JumpAttack:
+                _audioController.Play3DSound(dataBase.audioDict["Scream1"], transform.position);
                 _Jumpattack.JumpState = true;
                 Animator.SetTrigger("JumpAttack");
                 break;
             case BossState.Dig:
+                _audioController.Play3DSound(dataBase.audioDict["Scream1"], transform.position);
                 _Dig.DigState = true;
                 Animator.SetTrigger("Dig");
                 break;
             case BossState.Wave:
+                _audioController.Play3DSound(dataBase.audioDict["Scream3"], transform.position);
                 _Wave.WaveState = true;
                 Animator.SetTrigger("Wave");
                 break;

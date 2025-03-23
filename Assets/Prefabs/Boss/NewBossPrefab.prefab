@@ -5189,7 +5189,6 @@ GameObject:
   - component: {fileID: 7518428817976607807}
   - component: {fileID: 1212905333928495968}
   - component: {fileID: 1890558952025242891}
-  - component: {fileID: 7799009344110484734}
   m_Layer: 8
   m_Name: NewBossPrefab
   m_TagString: Boss
@@ -5311,6 +5310,7 @@ MonoBehaviour:
 
     Dig =4 , Wave
     = 5'
+  dataBase: {fileID: 11400000, guid: f2547d32f21615e45a909a408b9ae735, type: 2}
 --- !u!114 &708293492310083603
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -5484,22 +5484,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d9100737e3ff0454c8e92e8d0f7bfe8c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  myType: 0
   Database: {fileID: 11400000, guid: 8cacf3d39f850c1479220d0b1df5b5ad, type: 2}
---- !u!114 &7799009344110484734
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6931974909807601915}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d9100737e3ff0454c8e92e8d0f7bfe8c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  myType: 1
-  Database: {fileID: 11400000, guid: f2547d32f21615e45a909a408b9ae735, type: 2}
+  MainData: {fileID: 11400000, guid: f2547d32f21615e45a909a408b9ae735, type: 2}
 --- !u!1 &6951697187879052504
 GameObject:
   m_ObjectHideFlags: 0

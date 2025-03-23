@@ -4,17 +4,11 @@ using UnityEngine.Serialization;
 
 public class BossAudioController : MonoBehaviour
 {
-    private enum Type
-    {
-        Walking,
-        Main
-    }
-
-    [SerializeField] private Type myType;
     
     [FormerlySerializedAs("walking")]
     [Header("Models")] 
     [SerializeField] private AudioObject Database;
+    [SerializeField] private AudioObject MainData;
 
     private AudioController _audioController;
     
@@ -30,6 +24,6 @@ public class BossAudioController : MonoBehaviour
 
     public void PlayWithSoundName(string name)
     {
-        _audioController.Play3DSound(Database.audioDict[name], transform.position);
+        _audioController.Play3DSound(MainData.audioDict[name], transform.position);
     }
 }
