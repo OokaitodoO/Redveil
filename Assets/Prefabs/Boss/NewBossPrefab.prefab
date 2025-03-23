@@ -1124,6 +1124,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4567223327395888635}
   - component: {fileID: 2712117023760815543}
+  - component: {fileID: 7594617996254291662}
   - component: {fileID: 7028962727755623795}
   m_Layer: 8
   m_Name: LockPoint
@@ -1166,9 +1167,30 @@ CapsuleCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 2
-  m_Radius: 0.5
+  m_Radius: 0.6
   m_Height: 1.45
   m_Direction: 1
+  m_Center: {x: 0, y: 0, z: 0}
+--- !u!135 &7594617996254291662
+SphereCollider:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1627658816133045303}
+  m_Material: {fileID: 0}
+  m_IncludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_ExcludeLayers:
+    serializedVersion: 2
+    m_Bits: 0
+  m_LayerOverridePriority: 0
+  m_IsTrigger: 0
+  m_ProvidesContacts: 0
+  m_Enabled: 1
+  serializedVersion: 3
+  m_Radius: 1.8
   m_Center: {x: 0, y: 0, z: 0}
 --- !u!114 &7028962727755623795
 MonoBehaviour:
@@ -5143,6 +5165,7 @@ GameObject:
   - component: {fileID: 4272903213781442126}
   - component: {fileID: 2978478822694491766}
   - component: {fileID: 7518428817976607807}
+  - component: {fileID: 1212905333928495968}
   m_Layer: 8
   m_Name: NewBossPrefab
   m_TagString: Boss
@@ -5409,6 +5432,22 @@ MonoBehaviour:
   attackPoints:
   - {fileID: 1512170614468132194}
   - {fileID: 8131149913496967299}
+--- !u!114 &1212905333928495968
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6931974909807601915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 985b9b106d5a1c24880312e54b432dfa, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  laserDamage: {fileID: 11400000, guid: a9f2054b8ff58b94bbd3f574af0a2225, type: 2}
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
 --- !u!1 &6951697187879052504
 GameObject:
   m_ObjectHideFlags: 0
@@ -5451,6 +5490,7 @@ GameObject:
   m_Component:
   - component: {fileID: 7586884311494357503}
   - component: {fileID: 670354013192627513}
+  - component: {fileID: 4084032397093916752}
   m_Layer: 8
   m_Name: Hitbox
   m_TagString: Boss
@@ -5494,6 +5534,27 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.38, y: 3.6, z: 3.97}
   m_Center: {x: 0, y: -0.75, z: 0}
+--- !u!114 &4084032397093916752
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7002917633842380763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  healthModel: {fileID: 11400000, guid: f30497d5c61007145abc0f9aaaea756d, type: 2}
+  mainController: {fileID: 2978478822694491766}
+  isHead: 1
+  myState: 0
+  brokenMat: {fileID: 0}
+  meshRenderer: []
+  originMat: []
+  additionalDamage: 1.5
+  timeToRecover: 20
 --- !u!1 &7113037841827540362
 GameObject:
   m_ObjectHideFlags: 0
@@ -6961,6 +7022,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2143277938910218817}
     m_Modifications:
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2236689842352090759, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -7057,6 +7134,22 @@ PrefabInstance:
       propertyPath: controller
       value: 
       objectReference: {fileID: 2978478822694491766}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
