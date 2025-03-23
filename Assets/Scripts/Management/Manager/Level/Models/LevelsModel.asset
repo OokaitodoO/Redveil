@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d6db46070470dde4ba2ff0a643321abb, type: 3}
   m_Name: LevelsModel
   m_EditorClassIdentifier: 
-  _currentFloor: 1
+  _currentFloor: 16
   data:
   - Floor: 1
     monsterData: {fileID: 11400000, guid: ea1628601b3fce949965cef74d240280, type: 2}
@@ -35,24 +35,22 @@ MonoBehaviour:
   - Floor: 10
     monsterData: {fileID: 11400000, guid: cd1cf3b203be3824b81ae2ad88744370, type: 2}
   - Floor: 11
-    monsterData: {fileID: 11400000, guid: cd1cf3b203be3824b81ae2ad88744370, type: 2}
-  - Floor: 12
     monsterData: {fileID: 11400000, guid: cb63d97b5d8bf6549ae9bf0affc4690f, type: 2}
-  - Floor: 13
+  - Floor: 12
     monsterData: {fileID: 11400000, guid: 5a9587e2bddc37d4c8ee2086aef4257d, type: 2}
-  - Floor: 14
+  - Floor: 13
     monsterData: {fileID: 11400000, guid: b4e25cf7ac85bee4d848192ffc67e34e, type: 2}
-  - Floor: 15
+  - Floor: 14
     monsterData: {fileID: 11400000, guid: c5ab22c57b56bc0468585ab42171d879, type: 2}
-  - Floor: 16
+  - Floor: 15
     monsterData: {fileID: 11400000, guid: 35e34f129de35564799381708369947d, type: 2}
-  - Floor: 17
+  - Floor: 16
     monsterData: {fileID: 11400000, guid: fce0d02a152d75542942a0cf9bc7a294, type: 2}
-  - Floor: 18
+  - Floor: 17
     monsterData: {fileID: 11400000, guid: 44d353697f0eedf4eb26792a0b61e9e3, type: 2}
-  - Floor: 19
+  - Floor: 18
     monsterData: {fileID: 11400000, guid: 6303489a3efcff648a1fb6077702f8db, type: 2}
-  - Floor: 20
+  - Floor: 19
     monsterData: {fileID: 11400000, guid: bf26d27d9efeaa34ab9d3929ac5c0b46, type: 2}
-  - Floor: 21
+  - Floor: 20
     monsterData: {fileID: 11400000, guid: b2ef6845db526d64e899d47237cf193c, type: 2}

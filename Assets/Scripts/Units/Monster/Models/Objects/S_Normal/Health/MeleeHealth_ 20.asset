@@ -12,4 +12,4 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7b96c9bbbe09245409e10fe864c216f1, type: 3}
   m_Name: MeleeHealth_ 20
   m_EditorClassIdentifier: 
-  maxHealth: 200
+  maxHealth: 150

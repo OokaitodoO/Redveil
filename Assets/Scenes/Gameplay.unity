@@ -22744,9 +22744,17 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1082109127}
     - target: {fileID: 5882388178474363568, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
+      propertyPath: MaxAmmo
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 5882388178474363568, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
       propertyPath: ammoText
       value: 
       objectReference: {fileID: 346937023}
+    - target: {fileID: 5882388178474363568, guid: ff430b4d31cbba244b46498ac5de7072, type: 3}
+      propertyPath: gunDamage
+      value: 80
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
