@@ -19,6 +19,7 @@ public class GameplayManager : MonoBehaviour
     public UnityEvent OnClearFloor;
     public UnityEvent OnEnterNextFloor;
     public UnityEvent OnPlayerDead;
+    public UnityEvent OnLastLevel;
 
     private void OnEnable()
     {
@@ -29,6 +30,14 @@ public class GameplayManager : MonoBehaviour
     private void Start()
     {
         CallResetPositionObject();
+    }
+
+    private void FixedUpdate()
+    {
+        if (level.GetCurrentFloor() > 15)
+        {
+            OnLastLevel?.Invoke();
+        }
     }
 
     /// <summary>
