@@ -80,5 +80,14 @@ public class LaserEye : MonoBehaviour
         LaserAnimReady = true;
     }
 
+    public Transform GetBossEye()
+    {
+        return BossEye;
+    }
+
+    public Transform GetFirstPos()
+    {
+        return FirstPos;
+    }
     
 }

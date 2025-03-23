@@ -56,6 +56,9 @@ public class MonsterMeleeAttackController : MonoBehaviour
             case MonsterType.MidAssassin:
                 playerKnock.IncreaseCount(1);
                 break;
+            case MonsterType.BossGolem:
+                playerKnock.IncreaseCount(3);
+                break;
         }
     }
 }

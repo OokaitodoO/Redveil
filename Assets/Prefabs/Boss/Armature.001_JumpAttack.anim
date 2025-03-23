@@ -95831,6 +95831,13 @@ AnimationClip:
     floatParameter: 0
     intParameter: 0
     messageOptions: 0
+  - time: 3.6833334
+    functionName: PerformDynamics
+    data: 
+    objectReferenceParameter: {fileID: 11400000, guid: a591cf5e5a7ac7c469c9c35d37bd8f22, type: 2}
+    floatParameter: 0
+    intParameter: 0
+    messageOptions: 0
   - time: 5.4333334
     functionName: StopParticle
     data: 

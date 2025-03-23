@@ -14,6 +14,7 @@ GameObject:
   - component: {fileID: 6231468063786267320}
   - component: {fileID: 3318326063019081337}
   - component: {fileID: 7764528454055846051}
+  - component: {fileID: 1276097478592327598}
   m_Layer: 0
   m_Name: Rock
   m_TagString: Untagged
@@ -125,8 +126,6 @@ MonoBehaviour:
   TimeToGo: 0
   RockThrow: {fileID: 0}
   DoneRock: 0
-  audioData: {fileID: 11400000, guid: f2547d32f21615e45a909a408b9ae735, type: 2}
-  SFXPrefab: {fileID: 7130638235409131038, guid: 9d7d06707598d3042a208b9aab54bbee, type: 3}
 --- !u!82 &7764528454055846051
 AudioSource:
   m_ObjectHideFlags: 0
@@ -224,3 +223,17 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &1276097478592327598
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4780749523193087893}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 356c50a2919fcce48aa7d09f424e5ec0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  type: 5
+  model: {fileID: 11400000, guid: 50482d8986c86df4f982dd9ab6ab60d1, type: 2}

@@ -242,6 +242,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3b643c4fc9d92da43a6663e9331cea62, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  damageModel: {fileID: 11400000, guid: 61ab985e28113d04aac5395a559e7f17, type: 2}
   presetData: {fileID: 11400000, guid: 7733b7cc4826cfe4bbd0b9475255b36a, type: 2}
   force: 5
 --- !u!1 &347950198261157871
@@ -5141,6 +5142,7 @@ GameObject:
   - component: {fileID: 2347447368843656224}
   - component: {fileID: 4272903213781442126}
   - component: {fileID: 2978478822694491766}
+  - component: {fileID: 7518428817976607807}
   m_Layer: 8
   m_Name: NewBossPrefab
   m_TagString: Boss
@@ -5257,7 +5259,7 @@ MonoBehaviour:
   _Wave: {fileID: 4272903213781442126}
   LightningParticle: {fileID: 6627745831912922905}
   DigingParticle: {fileID: 3991060752439220481}
-  DebugSkill: 3
+  DebugSkill: 0
   DebugStateTip: 'LaserEye = 1  , RockThrow = 2 , JumpAttack = 3
 
     Dig =4 , Wave
@@ -5387,6 +5389,26 @@ MonoBehaviour:
   view: {fileID: 896858395472719594}
   currentHealth: 0
   _canDamage: 0
+--- !u!114 &7518428817976607807
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6931974909807601915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 10ed752d19ac2df428092c2dad32ad39, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  spinDamage: {fileID: 11400000, guid: 0220cc08b08c1db49a8da43effde916e, type: 2}
+  attackRange: 3.5
+  playerLayer:
+    serializedVersion: 2
+    m_Bits: 64
+  attackPoints:
+  - {fileID: 1512170614468132194}
+  - {fileID: 8131149913496967299}
 --- !u!1 &6951697187879052504
 GameObject:
   m_ObjectHideFlags: 0
@@ -6939,22 +6961,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 2143277938910218817}
     m_Modifications:
-    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     - target: {fileID: 2236689842352090759, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -7051,22 +7057,6 @@ PrefabInstance:
       propertyPath: controller
       value: 
       objectReference: {fileID: 2978478822694491766}
-    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchorMax.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchorMin.y
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchoredPosition.x
-      value: 0
-      objectReference: {fileID: 0}
-    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 0
-      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
