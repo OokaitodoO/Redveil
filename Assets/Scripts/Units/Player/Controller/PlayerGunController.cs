@@ -65,6 +65,11 @@ public class PlayerGunController : MonoBehaviour, IResetPowerUp
         ResetPowerUp();
     }
 
+    public bool IsAiming()
+    {
+        return cameraStateController.GetState("aimGun");
+    }
+
     // Update is called once per frame
     void Update()
     {

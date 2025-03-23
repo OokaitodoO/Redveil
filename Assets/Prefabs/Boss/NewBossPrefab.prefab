@@ -770,20 +770,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthModel: {fileID: 11400000, guid: f30497d5c61007145abc0f9aaaea756d, type: 2}
+  mainController: {fileID: 2978478822694491766}
   isHead: 0
-  isAbleBreak: 1
-  _regenTime: 30
-  MAXHEALTH: 200
-  CriticalScale: 2
-  _state: 0
-  _currentHP: 0
-  partRenderers:
+  myState: 0
+  brokenMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  meshRenderer:
   - {fileID: 6717051178008317564}
   - {fileID: 8570546020725074014}
-  partsOrginMat:
-  - {fileID: 0}
-  - {fileID: 0}
-  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  originMat: []
+  additionalDamage: 1.5
+  timeToRecover: 20
 --- !u!1 &1053855034110913393
 GameObject:
   m_ObjectHideFlags: 0
@@ -946,6 +943,108 @@ SkinnedMeshRenderer:
     m_Center: {x: 1.2815852, y: 0.27745983, z: 2.0491202}
     m_Extent: {x: 1.0633588, y: 1.2626822, z: 1.352556}
   m_DirtyAABB: 0
+--- !u!1 &1478949887949302625
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2143277938910218817}
+  - component: {fileID: 3298038846440670049}
+  - component: {fileID: 524155600835510486}
+  - component: {fileID: 6952743581569158678}
+  m_Layer: 8
+  m_Name: UI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &2143277938910218817
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478949887949302625}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 0, y: 0, z: 0}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 4699855787654870191}
+  m_Father: {fileID: 4948102130082014790}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0, y: 0}
+--- !u!223 &3298038846440670049
+Canvas:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478949887949302625}
+  m_Enabled: 1
+  serializedVersion: 3
+  m_RenderMode: 0
+  m_Camera: {fileID: 0}
+  m_PlaneDistance: 100
+  m_PixelPerfect: 0
+  m_ReceivesEvents: 1
+  m_OverrideSorting: 0
+  m_OverridePixelPerfect: 0
+  m_SortingBucketNormalizedSize: 0
+  m_VertexColorAlwaysGammaSpace: 0
+  m_AdditionalShaderChannelsFlag: 25
+  m_UpdateRectTransformForStandalone: 0
+  m_SortingLayerID: 0
+  m_SortingOrder: 0
+  m_TargetDisplay: 0
+--- !u!114 &524155600835510486
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478949887949302625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0cd44c1031e13a943bb63640046fad76, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_UiScaleMode: 1
+  m_ReferencePixelsPerUnit: 100
+  m_ScaleFactor: 1
+  m_ReferenceResolution: {x: 1920, y: 1080}
+  m_ScreenMatchMode: 1
+  m_MatchWidthOrHeight: 0
+  m_PhysicalUnit: 3
+  m_FallbackScreenDPI: 96
+  m_DefaultSpriteDPI: 96
+  m_DynamicPixelsPerUnit: 1
+  m_PresetInfoIsWorld: 0
+--- !u!114 &6952743581569158678
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1478949887949302625}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: dc42784cf147c0c48a680349fa168899, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  m_IgnoreReversedGraphics: 1
+  m_BlockingObjects: 0
+  m_BlockingMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
 --- !u!1 &1481493684363912594
 GameObject:
   m_ObjectHideFlags: 0
@@ -1082,16 +1181,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthModel: {fileID: 11400000, guid: f30497d5c61007145abc0f9aaaea756d, type: 2}
+  mainController: {fileID: 2978478822694491766}
   isHead: 1
-  isAbleBreak: 0
-  _regenTime: 30
-  MAXHEALTH: 200
-  CriticalScale: 2
-  _state: 0
-  _currentHP: 0
-  partRenderers: []
-  partsOrginMat: []
-  brokenPartMat: {fileID: 0}
+  myState: 0
+  brokenMat: {fileID: 0}
+  meshRenderer: []
+  originMat: []
+  additionalDamage: 1.5
+  timeToRecover: 20
 --- !u!1 &1681526459454763075
 GameObject:
   m_ObjectHideFlags: 0
@@ -1161,24 +1259,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthModel: {fileID: 11400000, guid: f30497d5c61007145abc0f9aaaea756d, type: 2}
+  mainController: {fileID: 2978478822694491766}
   isHead: 0
-  isAbleBreak: 1
-  _regenTime: 30
-  MAXHEALTH: 200
-  CriticalScale: 2
-  _state: 0
-  _currentHP: 0
-  partRenderers:
+  myState: 0
+  brokenMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  meshRenderer:
   - {fileID: 1380997139488099750}
   - {fileID: 2424459079456307961}
   - {fileID: 7367015400401812809}
   - {fileID: 1101127677898075668}
-  partsOrginMat:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  originMat: []
+  additionalDamage: 1.5
+  timeToRecover: 20
 --- !u!1 &1890641989425271606
 GameObject:
   m_ObjectHideFlags: 0
@@ -2656,20 +2749,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthModel: {fileID: 11400000, guid: f30497d5c61007145abc0f9aaaea756d, type: 2}
+  mainController: {fileID: 2978478822694491766}
   isHead: 0
-  isAbleBreak: 1
-  _regenTime: 30
-  MAXHEALTH: 200
-  CriticalScale: 2
-  _state: 0
-  _currentHP: 0
-  partRenderers:
+  myState: 0
+  brokenMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  meshRenderer:
   - {fileID: 4025942255443425089}
   - {fileID: 2384270977311269304}
-  partsOrginMat:
-  - {fileID: 0}
-  - {fileID: 0}
-  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  originMat: []
+  additionalDamage: 1.5
+  timeToRecover: 20
 --- !u!1 &3253062330554466178
 GameObject:
   m_ObjectHideFlags: 0
@@ -5050,6 +5140,7 @@ GameObject:
   - component: {fileID: 4119344590311051442}
   - component: {fileID: 2347447368843656224}
   - component: {fileID: 4272903213781442126}
+  - component: {fileID: 2978478822694491766}
   m_Layer: 8
   m_Name: NewBossPrefab
   m_TagString: Boss
@@ -5070,6 +5161,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 2143277938910218817}
   - {fileID: 8051226713431166330}
   - {fileID: 5270772392569034579}
   - {fileID: 562075045475817229}
@@ -5082,7 +5174,6 @@ Transform:
   - {fileID: 8530768493355208821}
   - {fileID: 4685203073847324847}
   - {fileID: 8264157518478606262}
-  - {fileID: 4699855787654870191}
   - {fileID: 5322250359904251366}
   - {fileID: 9016217152016924039}
   - {fileID: 4831184871453643272}
@@ -5157,6 +5248,7 @@ MonoBehaviour:
   CubeHalf: {x: 3, y: 3, z: 3}
   bossspeed: 6
   rotatespd: 100
+  HealthController: {fileID: 2978478822694491766}
   _bossState: 0
   _Lasereye: {fileID: 708293492310083603}
   _Rockthrow: {fileID: 5837412720860516427}
@@ -5279,6 +5371,22 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   WaveState: 0
   Wavecollision: {fileID: 300054127955199584}
+--- !u!114 &2978478822694491766
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6931974909807601915}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 25c208c35cda323448cb3228db2013d8, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  model: {fileID: 11400000, guid: 43f4cd1766545364dbcaa164a945e441, type: 2}
+  view: {fileID: 896858395472719594}
+  currentHealth: 0
+  _canDamage: 0
 --- !u!1 &6951697187879052504
 GameObject:
   m_ObjectHideFlags: 0
@@ -5321,7 +5429,6 @@ GameObject:
   m_Component:
   - component: {fileID: 7586884311494357503}
   - component: {fileID: 670354013192627513}
-  - component: {fileID: 7480887177480598348}
   m_Layer: 8
   m_Name: Hitbox
   m_TagString: Boss
@@ -5365,28 +5472,6 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 3.38, y: 3.6, z: 3.97}
   m_Center: {x: 0, y: -0.75, z: 0}
---- !u!114 &7480887177480598348
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7002917633842380763}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  isHead: 0
-  isAbleBreak: 0
-  _regenTime: 30
-  MAXHEALTH: 200
-  CriticalScale: 2
-  _state: 0
-  _currentHP: 0
-  partRenderers: []
-  partsOrginMat: []
-  brokenPartMat: {fileID: 0}
 --- !u!1 &7113037841827540362
 GameObject:
   m_ObjectHideFlags: 0
@@ -5728,24 +5813,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9390d4d2adcb471791ed700eaec41c50, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  healthModel: {fileID: 11400000, guid: f30497d5c61007145abc0f9aaaea756d, type: 2}
+  mainController: {fileID: 2978478822694491766}
   isHead: 0
-  isAbleBreak: 1
-  _regenTime: 30
-  MAXHEALTH: 200
-  CriticalScale: 2
-  _state: 0
-  _currentHP: 0
-  partRenderers:
+  myState: 0
+  brokenMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  meshRenderer:
   - {fileID: 4902708675843537381}
   - {fileID: 6080676996542564923}
   - {fileID: 7732207269984942779}
   - {fileID: 6508286640722509269}
-  partsOrginMat:
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  - {fileID: 0}
-  brokenPartMat: {fileID: 2100000, guid: 7f4f7cfe098399a4da6ae348a5dcbb28, type: 2}
+  originMat: []
+  additionalDamage: 1.5
+  timeToRecover: 20
 --- !u!1 &8056902290455379610
 GameObject:
   m_ObjectHideFlags: 0
@@ -6857,7 +6937,7 @@ PrefabInstance:
   serializedVersion: 2
   m_Modification:
     serializedVersion: 3
-    m_TransformParent: {fileID: 4948102130082014790}
+    m_TransformParent: {fileID: 2143277938910218817}
     m_Modifications:
     - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_AnchorMax.y
@@ -6868,12 +6948,12 @@ PrefabInstance:
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: m_AnchoredPosition.y
-      value: 20
+      propertyPath: m_AnchoredPosition.x
+      value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 1929211529552123771, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
-      propertyPath: 'm_ActiveFontFeatures.Array.data[0]'
-      value: 1801810542
+    - target: {fileID: 1073315375360255436, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 2236689842352090759, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Pivot.x
@@ -6955,19 +7035,54 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 4580178583170736719, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: -12.491577
+      objectReference: {fileID: 0}
     - target: {fileID: 4784763241861671831, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_Name
       value: BossUI
       objectReference: {fileID: 0}
+    - target: {fileID: 5927066459579610306, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: canvas
+      value: 
+      objectReference: {fileID: 3298038846440670049}
+    - target: {fileID: 5927066459579610306, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: controller
+      value: 
+      objectReference: {fileID: 2978478822694491766}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchorMin.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 6700508281775278854, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
       propertyPath: m_AnchoredPosition.y
-      value: -10
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+--- !u!114 &896858395472719594 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 5927066459579610306, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}
+  m_PrefabInstance: {fileID: 6787888359191976488}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc5d8d35292d27242b487b4cb5e198b6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!224 &4699855787654870191 stripped
 RectTransform:
   m_CorrespondingSourceObject: {fileID: 2236689842352090759, guid: e3b1b87732a3cfe4680b5f390c02b07f, type: 3}

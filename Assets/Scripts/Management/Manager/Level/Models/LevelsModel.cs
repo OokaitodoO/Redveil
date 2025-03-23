@@ -67,6 +67,7 @@ public class LevelsModel : ScriptableObject
 
     public void SetCurrentFloor(int destination)
     {
+        Debug.Log($"Set floor to : {destination}");
         _currentFloor = destination;
     }
 

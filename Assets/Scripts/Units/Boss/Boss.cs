@@ -26,6 +26,8 @@ public class Boss : MonoBehaviour
     //delay
     private TimerSO Delaytimer;
     private bool FinishDelay;
+    [Header("Controller")] 
+    public MonsterHealthController HealthController;
     [Header("State")]
     public BossState _bossState;
     [Header("LaserEye")] 
@@ -52,6 +54,8 @@ public class Boss : MonoBehaviour
     private int SkillCount;
     //Phase2
     private bool Phase2;
+    //Died
+    private bool Died;
     
     public enum BossState
     {
@@ -65,6 +69,7 @@ public class Boss : MonoBehaviour
         Wave = 7,
         Delay = 8,
         Random = 9,
+        Die = 10,
     }
 
     void Awake()
@@ -82,6 +87,18 @@ public class Boss : MonoBehaviour
         navMeshAgent.destination = playerpos.position;
         Collider[] Player = Physics.OverlapBox(SeeAreaPos.position, CubeHalf,Quaternion.identity, playerLayerMask);
         Delaytimer.UpdateTimer(Time.deltaTime);
+        
+        if (HealthController.GetCurrentHealth() <= HealthController.GetModel().GetMaxHealth() / 2 && !Phase2)
+        {
+            EnablePhase2();
+        }
+
+        if (HealthController.GetCurrentHealth() <= 0 && !Died)
+        {
+            Transition(BossState.Die);
+            Died = true;
+        }
+
         switch (_bossState)
         {
             case BossState.Idle:
@@ -113,6 +130,9 @@ public class Boss : MonoBehaviour
                 break;
             case BossState.Random:
                 RandomSkill();
+                break;
+            case BossState.Die:
+                Die();
                 break;
                     
         }
@@ -227,6 +247,11 @@ public class Boss : MonoBehaviour
             Transition(BossState.Wave);
         }
     }
+
+    public void Die()
+    {
+        SetSpeed();
+    }
     
     public void Transition(BossState NewState)
     {
@@ -284,6 +309,9 @@ public class Boss : MonoBehaviour
                 SkillCount++;
                 Animator.SetBool("Chasing",false);
                 break;
+            case BossState.Die:
+                Animator.SetTrigger("Died");
+                break;
             
         }
 
@@ -323,6 +351,9 @@ public class Boss : MonoBehaviour
                 bossspeed = 0;
                 break;
             case BossState.Random:
+                bossspeed = 0;
+                break;
+            case BossState.Die:
                 bossspeed = 0;
                 break;
         }
@@ -407,8 +438,11 @@ public class Boss : MonoBehaviour
     }
     public void RotateToPlayer()
     {
-        RotationTarget = Quaternion.LookRotation(playerpos.position - transform.position);
-        transform.rotation = Quaternion.RotateTowards(transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        if (!Died)
+        {
+            RotationTarget = Quaternion.LookRotation(playerpos.position - transform.position);
+            transform.rotation = Quaternion.RotateTowards(transform.rotation, RotationTarget, rotatespd * Time.deltaTime);
+        }
     }
     private void OnDrawGizmos()
     {
