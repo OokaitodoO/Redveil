@@ -6,5 +6,6 @@ public enum MonsterType
     MiniTank,
     MiniMage,
     MidTank,
-    MidAssassin
+    MidAssassin,
+    BossGolem
 }

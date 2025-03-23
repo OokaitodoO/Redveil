@@ -18,6 +18,7 @@ public class GameplayManager : MonoBehaviour
     [Header("Event actions")] 
     public UnityEvent OnClearFloor;
     public UnityEvent OnEnterNextFloor;
+    public UnityEvent OnPlayerDead;
 
     private void OnEnable()
     {
@@ -105,9 +106,10 @@ public class GameplayManager : MonoBehaviour
         CallResetPositionObject();
         spawner.SpawnMonster();
     }
-    
-    public void OnPlayerDead()
+
+    public void PlayerDead()
     {
-            
+        OnPlayerDead?.Invoke();
     }
+    
 }

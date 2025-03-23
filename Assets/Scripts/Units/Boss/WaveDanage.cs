@@ -6,6 +6,9 @@ using UnityEngine;
 
 public class WaveDanage : MonoBehaviour
 {
+    [Header("Models")] 
+    [SerializeField] private MonsterAttackModel damageModel;
+    
     public BossSettingPreset presetData;
     [Range(1, 10)] 
     public float force;
@@ -16,23 +19,20 @@ public class WaveDanage : MonoBehaviour
         if (other.CompareTag("Player"))
         {
             Debug.Log($"Is player tag");
-            if (other.GetComponent<PlayerStats>())
+            if (other.TryGetComponent(out PlayerHealthController playerHealth))
             {
-                Debug.Log($"Confirm player");
-                var player = other.GetComponent<PlayerStats>();
-                var playerctrl = other.GetComponent<PlayerMovementController>();
-                /*if (playerctrl.IsAbleDamage && _canDamage)
+                if (playerHealth.GetCanDamage())
                 {
-                    Debug.Log($"Player take damage");
-                    player.TakeDamage(presetData.waveDamage);
-
-                    var rb = other.GetComponent<Rigidbody>();
-                    var anim = other.GetComponent<PlayerUpdateAnimation>();
-                    var direction = player.transform.position - transform.position;
-                    rb.AddForce(direction*force, ForceMode.Impulse);
-                    anim.Knocking();
+                    playerHealth.TakeDamage(damageModel.GetDamage());
                     _canDamage = false;
-                }*/
+                    if (other.TryGetComponent(out Animator playerAnimator))
+                    {
+                        Vector3 dir = other.transform.position - transform.position;
+                        playerAnimator.SetTrigger("knockTrigger");
+                        Rigidbody playerRb = other.GetComponent<Rigidbody>();
+                        playerRb.AddForce(dir * force, ForceMode.Impulse);
+                    }    
+                }
             }
         }
     }
