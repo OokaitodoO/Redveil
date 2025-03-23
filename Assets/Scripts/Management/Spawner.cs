@@ -46,20 +46,15 @@ public class Spawner : MonoBehaviour
 
     private void Start()
     {
-        // SpawnMonster();
-        //
-        // if (levelModel.CurrentFloor == 0)
-        // {
-        //     levelModel.SetCurrentFloor(1);
-        // }
+        ResetWaveCount();
     }
 
     private void Update()
     {
         //For testing spawn system
-#if UNITY_EDITOR
+        #if UNITY_EDITOR
         TestSpawnerWithKeyboard();
-#endif
+        #endif
     }
     
     /// <summary>
