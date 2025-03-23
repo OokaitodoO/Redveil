@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 1815621161277736255, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: b3a6ce96e83bab34c96672efc16ed33c, type: 2}
+      objectReference: {fileID: 11400000, guid: 0c092bdfa5ecef14492a95c9141f155a, type: 2}
     - target: {fileID: 3200608966682666263, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -55,10 +55,10 @@ PrefabInstance:
     - target: {fileID: 6032322576154660714, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 0d1a81d77b6fce54dbbc529c5fc96615, type: 2}
+      objectReference: {fileID: 11400000, guid: 43bc41da5d50e7b48938adf0b523b957, type: 2}
     - target: {fileID: 8196762819407910511, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: m_Name
-      value: MidAssasin_6
+      value: MidAssasin_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

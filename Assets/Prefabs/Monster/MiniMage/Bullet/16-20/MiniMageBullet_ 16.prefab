@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 1016047922412963232, guid: 614c24612504fa94abea4837cc00cc82, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 0e9e2a21f6602c44693e654dadc86dc9, type: 2}
+      objectReference: {fileID: 11400000, guid: e477453b195c61e478f99007e36687b8, type: 2}
     - target: {fileID: 1968673706307806759, guid: 614c24612504fa94abea4837cc00cc82, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -54,7 +54,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2508344104307641892, guid: 614c24612504fa94abea4837cc00cc82, type: 3}
       propertyPath: m_Name
-      value: MiniMageBullet_ 6
+      value: MiniMageBullet_ 16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

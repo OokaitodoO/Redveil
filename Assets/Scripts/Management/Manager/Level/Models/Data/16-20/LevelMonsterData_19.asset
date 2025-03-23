@@ -19,14 +19,14 @@ MonoBehaviour:
     monsterPrefab: {fileID: 8196762819407910511, guid: a6d04b3f9c36bad4fa42e34dfda0f46e, type: 3}
   waves:
   - data:
-    - amount: 2
+    - amount: 1
       monsterPrefab: {fileID: 2977129697609585184, guid: 77be631220e0f4146b756a24925be5e1, type: 3}
-    - amount: 3
+    - amount: 2
       monsterPrefab: {fileID: 1996152869235267738, guid: 710a3943f4ff7a447a71d2db03e50e4c, type: 3}
     - amount: 2
       monsterPrefab: {fileID: 6727128856124082755, guid: 8bec2a4bc9dcd114bac14d8ae13dcc13, type: 3}
   - data:
     - amount: 3
-      monsterPrefab: {fileID: 2933800269615548547, guid: b292a518e6a58354f865bdf1c0e6cd6c, type: 3}
+      monsterPrefab: {fileID: 2977129697609585184, guid: 77be631220e0f4146b756a24925be5e1, type: 3}
     - amount: 2
       monsterPrefab: {fileID: 2933800269615548547, guid: b292a518e6a58354f865bdf1c0e6cd6c, type: 3}

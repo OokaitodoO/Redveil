@@ -51,10 +51,10 @@ PrefabInstance:
     - target: {fileID: 6032322576154660714, guid: 358af0cf0bc62b54a80e8bb88300b8c8, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 79b49a1f3ba2e384aa8d94a56960ecaf, type: 2}
+      objectReference: {fileID: 11400000, guid: 92a19e36ee3a4e142bda23091408f1a4, type: 2}
     - target: {fileID: 8196762819407910511, guid: 358af0cf0bc62b54a80e8bb88300b8c8, type: 3}
       propertyPath: m_Name
-      value: MiniTank_ 9
+      value: MiniTank_ 19
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

@@ -51,14 +51,14 @@ PrefabInstance:
     - target: {fileID: 5197646023927038431, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 52d49ab687a9eb843a7e3903da6bff2a, type: 2}
+      objectReference: {fileID: 11400000, guid: 57316cb157e815a4c94c890f3831a03b, type: 2}
     - target: {fileID: 6032322576154660714, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 42a17b380968a0b43a356e7d3dc4a707, type: 2}
+      objectReference: {fileID: 11400000, guid: a3a339de2934a9d459b503bcaf1dc7aa, type: 2}
     - target: {fileID: 8196762819407910511, guid: b4d158f52915f6048bbc3bb11ebbbaef, type: 3}
       propertyPath: m_Name
-      value: MiniNormal_6
+      value: MiniNormal_16
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

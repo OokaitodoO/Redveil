@@ -11,7 +11,7 @@ PrefabInstance:
     - target: {fileID: 1815621161277736255, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 3f8866b15e971724294220ec2797b0bb, type: 2}
+      objectReference: {fileID: 11400000, guid: 64c348da0d6de074fbf2b28c2b04bcb1, type: 2}
     - target: {fileID: 3200608966682666263, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0
@@ -63,10 +63,10 @@ PrefabInstance:
     - target: {fileID: 6032322576154660714, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: model
       value: 
-      objectReference: {fileID: 11400000, guid: 7e90e4f48d0615d42aebefae0019f0b7, type: 2}
+      objectReference: {fileID: 11400000, guid: 983f8ca7e11bd6e47b644aa471d24730, type: 2}
     - target: {fileID: 8196762819407910511, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: m_Name
-      value: MidAssasin_9
+      value: MidAssasin_19
       objectReference: {fileID: 0}
     - target: {fileID: 8634830815215852292, guid: a9615c58603dc30449ca3201af07b31d, type: 3}
       propertyPath: m_IsActive

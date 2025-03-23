@@ -24,4 +24,4 @@ MonoBehaviour:
     - amount: 1
       monsterPrefab: {fileID: 2933800269615548547, guid: b6a277a5f4d2391498fcaac5ec352edd, type: 3}
     - amount: 1
-      monsterPrefab: {fileID: 4107346153870011703, guid: fb99a933727668242bce98bc0cc02f0e, type: 3}
+      monsterPrefab: {fileID: 2977129697609585184, guid: 823d4cff11f4b0c4981ff079bf1fbfc7, type: 3}
