@@ -21,7 +21,7 @@ public class GameplayManager : MonoBehaviour
 
     private void OnEnable()
     {
-        level.ResetFloor();
+        // level.ResetFloor();
         // level.SetCurrentFloor(1);
     }
     

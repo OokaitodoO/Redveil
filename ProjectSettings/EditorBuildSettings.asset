@@ -15,7 +15,7 @@ EditorBuildSettings:
     path: Assets/Scenes/SelectLevelGroup.unity
     guid: afc028f4855967047b29cc472f56e607
   - enabled: 1
-    path: Assets/Scenes/SelectLevel_1-5.unity
+    path: Assets/Scenes/SelectLevel/SelectLevel_1-5.unity
     guid: b6794006b1b9ba74b8e2e1c91d047f3d
   - enabled: 1
     path: Assets/Scenes/Gameplay.unity
